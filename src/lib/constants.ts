@@ -55,23 +55,6 @@ export function parseUnits(unit?: string | null): string[] {
 export const LOGO_CPPEM = "/logos/cppem.png";
 export const LOGO_COLEGIO = "/logos/colegio.png";
 
-/** Nome do grupo (usado em textos, títulos e dados de compartilhamento). */
-export const GROUP_NAME = "CPPEM | Grupo Educacional";
-/**
- * Logo do grupo, só as letras em branco com fundo transparente (recorte do arquivo
- * original, guardado sem alterações em /public/logos/original/grupo-cppem-original.png).
- */
-export const LOGO_GRUPO = "/logos/grupo-cppem.png";
-/** Largura ÷ altura do recorte do logo do grupo. */
-export const LOGO_GRUPO_RATIO = 6.2112;
-/**
- * Logo do grupo em duas linhas (CPPEM GRUPO / EDUCACIONAL), sem a barra: é o das barras de
- * navegação e dos títulos. O original está em /public/logos/original/grupo-cppem-empilhado-original.png;
- * este arquivo é o mesmo desenho com as duas linhas mais próximas (as letras não foram alteradas).
- */
-export const LOGO_GRUPO_EMPILHADO = "/logos/grupo-cppem-empilhado.png";
-export const LOGO_GRUPO_EMPILHADO_RATIO = 3.6735;
-
 export function workTypeLabel(value?: WorkType | null): string {
   return WORK_TYPES.find((w) => w.value === value)?.label ?? "";
 }

@@ -91,7 +91,7 @@ export default function BookingClient({ token, days, upcoming, location, instruc
         {instructions && <p className="mt-4 rounded-2xl bg-canvas2 p-4 text-sm text-inksoft">{instructions}</p>}
         <div className="mt-7 flex flex-wrap gap-3">
           <a
-            href={googleCalendarLink("Entrevista no CPPEM", booked.start, booked.end, location, "Entrevista do processo seletivo do CPPEM | Grupo Educacional.")}
+            href={googleCalendarLink("Entrevista no CPPEM", booked.start, booked.end, location, "Entrevista do processo seletivo do CPPEM Colégio e Cursos.")}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary"

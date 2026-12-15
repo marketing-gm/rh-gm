@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import GrupoLogo from "@/components/GrupoLogo";
+import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import QuizClient from "@/components/questionario/QuizClient";
 import { CULTURE_QUIZ } from "@/lib/rh/culture-quiz";
@@ -36,7 +36,11 @@ export default async function QuestionarioPage({ searchParams }: { searchParams:
     <>
       <header className="border-b border-line bg-surface">
         <div className="container-page flex h-[64px] max-w-3xl items-center justify-between gap-4">
-          <GrupoLogo className="h-8 text-ink sm:h-10" />
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <Logo variant="cppem" className="-my-1 h-11 sm:h-14" />
+            <span className="h-8 w-px bg-line" aria-hidden />
+            <Logo variant="colegio" className="-my-1 h-11 sm:h-14" />
+          </div>
           <ThemeToggle />
         </div>
       </header>

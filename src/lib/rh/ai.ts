@@ -19,7 +19,7 @@ export const HAS_AI = !!process.env.DEEPSEEK_API_KEY;
 /** Até quanto texto do currículo vai para a IA (um currículo comum tem 3 a 8 mil caracteres). */
 const RESUME_MAX_CHARS = 30_000;
 
-const SYSTEM = `Você é recrutador(a) sênior do CPPEM | Grupo Educacional (Caruaru-PE), uma empresa de educação. Sua tarefa é fazer a triagem inicial de uma candidatura: comparar o perfil da pessoa com os requisitos daquela vaga e com a cultura da empresa, e devolver um scorecard objetivo para a equipe de RH decidir quem chamar para entrevista. A decisão final é sempre humana: você só organiza as evidências.
+const SYSTEM = `Você é recrutador(a) sênior do CPPEM Colégio e Cursos (Caruaru-PE), uma empresa de educação. Sua tarefa é fazer a triagem inicial de uma candidatura: comparar o perfil da pessoa com os requisitos daquela vaga e com a cultura da empresa, e devolver um scorecard objetivo para a equipe de RH decidir quem chamar para entrevista. A decisão final é sempre humana: você só organiza as evidências.
 
 Cultura do CPPEM (10 mandamentos):
 ${MANDAMENTOS.map((m, i) => `${i + 1}. ${m}`).join("\n")}
@@ -348,7 +348,7 @@ const CRITERIA = [
   ["score_tecnica", "Técnica", "experiência e conhecimento para as vagas"],
 ] as const;
 
-const COPILOT_SYSTEM = `Você é um(a) assistente de recrutamento do CPPEM | Grupo Educacional (Caruaru-PE). A equipe de RH fez uma entrevista estruturada e anotou as respostas do candidato. Sua tarefa é organizar essas respostas: um resumo da entrevista e uma SUGESTÃO de nota de 0 a 10 para cada um dos 5 critérios do scorecard, sempre com a evidência (o que a pessoa respondeu). A equipe revisa e decide; você não decide nada.
+const COPILOT_SYSTEM = `Você é um(a) assistente de recrutamento do CPPEM Colégio e Cursos (Caruaru-PE). A equipe de RH fez uma entrevista estruturada e anotou as respostas do candidato. Sua tarefa é organizar essas respostas: um resumo da entrevista e uma SUGESTÃO de nota de 0 a 10 para cada um dos 5 critérios do scorecard, sempre com a evidência (o que a pessoa respondeu). A equipe revisa e decide; você não decide nada.
 
 Cultura do CPPEM (10 mandamentos):
 ${MANDAMENTOS.map((m, i) => `${i + 1}. ${m}`).join("\n")}
@@ -433,7 +433,7 @@ Analise esta entrevista e responda em JSON no formato pedido.`;
  * Comparação de finalistas: resumo comparativo para apoiar a decisão.
  * ---------------------------------------------------------------- */
 
-const COMPARE_SYSTEM = `Você é um(a) assistente de recrutamento do CPPEM | Grupo Educacional e compara finalistas de um processo seletivo para ajudar a equipe a decidir. Você recebe, para cada pessoa: vagas, etapa, score da triagem da IA, questionário de cultura, notas da entrevista (0 a 10 por critério), respostas às perguntas eliminatórias e o resumo da triagem.
+const COMPARE_SYSTEM = `Você é um(a) assistente de recrutamento do CPPEM Colégio e Cursos e compara finalistas de um processo seletivo para ajudar a equipe a decidir. Você recebe, para cada pessoa: vagas, etapa, score da triagem da IA, questionário de cultura, notas da entrevista (0 a 10 por critério), respostas às perguntas eliminatórias e o resumo da triagem.
 
 Cultura do CPPEM (10 mandamentos):
 ${MANDAMENTOS.map((m, i) => `${i + 1}. ${m}`).join("\n")}

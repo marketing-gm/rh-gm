@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import Logo from "@/components/Logo";
-import GrupoLogo from "@/components/GrupoLogo";
 import { SYSTEM_NAME } from "@/lib/constants";
 
 export default function LoginPage() {
@@ -47,7 +46,7 @@ export default function LoginPage() {
             <h1 className="text-lg font-semibold tracking-tight text-brand-950">
               RH <span className="text-accent-600">CPPEM</span>
             </h1>
-            <p className="text-[13px] text-stone-500">Recrutamento e seleção</p>
+            <p className="text-[13px] text-stone-500">Recrutamento e seleção · CPPEM Colégio e Cursos</p>
           </div>
         </div>
 
@@ -73,10 +72,7 @@ export default function LoginPage() {
             {loading ? "Entrando..." : "Entrar"}
           </button>
         </form>
-        <div className="mt-6 flex flex-col items-center gap-2 text-xs text-stone-500">
-          <GrupoLogo className="h-9 text-brand-950/70" />
-          <p>{SYSTEM_NAME} · acesso restrito à equipe</p>
-        </div>
+        <p className="mt-4 text-center text-xs text-stone-500">{SYSTEM_NAME} · acesso restrito à equipe</p>
       </div>
     </main>
   );

@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const closed = job.status !== "aberta";
   const title = closed ? `${job.title} (vaga encerrada) | Carreiras CPPEM` : `${job.title} | Carreiras CPPEM`;
   const description = closed
-    ? "Esta vaga foi encerrada. Veja outras oportunidades abertas no CPPEM | Grupo Educacional."
-    : job.short_description || `Vaga de ${job.title} no CPPEM | Grupo Educacional, em ${job.location}.`;
+    ? "Esta vaga foi encerrada. Veja outras oportunidades abertas no CPPEM Colégio e Cursos."
+    : job.short_description || `Vaga de ${job.title} no CPPEM Colégio e Cursos, em ${job.location}.`;
 
   return {
     title,
