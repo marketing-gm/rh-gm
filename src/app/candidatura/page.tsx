@@ -12,7 +12,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Candidatura | Carreiras CPPEM",
-  description: "Envie a sua candidatura para as vagas do CPPEM Colégio e Cursos.",
+  description: "Envie a sua candidatura para as vagas do CPPEM | Grupo Educacional.",
   robots: { index: false, follow: true },
 };
 

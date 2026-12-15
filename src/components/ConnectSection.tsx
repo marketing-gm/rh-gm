@@ -52,7 +52,7 @@ export default function ConnectSection({ whatsappUrl, linkedinUrl }: ConnectSect
                 <div>
                   <h3 className="text-xl font-bold text-white">Conecte-se conosco no LinkedIn</h3>
                   <p className="mt-1 text-sm leading-relaxed text-brand-200">
-                    Acompanhe novidades, vagas e a cultura do CPPEM Colégio e Cursos. Vamos crescer juntos.
+                    Acompanhe novidades, vagas e a cultura do CPPEM | Grupo Educacional. Vamos crescer juntos.
                   </p>
                 </div>
               </div>

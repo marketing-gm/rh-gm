@@ -135,6 +135,16 @@ html[data-theme="dark"] {
   outline-color: #1e2f5e;
 }
 
+/* Logo do grupo: a imagem vira máscara e a cor vem do texto (serve em fundo claro, escuro e nos dois temas) */
+.grupo-logo {
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
 /* Acessibilidade: contorno visível ao navegar pelo teclado (não aparece ao clicar com o mouse) */
 a:focus-visible,
 button:focus-visible,

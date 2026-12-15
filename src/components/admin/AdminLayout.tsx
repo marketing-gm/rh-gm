@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import Logo from "@/components/Logo";
+import GrupoLogo from "@/components/GrupoLogo";
 import { SYSTEM_NAME } from "@/lib/constants";
 
 const svg = (d: React.ReactNode) => (
@@ -117,6 +118,9 @@ export default function AdminLayout({
             ))}
           </nav>
           <div className="border-t border-white/10 px-3 py-3">
+            <div className="px-3 pb-3 pt-1">
+              <GrupoLogo className="h-5 text-white/70" />
+            </div>
             {email && (
               <p className="truncate px-3 pb-1 text-xs text-brand-300/80" title={email}>
                 {email}

@@ -1,6 +1,6 @@
 # CPPEM Carreiras
 
-Sistema de **Vagas, Carreiras e RH** do **CPPEM Colégio e Cursos**, com:
+Sistema de **Vagas, Carreiras e RH** do **CPPEM | Grupo Educacional**, com:
 
 - **Página pública** (`/carreiras`) — hero institucional, indicadores, busca e filtros, cards de vagas e página de detalhes.
 - **Formulário de candidatura próprio** (`/candidatura`) — as mesmas perguntas do formulário do Notion, com envio de currículo. Ao enviar, a pessoa já fica inscrita no processo seletivo.
@@ -213,6 +213,24 @@ não aparece no menu, no sitemap nem no Google (`noindex` e `robots.txt`).
 5. Após o deploy, acesse `https://SEU-DOMINIO.vercel.app/carreiras`.
 
 ---
+
+## 🏷️ Nome e logo do grupo
+
+O grupo se chama **CPPEM | Grupo Educacional**. O nome fica em `GROUP_NAME`
+(`src/lib/constants.ts`) e aparece nos textos, títulos de página, dados de
+compartilhamento (Open Graph) e dados estruturados de vaga.
+
+O logo do grupo (`GRUPO | CPPEM`) aparece no cabeçalho e no rodapé do site de vagas, na
+agenda, no questionário, na página de cultura (pública e interna), nas imagens de
+compartilhamento e na área RH CPPEM.
+
+- **Arquivo original (a fonte):** `public/logos/original/grupo-cppem-original.png`,
+  guardado sem alterações. Se o logo mudar, troque este arquivo e gere de novo o recorte.
+- **Arquivo usado no site:** `public/logos/grupo-cppem.png` (recorte justo do original, só as
+  letras em branco, fundo transparente). O componente `GrupoLogo` usa a imagem como máscara
+  e pinta com a cor do texto, então o mesmo arquivo serve em fundo claro, escuro e nos dois temas.
+- A **razão social** (Configurações → "Razão social") continua sendo a da empresa e é a que
+  aparece como controladora na Política de Privacidade; ela não muda com o nome do grupo.
 
 ## 🧑‍💼 Sistema de RH — RH CPPEM
 

@@ -11,7 +11,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Política de Privacidade | Carreiras CPPEM",
   description:
-    "Como o CPPEM Colégio e Cursos trata os dados pessoais de quem se candidata a uma vaga: quais dados, para quê, por quanto tempo e quais são os seus direitos.",
+    "Como o CPPEM | Grupo Educacional trata os dados pessoais de quem se candidata a uma vaga: quais dados, para quê, por quanto tempo e quais são os seus direitos.",
   alternates: { canonical: "/privacidade" },
 };
 
@@ -76,7 +76,7 @@ export default async function PrivacidadePage() {
 
           <H2 id="quem-somos">1. Quem é responsável pelos seus dados</H2>
           <P>
-            Esta política vale para o site de vagas e carreiras do CPPEM Colégio e Cursos (“site”). A responsável pelo
+            Esta política vale para o site de vagas e carreiras do CPPEM | Grupo Educacional (“site”). A responsável pelo
             tratamento dos dados pessoais de candidatos (“controladora”) é a <strong>{razaoSocial}</strong>
             {settings.cnpj ? <>, CNPJ {settings.cnpj}</> : null}
             {settings.address ? <>, com sede em {settings.address}</> : null}.

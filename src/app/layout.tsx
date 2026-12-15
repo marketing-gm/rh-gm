@@ -21,24 +21,24 @@ const eyebrow = Rajdhani({
 });
 
 const DESCRIPTION =
-  "Construa sua carreira na empresa que transforma vidas pela educação. Conheça as vagas abertas no CPPEM Colégio e Cursos.";
+  "Construa sua carreira na empresa que transforma vidas pela educação. Conheça as vagas abertas no CPPEM | Grupo Educacional.";
 
 export const metadata: Metadata = {
   // Base dos links absolutos (imagem de compartilhamento, canonical etc.)
   metadataBase: new URL(getSiteUrl()),
-  title: "Carreiras | CPPEM Colégio e Cursos",
+  title: "Carreiras · CPPEM | Grupo Educacional",
   description: DESCRIPTION,
   applicationName: SITE_NAME,
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: SITE_NAME,
-    title: "Carreiras | CPPEM Colégio e Cursos",
+    title: "Carreiras · CPPEM | Grupo Educacional",
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Carreiras | CPPEM Colégio e Cursos",
+    title: "Carreiras · CPPEM | Grupo Educacional",
     description: DESCRIPTION,
   },
 };

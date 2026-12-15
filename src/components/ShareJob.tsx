@@ -26,7 +26,7 @@ export default function ShareJob({ title, slug }: ShareJobProps) {
   // Sempre o link limpo da vaga (sem filtros nem parâmetros de campanha)
   const link = `${origin}/carreiras/${slug}`;
   const whatsappHref = `https://wa.me/?text=${encodeURIComponent(
-    `${title} — vaga no CPPEM Colégio e Cursos\n${link}`
+    `${title} — vaga no CPPEM | Grupo Educacional\n${link}`
   )}`;
 
   function say(message: string) {
