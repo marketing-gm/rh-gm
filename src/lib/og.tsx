@@ -15,9 +15,9 @@ interface OgCardProps {
   meta?: string;
 }
 
-/** Cartão de compartilhamento: fundo azul-marinho, logo do grupo (branco) e título grande. */
+/** Cartão de compartilhamento: fundo azul-marinho, logo do grupo em duas linhas (branco) e título grande. */
 export async function ogCard({ eyebrow, title, meta }: OgCardProps) {
-  const grupo = await logoDataUrl("grupo-cppem.png");
+  const grupo = await logoDataUrl("grupo-cppem-empilhado.png");
   const fontSize = title.length > 60 ? 52 : title.length > 36 ? 62 : 74;
 
   return (
@@ -35,7 +35,7 @@ export async function ogCard({ eyebrow, title, meta }: OgCardProps) {
     >
       <div style={{ display: "flex", alignItems: "center" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={grupo} width={440} height={Math.round(440 / 6.2112)} alt="" />
+        <img src={grupo} width={280} height={70} alt="" />
       </div>
 
       <div style={{ display: "flex", flexDirection: "column" }}>

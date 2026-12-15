@@ -14,7 +14,7 @@ export default function Header({ apply }: HeaderProps) {
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 shadow-soft backdrop-blur">
       <div className="container-page flex h-[68px] items-center justify-between gap-4">
         <Link href="/carreiras" className="flex min-w-0 items-center" aria-label="CPPEM | Grupo Educacional — Carreiras">
-          <GrupoLogo className="h-6 text-ink min-[400px]:h-7 sm:h-9" />
+          <GrupoLogo className="h-8 text-ink min-[400px]:h-9 sm:h-11" />
         </Link>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-3">

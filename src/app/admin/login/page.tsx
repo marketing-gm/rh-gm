@@ -74,7 +74,7 @@ export default function LoginPage() {
           </button>
         </form>
         <div className="mt-6 flex flex-col items-center gap-2 text-xs text-stone-500">
-          <GrupoLogo className="h-5 text-brand-950/70" />
+          <GrupoLogo className="h-9 text-brand-950/70" />
           <p>{SYSTEM_NAME} · acesso restrito à equipe</p>
         </div>
       </div>

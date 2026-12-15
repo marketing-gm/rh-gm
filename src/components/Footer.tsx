@@ -31,7 +31,7 @@ export default function Footer({ settings }: FooterProps) {
       <div className="container-page grid gap-5 py-6 sm:py-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-center lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-10">
         {/* Marcas */}
         <div>
-          <GrupoLogo className="h-8 text-white sm:h-10" />
+          <GrupoLogo variant="barra" className="h-8 text-white sm:h-10" />
           {settings.footer_description && <p className="mt-2 hidden max-w-[17rem] text-xs leading-relaxed text-brand-300 sm:block">{settings.footer_description}</p>}
         </div>
 

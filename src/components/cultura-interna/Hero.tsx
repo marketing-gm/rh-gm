@@ -62,7 +62,7 @@ export default function Hero() {
 
         {/* o logo do grupo, grande */}
         <div data-reveal="zoom" className="flex justify-center lg:justify-end">
-          <Logos className="w-72 drop-shadow-[0_20px_40px_rgba(211,184,127,0.3)] min-[420px]:w-80 sm:w-[28rem] lg:w-[30rem] xl:w-[34rem]" />
+          <Logos className="w-64 drop-shadow-[0_20px_40px_rgba(211,184,127,0.3)] min-[420px]:w-72 sm:w-96 lg:w-[26rem] xl:w-[30rem]" />
         </div>
       </div>
 

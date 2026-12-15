@@ -25,7 +25,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
       {/* Página de foco: sem menu nem links para fora, só o logo do grupo */}
       <header className="border-b border-line bg-surface">
         <div className="container-page flex h-[64px] max-w-3xl items-center justify-between gap-4">
-          <GrupoLogo className="h-6 text-ink min-[400px]:h-7 sm:h-9" />
+          <GrupoLogo className="h-8 text-ink sm:h-10" />
           <ThemeToggle />
         </div>
       </header>
