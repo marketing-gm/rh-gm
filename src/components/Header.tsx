@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Logo from "./Logo";
+import GrupoLogo from "./GrupoLogo";
 import ThemeToggle from "./ThemeToggle";
 import TrackedLink from "./TrackedLink";
 import type { ApplyTarget } from "@/lib/apply";
@@ -8,21 +8,19 @@ interface HeaderProps {
   apply: ApplyTarget;
 }
 
-/** Cabeçalho branco e limpo: as duas marcas, o link da cultura e o botão de candidatura. */
+/** Cabeçalho branco e limpo: o logo do grupo, o link da cultura e o botão de candidatura. */
 export default function Header({ apply }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 shadow-soft backdrop-blur">
       <div className="container-page flex h-[68px] items-center justify-between gap-4">
-        <Link href="/carreiras" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label="CPPEM Colégio e Cursos — Carreiras">
-          <Logo variant="cppem" className="h-12 sm:h-[60px] -my-1" />
-          <span className="h-9 w-px bg-line" aria-hidden />
-          <Logo variant="colegio" className="h-12 sm:h-[60px] -my-1" />
+        <Link href="/carreiras" className="flex min-w-0 items-center" aria-label="CPPEM | Grupo Educacional — Carreiras">
+          <GrupoLogo className="h-8 text-ink min-[400px]:h-9 sm:h-11" />
         </Link>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-3">
           <Link
             href="/cultura"
-            className="rounded-full px-1.5 py-2 text-sm font-semibold max-[400px]:text-[13px] text-ink transition-colors hover:bg-canvas2 focus:outline-none focus-visible:ring-2 focus-visible:ring-goldink sm:px-4"
+            className="rounded-full px-1.5 py-2 text-sm font-semibold max-[399px]:hidden text-ink transition-colors hover:bg-canvas2 focus:outline-none focus-visible:ring-2 focus-visible:ring-goldink sm:px-4"
           >
             Cultura
           </Link>

@@ -195,7 +195,7 @@ export default function ConfiguracoesPage() {
 
           {/* Página pública */}
           <Card title="Textos da página pública">
-            <Field label="Nome da empresa">
+            <Field label="Razão social (aparece na Política de Privacidade)">
               <input
                 className="input"
                 value={settings.company_name ?? ""}

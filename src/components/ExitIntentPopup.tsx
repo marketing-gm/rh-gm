@@ -146,7 +146,7 @@ export default function ExitIntentPopup({ whatsappUrl }: ExitIntentPopupProps) {
         </h2>
         <p className="mt-3 leading-relaxed text-inksoft">
           Entre no nosso grupo de WhatsApp e seja avisado(a) em primeira mão sempre que abrirmos uma
-          nova oportunidade no CPPEM Colégio e Cursos.
+          nova oportunidade no CPPEM | Grupo Educacional.
         </p>
 
         <a

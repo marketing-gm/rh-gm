@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { SiteSettings } from "@/lib/types";
-import { BRANDS } from "@/lib/constants";
-import Logo from "./Logo";
+import { BRANDS, GROUP_NAME } from "@/lib/constants";
+import GrupoLogo from "./GrupoLogo";
 import Icon from "./Icon";
 import SocialIcon from "./SocialIcon";
 
@@ -10,7 +10,7 @@ interface FooterProps {
 }
 
 /**
- * Rodapé enxuto: marcas, redes de cada marca, endereço e dados legais
+ * Rodapé enxuto: logo do grupo, redes de cada marca, endereço e dados legais
  * em duas faixas baixas (ocupa pouco espaço vertical).
  */
 export default function Footer({ settings }: FooterProps) {
@@ -31,11 +31,7 @@ export default function Footer({ settings }: FooterProps) {
       <div className="container-page grid gap-5 py-6 sm:py-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-center lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-10">
         {/* Marcas */}
         <div>
-          <div className="flex items-center gap-3">
-            <Logo variant="cppem" className="h-10 sm:h-12" />
-            <span className="h-9 w-px bg-white/25" aria-hidden />
-            <Logo variant="colegio" className="h-10 sm:h-12" />
-          </div>
+          <GrupoLogo variant="barra" className="h-8 text-white sm:h-10" />
           {settings.footer_description && <p className="mt-2 hidden max-w-[17rem] text-xs leading-relaxed text-brand-300 sm:block">{settings.footer_description}</p>}
         </div>
 
@@ -98,7 +94,7 @@ export default function Footer({ settings }: FooterProps) {
       <div className="border-t border-white/10 py-3 sm:py-4">
         <div className="container-page flex flex-col items-center justify-between gap-1.5 text-center text-xs text-brand-300 sm:flex-row sm:text-left">
           <p>
-            © {new Date().getFullYear()} {settings.company_name}
+            © {new Date().getFullYear()} {GROUP_NAME}
             {settings.cnpj ? ` · CNPJ ${settings.cnpj}` : ""}
           </p>
           <Link href="/privacidade" className="font-semibold text-accent-300 underline underline-offset-4 transition-colors hover:text-accent-200">

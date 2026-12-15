@@ -43,7 +43,7 @@ export default function Hero({ openJobsCount, areasCount, stats }: HeroProps) {
           </h1>
 
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-brand-100">
-            No CPPEM Colégio e Cursos você faz parte de um time que ensina, acolhe e ajuda
+            No CPPEM | Grupo Educacional você faz parte de um time que ensina, acolhe e ajuda
             milhares de pessoas a conquistarem seus sonhos.
           </p>
 
