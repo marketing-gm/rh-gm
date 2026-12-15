@@ -1,23 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans, Rajdhani } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { getSiteUrl, SITE_NAME } from "@/lib/site";
 import AnalyticsClient from "@/components/AnalyticsClient";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-// Títulos: geométrica e amigável (acolhedora, sem ficar infantil)
-const display = Plus_Jakarta_Sans({
+// Títulos: serifa de alto contraste, a mais próxima do logo do grupo (que fica só no logo).
+// Texto corrido, botões e rótulos: Inter.
+const display = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
-  weight: ["500", "600", "700", "800"],
-});
-// Pequenos rótulos: mesma família da identidade CPPEM
-const eyebrow = Rajdhani({
-  subsets: ["latin"],
-  variable: "--font-eyebrow",
-  display: "swap",
-  weight: ["600", "700"],
+  weight: ["600", "700", "800"],
 });
 
 const DESCRIPTION =
@@ -45,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning className={`${inter.variable} ${display.variable} ${eyebrow.variable}`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${inter.variable} ${display.variable}`}>
       <body>
         {children}
         <AnalyticsClient />
