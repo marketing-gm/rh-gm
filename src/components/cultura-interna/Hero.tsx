@@ -60,9 +60,9 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* o logo do grupo, grande */}
+        {/* as duas marcas, grandes, lado a lado */}
         <div data-reveal="zoom" className="flex justify-center lg:justify-end">
-          <Logos className="w-64 drop-shadow-[0_20px_40px_rgba(211,184,127,0.3)] min-[420px]:w-72 sm:w-96 lg:w-[26rem] xl:w-[30rem]" />
+          <Logos tam="h-40 min-[420px]:h-44 sm:h-60 lg:h-72 xl:h-80" prioridade className="gap-4 drop-shadow-[0_20px_40px_rgba(211,184,127,0.3)] sm:gap-8" />
         </div>
       </div>
 

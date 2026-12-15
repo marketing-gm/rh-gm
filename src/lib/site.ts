@@ -5,7 +5,7 @@
  * Ordem: NEXT_PUBLIC_SITE_URL (domínio próprio, quando houver) → domínio de
  * produção que a Vercel informa sozinha → endereço atual como último recurso.
  */
-export const SITE_NAME = "CPPEM | Grupo Educacional";
+export const SITE_NAME = "CPPEM Colégio e Cursos";
 
 const FALLBACK_SITE_URL = "https://vagas-trabalho-grupo-cppem.vercel.app";
 

@@ -50,17 +50,9 @@ html[data-theme="dark"] {
   body {
     @apply bg-canvas text-ink antialiased transition-colors duration-300;
   }
-  /* Títulos em serifa (números "lining", sem o estilo antigo de algarismos) */
-  h1, h2, h3 {
+  h1, h2, h3, h4 {
     @apply font-display;
-    font-variant-numeric: lining-nums;
-    letter-spacing: -0.005em;
   }
-}
-
-/* Números nos títulos em serifa: algarismos alinhados (lining), não os "de texto antigo" */
-.font-display {
-  font-variant-numeric: lining-nums;
 }
 
 @layer components {
@@ -94,7 +86,7 @@ html[data-theme="dark"] {
     @apply hover:-translate-y-1 hover:shadow-lift;
   }
   .eyebrow {
-    @apply font-eyebrow text-xs font-semibold uppercase tracking-[0.2em] text-goldink;
+    @apply font-eyebrow text-sm font-bold uppercase tracking-[0.18em] text-goldink;
   }
   .toolbar-btn {
     @apply rounded px-2 py-1 text-sm text-brand-700 transition-colors hover:bg-brand-100;
@@ -111,12 +103,11 @@ html[data-theme="dark"] {
   --c-inkmuted: 120 113 108;
   background: rgb(247 246 243);
 }
-/* No RH, só o título da página usa a serifa; o resto é Inter (tabelas, números e menus) */
+.rh h1,
 .rh h2,
 .rh h3,
 .rh h4 {
   font-family: var(--font-inter), system-ui, sans-serif;
-  letter-spacing: normal;
 }
 .rh .card {
   border-radius: 0.75rem;
@@ -142,16 +133,6 @@ html[data-theme="dark"] {
 .rh textarea:focus-visible,
 .rh summary:focus-visible {
   outline-color: #1e2f5e;
-}
-
-/* Logo do grupo: a imagem vira máscara e a cor vem do texto (serve em fundo claro, escuro e nos dois temas) */
-.grupo-logo {
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
 }
 
 /* Acessibilidade: contorno visível ao navegar pelo teclado (não aparece ao clicar com o mouse) */
