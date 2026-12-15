@@ -35,7 +35,7 @@ export async function ogCard({ eyebrow, title, meta }: OgCardProps) {
     >
       <div style={{ display: "flex", alignItems: "center" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={grupo} width={280} height={70} alt="" />
+        <img src={grupo} width={280} height={76} alt="" />
       </div>
 
       <div style={{ display: "flex", flexDirection: "column" }}>
