@@ -70,7 +70,7 @@ export const LOGO_GRUPO_RATIO = 6.2112;
  * este arquivo é o mesmo desenho com as duas linhas mais próximas (as letras não foram alteradas).
  */
 export const LOGO_GRUPO_EMPILHADO = "/logos/grupo-cppem-empilhado.png";
-export const LOGO_GRUPO_EMPILHADO_RATIO = 3.7037;
+export const LOGO_GRUPO_EMPILHADO_RATIO = 3.6735;
 
 export function workTypeLabel(value?: WorkType | null): string {
   return WORK_TYPES.find((w) => w.value === value)?.label ?? "";
