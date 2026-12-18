@@ -19,7 +19,7 @@ export default function ProcessSection({ steps }: { steps: ContentItem[] }) {
               <span
                 aria-hidden
                 className="grid h-11 w-11 place-items-center rounded-full font-display text-lg font-extrabold text-brand-950"
-                style={{ background: "linear-gradient(150deg, #f0dcb0, #c9ae7a 55%, #af9256)" }}
+                style={{ background: "linear-gradient(150deg, #ffd878, #f2b01e 55%, #e79e00)" }}
               >
                 {i + 1}
               </span>

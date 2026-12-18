@@ -1,6 +1,6 @@
 # CPPEM Carreiras
 
-Sistema de **Vagas, Carreiras e RH** do **CPPEM Colégio e Cursos**, com:
+Sistema de **Vagas, Carreiras e RH** do **Grupo Mota**, com:
 
 - **Página pública** (`/carreiras`) — hero institucional, indicadores, busca e filtros, cards de vagas e página de detalhes.
 - **Formulário de candidatura próprio** (`/candidatura`) — as mesmas perguntas do formulário do Notion, com envio de currículo. Ao enviar, a pessoa já fica inscrita no processo seletivo.
@@ -213,6 +213,21 @@ não aparece no menu, no sitemap nem no Google (`noindex` e `robots.txt`).
 5. Após o deploy, acesse `https://SEU-DOMINIO.vercel.app/carreiras`.
 
 ---
+
+## 🏷️ Identidade visual (Grupo Mota)
+
+- **Logos** em `public/logos` (fundo transparente; os arquivos recebidos ficam, sem alterações,
+  em `public/logos/original`):
+  - `mota-simbolo-*`: o símbolo, que é o **logo** (cabeçalhos, menu, cultura, RH, ícone do site);
+  - `mota-logomarca-*`: símbolo + nome, só nos **rodapés** e nas imagens de compartilhamento;
+  - `empresas/*`: CPPEM Concursos, Colégio CPPEM e Unicive Caruaru (seção "Empresas do grupo").
+  - `branco` é para fundo escuro e `azul` para fundo claro. O componente `Logo` escolhe sozinho
+    conforme o tema. Nome do grupo em `GROUP_NAME` e empresas em `GROUP_COMPANIES`
+    (`src/lib/constants.ts`).
+- **Cores:** azul do símbolo (`brand`, em `tailwind.config.ts`) e amarelo (`accent`).
+- **Fontes:** Poppins nos títulos e rótulos (a família do logo) e Inter no texto corrido.
+- A **razão social** (Configurações → "Razão social") continua a da empresa e é a que aparece
+  como controladora na Política de Privacidade.
 
 ## 🧑‍💼 Sistema de RH — RH CPPEM
 

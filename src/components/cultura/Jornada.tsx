@@ -41,17 +41,17 @@ function Montanha({ trilha, variante, ativo }: { trilha: Trilha; variante: "alta
           <stop offset="1" stopColor="#1f2f62" />
         </linearGradient>
         <linearGradient id={`${uid}-neve`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fbf6e9" />
-          <stop offset="1" stopColor="#c3d0e6" />
+          <stop offset="0" stopColor="#fff8e6" />
+          <stop offset="1" stopColor="#c4d7f3" />
         </linearGradient>
         <linearGradient id={`${uid}-ouro`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f6ebcd" />
-          <stop offset="0.55" stopColor="#d3b87f" />
-          <stop offset="1" stopColor="#c9ae7a" />
+          <stop offset="0" stopColor="#ffeeba" />
+          <stop offset="0.55" stopColor="#f2b01e" />
+          <stop offset="1" stopColor="#f2b01e" />
         </linearGradient>
         <linearGradient id={`${uid}-neblina`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0f2150" stopOpacity="0" />
-          <stop offset="1" stopColor="#0f2150" stopOpacity="0.9" />
+          <stop offset="0" stopColor="#0f2859" stopOpacity="0" />
+          <stop offset="1" stopColor="#0f2859" stopOpacity="0.9" />
         </linearGradient>
         <filter id={`${uid}-brilho`} x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="b" />
@@ -71,7 +71,7 @@ function Montanha({ trilha, variante, ativo }: { trilha: Trilha; variante: "alta
 
       <path d={trilha.fundo} fill="#142355" />
       <path d={trilha.montanha} fill={`url(#${uid}-rocha)`} stroke="#fff" strokeOpacity="0.14" strokeWidth="1" strokeLinejoin="round" />
-      <path d={trilha.sombra} fill="#071230" opacity="0.38" />
+      <path d={trilha.sombra} fill="#081a3f" opacity="0.38" />
       <path d={trilha.neve} fill={`url(#${uid}-neve)`} opacity="0.92" strokeLinejoin="round" />
       <rect x="-400" y={altura * 0.78} width={largura + 800} height={altura * 0.22 + 2} fill={`url(#${uid}-neblina)`} />
 
@@ -83,14 +83,14 @@ function Montanha({ trilha, variante, ativo }: { trilha: Trilha; variante: "alta
       </g>
 
       {/* Trecho já percorrido (preenchido conforme a rolagem) */}
-      <g fill="none" stroke="#d3b87f" strokeWidth={espessura} strokeLinecap="round" filter={`url(#${uid}-brilho)`}>
+      <g fill="none" stroke="#f2b01e" strokeWidth={espessura} strokeLinecap="round" filter={`url(#${uid}-brilho)`}>
         {trechos.map((d, i) => (
           <path key={i} d={d} data-feito={i} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1} />
         ))}
       </g>
 
       {/* Pé da montanha */}
-      <circle cx={pe.x} cy={pe.y} r={raio * 0.8} fill="#0f2150" stroke="#fff" strokeOpacity="0.7" strokeWidth="1.5" />
+      <circle cx={pe.x} cy={pe.y} r={raio * 0.8} fill="#0f2859" stroke="#fff" strokeOpacity="0.7" strokeWidth="1.5" />
       {variante === "alta" && (
         <text x={pe.x + raio + 8} y={pe.y} dy=".35em" fontSize={fonte - 2} fontWeight={700} letterSpacing="2.2" fill="#fff" fillOpacity="0.6" style={{ fontFamily: "var(--font-display), system-ui, sans-serif" }}>
           INÍCIO
@@ -112,8 +112,8 @@ function Montanha({ trilha, variante, ativo }: { trilha: Trilha; variante: "alta
               cx={p.x}
               cy={p.y}
               r={atual ? raio * 1.25 : raio}
-              fill={feito ? "#d3b87f" : "#0f2150"}
-              stroke={feito ? "#f6ebcd" : "#fff"}
+              fill={feito ? "#f2b01e" : "#0f2859"}
+              stroke={feito ? "#ffeeba" : "#fff"}
               strokeOpacity={feito ? 1 : 0.75}
               strokeWidth={atual ? 2.5 : 1.8}
               style={{ transition: "fill .3s, r .3s" }}
@@ -125,7 +125,7 @@ function Montanha({ trilha, variante, ativo }: { trilha: Trilha; variante: "alta
               textAnchor={variante === "alta" ? (esquerda ? "end" : "start") : "middle"}
               fontSize={atual ? fonte + 2 : fonte}
               fontWeight={800}
-              fill={atual ? "#f6ebcd" : "#fff"}
+              fill={atual ? "#ffeeba" : "#fff"}
               fillOpacity={atual ? 1 : feito ? 0.85 : 0.6}
               style={{ fontFamily: "var(--font-display), system-ui, sans-serif", transition: "fill .3s, fill-opacity .3s" }}
             >
@@ -137,7 +137,7 @@ function Montanha({ trilha, variante, ativo }: { trilha: Trilha; variante: "alta
 
       {/* Bandeira do topo */}
       <g transform={`translate(${topo.x} ${topo.y})`}>
-        <circle cx="0" cy={-bandeira.mastro * 0.55} r={bandeira.mastro * 0.9} fill="#d3b87f" filter={`url(#${uid}-halo)`} style={{ opacity: chegou ? 0.4 : 0, transition: "opacity .7s ease" }} />
+        <circle cx="0" cy={-bandeira.mastro * 0.55} r={bandeira.mastro * 0.9} fill="#f2b01e" filter={`url(#${uid}-halo)`} style={{ opacity: chegou ? 0.4 : 0, transition: "opacity .7s ease" }} />
         <g
           style={{
             opacity: chegou ? 1 : 0.4,
@@ -157,7 +157,7 @@ function Montanha({ trilha, variante, ativo }: { trilha: Trilha; variante: "alta
             fontSize={bandeira.fonte}
             fontWeight={800}
             letterSpacing="1.6"
-            fill="#071230"
+            fill="#081a3f"
             style={{ fontFamily: "var(--font-display), system-ui, sans-serif" }}
           >
             TOPO
@@ -167,8 +167,8 @@ function Montanha({ trilha, variante, ativo }: { trilha: Trilha; variante: "alta
 
       {/* O ponto que sobe */}
       <g data-escalador transform={`translate(${pe.x} ${pe.y})`}>
-        <circle r={raio * 3} fill="#d3b87f" opacity="0.28" />
-        <circle r={raio * 1.55} fill="#fbf6e9" stroke="#071230" strokeWidth={raio * 0.35} />
+        <circle r={raio * 3} fill="#f2b01e" opacity="0.28" />
+        <circle r={raio * 1.55} fill="#fff8e6" stroke="#081a3f" strokeWidth={raio * 0.35} />
       </g>
     </svg>
   );

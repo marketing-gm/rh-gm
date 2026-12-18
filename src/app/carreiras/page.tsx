@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import EmpresasGrupo from "@/components/EmpresasGrupo";
 import Hero from "@/components/Hero";
 import AboutSection from "@/components/AboutSection";
 import JobsExplorer from "@/components/JobsExplorer";
@@ -56,6 +57,7 @@ export default async function CarreirasPage({ searchParams }: PageProps) {
             Boolean
           ) as string[]}
         />
+        <EmpresasGrupo />
         <JobsExplorer jobs={jobs} initialParams={params} />
         <AboutSection settings={settings} />
         <WhyWorkSection items={cleanItems(settings.why_items, DEFAULT_WHY_ITEMS)} />

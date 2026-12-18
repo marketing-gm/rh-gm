@@ -8,7 +8,7 @@ interface Valor {
 }
 
 /** Círculos da tríade: em cima, embaixo à esquerda, embaixo à direita (todos na mesma cor dourada). */
-const COR = "#d3b87f";
+const COR = "#f2b01e";
 const OPACIDADE = 0.26;
 const POS = [
   { cx: 240, cy: 135, tx: 240, ty: 100 },
@@ -30,8 +30,8 @@ export default function TriadeValores({ valores }: { valores: Valor[] }) {
         <svg viewBox="0 0 480 410" role="img" aria-label={`Tríade dos valores do CPPEM: ${valores.map((v) => v.titulo).join(", ")}.`} className="h-auto w-full">
           <defs>
             <radialGradient id="tv-brilho" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stopColor="#fbf6e9" stopOpacity="0.6" />
-              <stop offset="1" stopColor="#fbf6e9" stopOpacity="0" />
+              <stop offset="0" stopColor="#fff8e6" stopOpacity="0.6" />
+              <stop offset="1" stopColor="#fff8e6" stopOpacity="0" />
             </radialGradient>
           </defs>
           {POS.map((p, i) => (
@@ -53,7 +53,7 @@ export default function TriadeValores({ valores }: { valores: Valor[] }) {
               cy={p.cy}
               r={120}
               fill="none"
-              stroke="#d3b87f"
+              stroke="#f2b01e"
               strokeWidth={ativo === i ? 3.5 : 2}
               strokeOpacity={ativo === i ? 0.95 : 0.45}
               style={{ transition: "all .35s" }}
@@ -105,7 +105,7 @@ export default function TriadeValores({ valores }: { valores: Valor[] }) {
             <li
               key={v.titulo}
               className={`rounded-3xl border transition-colors duration-300 ${
-                on ? "border-[rgba(211,184,127,0.75)] bg-[rgba(211,184,127,0.1)] shadow-[0_24px_60px_-30px_rgba(211,184,127,0.7)]" : "border-[rgba(211,184,127,0.2)] bg-white/[0.03]"
+                on ? "border-[rgba(242,176,30,0.75)] bg-[rgba(242,176,30,0.1)] shadow-[0_24px_60px_-30px_rgba(242,176,30,0.7)]" : "border-[rgba(242,176,30,0.2)] bg-white/[0.03]"
               }`}
             >
               <button
@@ -113,15 +113,15 @@ export default function TriadeValores({ valores }: { valores: Valor[] }) {
                 onClick={() => setAtivo(i)}
                 aria-expanded={on}
                 aria-controls={`valor-desc-${i}`}
-                className="flex w-full items-center gap-3 rounded-3xl p-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d3b87f] sm:p-6"
+                className="flex w-full items-center gap-3 rounded-3xl p-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f2b01e] sm:p-6"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#d3b87f] font-display text-sm font-extrabold text-[#1a1409]">{i + 1}</span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f2b01e] font-display text-sm font-extrabold text-[#081a3f]">{i + 1}</span>
                 <span className="ci-gold-text text-2xl font-extrabold">{v.titulo}</span>
               </button>
               {/* a descrição abre e fecha suavemente, sem mudar o resto da página de lugar */}
               <div id={`valor-desc-${i}`} className={`grid transition-[grid-template-rows] duration-300 ease-out ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                 <div className="overflow-hidden">
-                  <p className={`px-5 pb-6 text-[1.02rem] leading-relaxed text-[#d6d0c2] transition-opacity duration-300 sm:px-6 ${on ? "opacity-100" : "opacity-0"}`}>{v.texto}</p>
+                  <p className={`px-5 pb-6 text-[1.02rem] leading-relaxed text-[#d3def2] transition-opacity duration-300 sm:px-6 ${on ? "opacity-100" : "opacity-0"}`}>{v.texto}</p>
                 </div>
               </div>
             </li>

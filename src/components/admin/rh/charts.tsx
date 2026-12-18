@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 /** Cor das barras: azul-marinho da marca (contraste ≥ 3:1 sobre o branco do painel). */
-const BAR = "#1e2f5e";
+const BAR = "#1d4a96";
 
 const nf = new Intl.NumberFormat("pt-BR");
 
@@ -349,7 +349,7 @@ export function Ring({ value, label }: { value: number; label: string }) {
   return (
     <span className="relative grid h-12 w-12 shrink-0 place-items-center" role="img" aria-label={`${label}: ${value}%`}>
       <svg viewBox="0 0 44 44" className="absolute inset-0 -rotate-90" aria-hidden>
-        <circle cx="22" cy="22" r={r} fill="none" stroke="#e3e9f3" strokeWidth="4" />
+        <circle cx="22" cy="22" r={r} fill="none" stroke="#e1ecfb" strokeWidth="4" />
         <circle cx="22" cy="22" r={r} fill="none" stroke={BAR} strokeWidth="4" strokeLinecap="round" strokeDasharray={`${(value / 100) * c} ${c}`} />
       </svg>
       <span className="text-[11px] font-semibold tabular-nums text-brand-950" aria-hidden>

@@ -59,7 +59,7 @@ export default function JobDetails({ job, apply }: JobDetailsProps) {
   return (
     <div>
       {/* Cabeçalho da vaga */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 py-12 text-white sm:py-16">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#2468d6] via-brand-600 to-brand-900 py-12 text-white sm:py-16">
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent-500/20 blur-3xl" />
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.07]"

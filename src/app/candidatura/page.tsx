@@ -12,7 +12,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Candidatura | Carreiras CPPEM",
-  description: "Envie a sua candidatura para as vagas do CPPEM Colégio e Cursos.",
+  description: "Envie a sua candidatura para as vagas do Grupo Mota.",
   robots: { index: false, follow: true },
 };
 
@@ -30,7 +30,7 @@ export default async function CandidaturaPage({
     <>
       <Header apply={applyTarget(settings)} />
       <main id="conteudo" tabIndex={-1} className="outline-none">
-        <div className="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 py-10 text-white sm:py-14">
+        <div className="bg-gradient-to-br from-[#2468d6] via-brand-600 to-brand-900 py-10 text-white sm:py-14">
           <div className="container-page max-w-3xl">
             <Link
               href={preselected ? `/carreiras/${preselected.slug}` : "/carreiras#vagas"}

@@ -1,6 +1,6 @@
 const NF = new Intl.NumberFormat("pt-BR");
 // Azul-marinho → azul → dourado CPPEM (texto branco com contraste ≥ 4.5:1 em todos)
-const FILL = ["#0b1a40", "#1e2f5e", "#8a7040", "#6e5a33"];
+const FILL = ["#0d2354", "#1d4a96", "#9a6400", "#7a4f00"];
 
 export interface FunnelChartStep {
   label: string;

@@ -77,12 +77,12 @@ export default function RhSetupCard({
           checked={enabled}
           disabled={!ready && !enabled}
           onChange={(e) => onEnabled(e.target.checked)}
-          className="h-5 w-5 accent-[#122a5c]"
+          className="h-5 w-5 accent-[#12306e]"
         />
         <span className="font-semibold text-brand-900">Receber candidaturas pelo formulário do site</span>
       </label>
       <label className="flex cursor-pointer items-center gap-3">
-        <input type="checkbox" checked={autoAi} onChange={(e) => onAutoAi(e.target.checked)} className="h-5 w-5 accent-[#122a5c]" />
+        <input type="checkbox" checked={autoAi} onChange={(e) => onAutoAi(e.target.checked)} className="h-5 w-5 accent-[#12306e]" />
         <span className="text-brand-900">Avaliar cada candidatura nova com IA automaticamente</span>
       </label>
       <p className="text-sm text-brand-500">

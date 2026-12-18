@@ -36,16 +36,12 @@ export default async function QuestionarioPage({ searchParams }: { searchParams:
     <>
       <header className="border-b border-line bg-surface">
         <div className="container-page flex h-[64px] max-w-3xl items-center justify-between gap-4">
-          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <Logo variant="cppem" className="-my-1 h-11 sm:h-14" />
-            <span className="h-8 w-px bg-line" aria-hidden />
-            <Logo variant="colegio" className="-my-1 h-11 sm:h-14" />
-          </div>
+          <Logo className="h-11 sm:h-12" />
           <ThemeToggle />
         </div>
       </header>
       <main id="conteudo" tabIndex={-1} className="outline-none">
-        <div className="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 py-10 text-white sm:py-14">
+        <div className="bg-gradient-to-br from-[#2468d6] via-brand-600 to-brand-900 py-10 text-white sm:py-14">
           <div className="container-page max-w-3xl">
             <p className="font-eyebrow text-sm font-bold uppercase tracking-[0.2em] text-accent-300">Processo seletivo</p>
             <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">{firstName ? `${firstName}, como você agiria?` : "Como você agiria?"}</h1>

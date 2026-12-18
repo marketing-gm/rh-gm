@@ -6,9 +6,9 @@ import { FRASES, SALAS, SIMBOLOS_DEF } from "@/lib/cultura-interna";
 function Sub({ eyebrow, titulo, children }: { eyebrow?: string; titulo: string; children?: React.ReactNode }) {
   return (
     <div className="mb-8 max-w-2xl" data-reveal>
-      {eyebrow && <span className="font-eyebrow text-xs font-bold uppercase tracking-[0.24em] text-[#d3b87f]">{eyebrow}</span>}
+      {eyebrow && <span className="font-eyebrow text-xs font-bold uppercase tracking-[0.24em] text-[#f2b01e]">{eyebrow}</span>}
       <h3 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{titulo}</h3>
-      {children && <p className="mt-3 text-base leading-relaxed text-[#c9c3b4] sm:text-lg">{children}</p>}
+      {children && <p className="mt-3 text-base leading-relaxed text-[#c4d3ee] sm:text-lg">{children}</p>}
     </div>
   );
 }
@@ -19,7 +19,7 @@ export default function Simbolos() {
       {/* ---------- Camisas ---------- */}
       <div id="camisas" className="scroll-mt-20">
         <Sub eyebrow="Valor: Disciplina" titulo="Camisas" />
-        <figure data-reveal className="group max-w-2xl overflow-hidden rounded-3xl border border-[rgba(211,184,127,0.28)] bg-black shadow-[0_30px_70px_-34px_rgba(0,0,0,0.9)]">
+        <figure data-reveal className="group max-w-2xl overflow-hidden rounded-3xl border border-[rgba(242,176,30,0.28)] bg-black shadow-[0_30px_70px_-34px_rgba(0,0,0,0.9)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/cultura-interna/camisa-preta.webp"
@@ -63,9 +63,9 @@ export default function Simbolos() {
                 key={s.tipo}
                 data-reveal
                 style={{ ["--d" as string]: `${i * 100}ms` }}
-                className="flex flex-col gap-1 rounded-2xl border border-[rgba(211,184,127,0.25)] bg-white/[0.03] px-6 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+                className="flex flex-col gap-1 rounded-2xl border border-[rgba(242,176,30,0.25)] bg-white/[0.03] px-6 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
               >
-                <span className="font-eyebrow text-sm font-bold uppercase tracking-[0.2em] text-[#8f897b]">{s.tipo}</span>
+                <span className="font-eyebrow text-sm font-bold uppercase tracking-[0.2em] text-[#8ea2c6]">{s.tipo}</span>
                 <span className="ci-gold-text text-2xl font-extrabold sm:text-right">{s.nome}</span>
               </li>
             ))}
@@ -80,9 +80,9 @@ export default function Simbolos() {
                 key={f}
                 data-reveal
                 style={{ ["--d" as string]: `${i * 100}ms` }}
-                className="relative overflow-hidden rounded-2xl border border-[rgba(211,184,127,0.25)] bg-gradient-to-br from-[rgba(211,184,127,0.1)] to-transparent px-6 py-5"
+                className="relative overflow-hidden rounded-2xl border border-[rgba(242,176,30,0.25)] bg-gradient-to-br from-[rgba(242,176,30,0.1)] to-transparent px-6 py-5"
               >
-                <span aria-hidden className="absolute -left-1 -top-6 select-none font-display text-8xl font-extrabold leading-none text-[#d3b87f]/20">
+                <span aria-hidden className="absolute -left-1 -top-6 select-none font-display text-8xl font-extrabold leading-none text-[#f2b01e]/20">
                   “
                 </span>
                 <p className="relative text-xl font-extrabold leading-snug text-white sm:text-2xl">{f}</p>

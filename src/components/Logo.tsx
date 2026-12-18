@@ -1,52 +1,40 @@
-import { LOGO_CPPEM, LOGO_COLEGIO } from "@/lib/constants";
-
-type LogoVariant = "cppem" | "colegio";
+import { GROUP_NAME, LOGOS_MOTA } from "@/lib/constants";
 
 interface LogoProps {
-  /** Qual logo exibir. Padrão: cppem. */
-  variant?: LogoVariant;
-  /** Altura da imagem do logo (classe Tailwind, ex.: "h-10"). */
+  /** "simbolo" é o logo; "logomarca" (símbolo + nome) fica nos rodapés. */
+  variant?: "simbolo" | "logomarca";
+  /**
+   * "auto" troca sozinho com o tema do site (azul no claro, branco no escuro);
+   * "sobre-escuro" e "sobre-claro" fixam a versão, para fundos que não mudam.
+   */
+  tone?: "auto" | "sobre-escuro" | "sobre-claro";
+  /** Altura (ou largura) pela classe do Tailwind, ex.: "h-10". */
   className?: string;
-  /** Exibe o nome do grupo ao lado do logo. */
-  withWordmark?: boolean;
-  /** Cor do wordmark (sobre fundo escuro use claro). */
-  wordmarkClassName?: string;
+  priority?: boolean;
 }
 
-const SRC: Record<LogoVariant, { src: string; alt: string }> = {
-  cppem: { src: LOGO_CPPEM, alt: "CPPEM" },
-  colegio: { src: LOGO_COLEGIO, alt: "Colégio CPPEM" },
-};
-
-/**
- * Logo oficial (original dos brandbooks CPPEM / Colégio).
- * Arquivos locais em /public/logos (480x480), já otimizados.
- */
-export default function Logo({
-  variant = "cppem",
-  className = "h-10",
-  withWordmark = false,
-  wordmarkClassName = "text-white",
-}: LogoProps) {
-  const { src, alt } = SRC[variant];
+/** Logo do Grupo Mota, com fundo transparente (arquivos originais em /public/logos/original). */
+export default function Logo({ variant = "simbolo", tone = "auto", className = "h-10", priority = false }: LogoProps) {
+  const { branco, azul, ratio } = LOGOS_MOTA[variant];
+  const img = (src: string, extra: string, hidden: boolean) => (
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img
+      src={src}
+      alt={hidden ? "" : GROUP_NAME}
+      aria-hidden={hidden || undefined}
+      width={Math.round(ratio * 100)}
+      height={100}
+      decoding="async"
+      fetchPriority={priority ? "high" : undefined}
+      className={`${className} ${extra} w-auto max-w-full object-contain`}
+    />
+  );
+  if (tone === "sobre-escuro") return img(branco, "", false);
+  if (tone === "sobre-claro") return img(azul, "", false);
   return (
-    <span className="flex items-center gap-3">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt={alt}
-        width={480}
-        height={480}
-        decoding="async"
-        className={`${className} w-auto object-contain`}
-      />
-      {withWordmark && (
-        <span className={`hidden leading-tight sm:block ${wordmarkClassName}`}>
-          <span className="block text-xs font-medium uppercase tracking-[0.2em] opacity-80">
-            Colégio e Cursos
-          </span>
-        </span>
-      )}
-    </span>
+    <>
+      {img(azul, "logo-claro", false)}
+      {img(branco, "logo-escuro", true)}
+    </>
   );
 }

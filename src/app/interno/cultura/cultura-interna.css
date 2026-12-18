@@ -4,32 +4,32 @@
    ========================================================================== */
 
 html:has(.ci-root) {
-  background: #06070b;
+  background: #07173a;
   color-scheme: dark;
 }
 
 .ci-root {
-  --ci-bg: #06070b;
-  --ci-bg2: #0c0d14;
+  --ci-bg: #07173a;
+  --ci-bg2: #0b1f4a;
   --ci-panel: rgba(255, 255, 255, 0.035);
-  --ci-gold: #d3b87f;
-  --ci-gold-hi: #f6e3a8;
-  --ci-gold-lo: #9c7a3c;
-  --ci-line: rgba(211, 184, 127, 0.22);
-  --ci-text: #f4efe4;
-  --ci-mute: #aaa496;
+  --ci-gold: #f2b01e;
+  --ci-gold-hi: #ffd26a;
+  --ci-gold-lo: #b57900;
+  --ci-line: rgba(242, 176, 30, 0.22);
+  --ci-text: #f2f6ff;
+  --ci-mute: #9fb1d2;
   position: relative;
   min-height: 100vh;
   background:
-    radial-gradient(1200px 600px at 85% -10%, rgba(211, 184, 127, 0.1), transparent 60%),
-    radial-gradient(900px 500px at -10% 30%, rgba(30, 47, 94, 0.35), transparent 60%),
+    radial-gradient(1200px 600px at 85% -10%, rgba(242, 176, 30, 0.1), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(29, 74, 150, 0.35), transparent 60%),
     var(--ci-bg);
   color: var(--ci-text);
   overflow-x: clip;
 }
 
 .ci-gold-text {
-  background: linear-gradient(135deg, #fff3cd 0%, #e8cf94 38%, #c19a52 70%, #f1d99b 100%);
+  background: linear-gradient(135deg, #ffeab0 0%, #f7c451 38%, #e79e00 70%, #ffdf8a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -87,7 +87,7 @@ html:has(.ci-root) {
   height: var(--s, 4px);
   border-radius: 999px;
   background: radial-gradient(circle, #fff1c6, #e3b85a 55%, transparent 70%);
-  box-shadow: 0 0 10px 2px rgba(227, 184, 90, 0.55);
+  box-shadow: 0 0 10px 2px rgba(242, 176, 30, 0.55);
   animation: ci-ember var(--t, 12s) linear var(--dl, 0s) infinite;
   opacity: 0;
 }

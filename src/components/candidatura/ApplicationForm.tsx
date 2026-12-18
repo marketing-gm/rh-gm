@@ -254,7 +254,7 @@ export default function ApplicationForm({ jobs, preselectedId, whatsappGroupUrl 
                         key={v}
                         className={`flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold ${screen[k] === v ? "border-accent-500 bg-goldfaint text-ink" : "border-line2 text-inksoft hover:border-goldline"}`}
                       >
-                        <input type="radio" name={`pe-${q.id}`} checked={screen[k] === v} onChange={() => setScreen({ ...screen, [k]: v })} className="h-4 w-4 accent-[#8a7040]" />
+                        <input type="radio" name={`pe-${q.id}`} checked={screen[k] === v} onChange={() => setScreen({ ...screen, [k]: v })} className="h-4 w-4 accent-[#9a6400]" />
                         {v === "sim" ? "Sim" : "Não"}
                       </label>
                     ))}
@@ -399,7 +399,7 @@ export default function ApplicationForm({ jobs, preselectedId, whatsappGroupUrl 
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           {SOURCE_OPTIONS.map((o) => (
             <label key={o} className="flex cursor-pointer items-center gap-3 rounded-xl px-1 py-1.5 text-sm text-inksoft">
-              <input type="checkbox" checked={f.origem.includes(o)} onChange={() => toggle("origem", o)} className="h-4 w-4 accent-[#8a7040]" />
+              <input type="checkbox" checked={f.origem.includes(o)} onChange={() => toggle("origem", o)} className="h-4 w-4 accent-[#9a6400]" />
               {o}
             </label>
           ))}
@@ -413,7 +413,7 @@ export default function ApplicationForm({ jobs, preselectedId, whatsappGroupUrl 
             type="checkbox"
             checked={f.consentimento}
             onChange={(e) => set("consentimento", e.target.checked)}
-            className="mt-1 h-4 w-4 shrink-0 accent-[#8a7040]"
+            className="mt-1 h-4 w-4 shrink-0 accent-[#9a6400]"
             {...aria("consentimento")}
           />
           <span>

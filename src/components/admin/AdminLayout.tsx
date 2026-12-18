@@ -156,7 +156,7 @@ export default function AdminLayout({
 function Wordmark() {
   return (
     <span className="flex items-center gap-2.5">
-      <Logo className="h-8" />
+      <Logo tone="sobre-escuro" className="h-8" />
       <span className="leading-none">
         <span className="block text-[15px] font-semibold tracking-tight text-white">
           RH <span className="text-accent-300">CPPEM</span>

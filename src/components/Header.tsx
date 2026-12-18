@@ -8,15 +8,15 @@ interface HeaderProps {
   apply: ApplyTarget;
 }
 
-/** Cabeçalho branco e limpo: as duas marcas, o link da cultura e o botão de candidatura. */
+/** Cabeçalho branco e limpo: o logo do grupo, o link da cultura e o botão de candidatura. */
 export default function Header({ apply }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 shadow-soft backdrop-blur">
       <div className="container-page flex h-[68px] items-center justify-between gap-4">
-        <Link href="/carreiras" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label="CPPEM Colégio e Cursos — Carreiras">
-          <Logo variant="cppem" className="h-12 sm:h-[60px] -my-1" />
-          <span className="h-9 w-px bg-line" aria-hidden />
-          <Logo variant="colegio" className="h-12 sm:h-[60px] -my-1" />
+        <Link href="/carreiras" className="flex min-w-0 items-center gap-3" aria-label="Grupo Mota — Carreiras">
+          <Logo className="h-11 sm:h-12" priority />
+          <span className="hidden h-8 w-px bg-line sm:block" aria-hidden />
+          <span className="hidden font-eyebrow text-[13px] font-medium uppercase tracking-[0.2em] text-inkmuted sm:block">Carreiras</span>
         </Link>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-3">
