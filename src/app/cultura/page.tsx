@@ -60,8 +60,8 @@ export default async function CulturaPage() {
                 </span>
               </h1>
               <p className="mt-7 max-w-2xl text-xl leading-snug text-brand-100 sm:text-2xl">
-                A forma <span className="font-semibold text-emerald-300">como trabalhamos</span> e{" "}
-                <span className="font-semibold text-rose-300">como não trabalhamos</span>.
+                A forma <span className="font-semibold text-white">como trabalhamos</span> e{" "}
+                <span className="font-semibold text-white">como não trabalhamos</span>.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <a href="#valores" className="btn-primary">

@@ -59,7 +59,8 @@ export const GROUP_LINKEDIN = "https://www.linkedin.com/company/grupomota";
  * "mono" (todo branco) é para o azul-escuro, "ouro" (branco + dourado) para o tema escuro (carvão) e "azul" para fundo claro.
  */
 export const LOGOS_MOTA = {
-  simbolo: { mono: "/logos/mota-simbolo-mono.png", ouro: "/logos/mota-simbolo-ouro.png", azul: "/logos/mota-simbolo-azul.png", ratio: 1 },
+  // `hd` (1000px) é para o símbolo grande (heros); o padrão (256px) serve para navbar, ícones e usos pequenos
+  simbolo: { mono: "/logos/mota-simbolo-mono.png", ouro: "/logos/mota-simbolo-ouro.png", azul: "/logos/mota-simbolo-azul.png", ratio: 1, hd: { mono: "/logos/mota-simbolo-hd-mono.png", ouro: "/logos/mota-simbolo-hd-ouro.png", azul: "/logos/mota-simbolo-hd-azul.png" } },
   logomarca: { mono: "/logos/mota-logomarca-mono.png", ouro: "/logos/mota-logomarca-ouro.png", azul: "/logos/mota-logomarca-azul.png", ratio: 3.88 },
 } as const;
 

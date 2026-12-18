@@ -11,13 +11,16 @@ interface LogoProps {
   /** Altura (ou largura) pela classe do Tailwind, ex.: "h-10". */
   className?: string;
   priority?: boolean;
+  /** Arquivo grande (1000px) do símbolo, para usos grandes como as heros. */
+  hd?: boolean;
   /** Imagem decorativa (quando o nome já aparece em texto ao lado). */
   decorative?: boolean;
 }
 
 /** Logo do Grupo Mota, com fundo transparente (arquivos originais em /public/logos/original). */
-export default function Logo({ variant = "simbolo", tone = "auto", className = "h-10", priority = false, decorative = false }: LogoProps) {
-  const set = LOGOS_MOTA[variant];
+export default function Logo({ variant = "simbolo", tone = "auto", className = "h-10", priority = false, hd = false, decorative = false }: LogoProps) {
+  const base = LOGOS_MOTA[variant];
+  const set = hd && variant === "simbolo" ? { ...base, ...LOGOS_MOTA.simbolo.hd } : base;
   const img = (src: string, extra: string, hidden: boolean) => (
     /* eslint-disable-next-line @next/next/no-img-element */
     <img
