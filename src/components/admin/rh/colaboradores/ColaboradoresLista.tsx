@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import ActionMenu from "@/components/admin/ui/ActionMenu";
 import { Avatar, Segmented } from "../charts";
@@ -35,7 +34,6 @@ const uniq = (xs: (string | null)[]) => [...new Set(xs.map((x) => (x ?? "").trim
 
 /** Lista do banco de colaboradores: busca, filtros, ativar/inativar e exportação. */
 export default function ColaboradoresLista({ todos, onChanged }: { todos: Colaborador[]; onChanged: () => void }) {
-  const router = useRouter();
   const [filtro, setFiltro] = useState<Filtro>("ativo");
   const [busca, setBusca] = useState("");
   const [setor, setSetor] = useState("");
@@ -80,7 +78,7 @@ export default function ColaboradoresLista({ todos, onChanged }: { todos: Colabo
   }
 
   return (
-    <section aria-label="Lista de colaboradores" className="rounded-lg border border-stone-200 bg-white">
+    <section aria-label="Lista de colaboradores" className="min-h-[34rem] rounded-lg border border-stone-200 bg-white">
       <div className="flex flex-wrap items-center gap-3 border-b border-stone-200 p-4">
         <Segmented<Filtro>
           label="Situação"
@@ -128,7 +126,7 @@ export default function ColaboradoresLista({ todos, onChanged }: { todos: Colabo
       {lista.length === 0 ? (
         <p className="p-8 text-center text-sm text-stone-500">Nenhum colaborador encontrado com esses filtros.</p>
       ) : (
-        <div className="overflow-x-auto">
+        <div>
           <table className="w-full text-left text-sm">
             <thead className="border-b border-stone-200 text-[12px] uppercase tracking-wide text-stone-500">
               <tr>
@@ -138,7 +136,7 @@ export default function ColaboradoresLista({ todos, onChanged }: { todos: Colabo
                 <th className="hidden px-3 py-2.5 font-medium md:table-cell">Admissão</th>
                 <th className="hidden px-3 py-2.5 font-medium md:table-cell">Contato</th>
                 <th className="px-3 py-2.5 font-medium">Situação</th>
-                <th className="px-3 py-2.5" />
+                <th className="hidden px-3 py-2.5 text-right font-medium md:table-cell">Ficha</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-100">
@@ -147,7 +145,7 @@ export default function ColaboradoresLista({ todos, onChanged }: { todos: Colabo
                 const wa = whatsappLink(c.telefone);
                 return (
                   <tr key={c.id} className="hover:bg-stone-50/70">
-                    <td className="max-w-[200px] px-4 py-3 md:max-w-none">
+                    <td className="max-w-[200px] px-4 py-3.5 md:max-w-none">
                       <Link href={`/admin/colaboradores/${c.id}`} className="flex min-w-0 items-center gap-3 font-medium text-brand-950 hover:underline">
                         <Avatar name={c.nome} size="sm" />
                         <span className="min-w-0">
@@ -205,16 +203,20 @@ export default function ColaboradoresLista({ todos, onChanged }: { todos: Colabo
                         </span>
                       )}
                     </td>
-                    <td className="px-3 py-3 text-right">
+                    <td className="whitespace-nowrap px-3 py-3 text-right">
+                      <div className="flex items-center justify-end gap-1">
+                      <Link href={`/admin/colaboradores/${c.id}`} className="hidden rounded-lg border border-stone-200 px-3 py-1.5 md:inline-flex text-xs font-semibold text-brand-800 hover:bg-stone-50">
+                        Abrir ficha
+                      </Link>
                       <ActionMenu
                         ariaLabel={`Ações para ${c.nome}`}
                         label="⋯"
                         className="rounded-md px-2 py-1 text-lg leading-none text-stone-500 hover:bg-stone-100 hover:text-brand-950"
                         items={[
-                          { label: "Abrir ficha", onSelect: () => router.push(`/admin/colaboradores/${c.id}`) },
                           { label: c.status === "ativo" ? "Desligar (inativar)" : "Reativar", danger: c.status === "ativo", onSelect: () => setAlvo(c) },
                         ]}
                       />
+                      </div>
                     </td>
                   </tr>
                 );
