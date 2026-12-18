@@ -95,6 +95,23 @@ html[data-theme="dark"] .scope-deep {
 .bg-deep-solid {
   background: var(--deep-solid);
 }
+/* Aba "Empresas Grupo Mota": no celular fica sobre o fundo claro; no computador encosta na hero */
+.aba-empresas {
+  background: var(--deep-solid);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-bottom: 0;
+}
+html[data-theme="dark"] .aba-empresas {
+  background: #2a303c;
+}
+@media (min-width: 768px) {
+  .aba-empresas,
+  html[data-theme="dark"] .aba-empresas {
+    background: rgb(255 255 255 / 0.08);
+    border-color: rgb(255 255 255 / 0.2);
+    backdrop-filter: blur(4px);
+  }
+}
 
 @layer components {
   .container-page {
