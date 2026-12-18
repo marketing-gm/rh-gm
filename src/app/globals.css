@@ -93,7 +93,7 @@ html[data-theme="dark"] {
   }
 }
 
-/* RH CPPEM (área administrativa): visual de ferramenta de trabalho, sóbrio.
+/* RH GM (área administrativa): visual de ferramenta de trabalho, sóbrio.
    Fundo neutro, linhas finas, cantos discretos e uma só família de letra. */
 .rh {
   --c-canvas: 244 247 252;

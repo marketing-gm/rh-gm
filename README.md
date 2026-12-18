@@ -229,9 +229,9 @@ não aparece no menu, no sitemap nem no Google (`noindex` e `robots.txt`).
 - A **razão social** (Configurações → "Razão social") continua a da empresa e é a que aparece
   como controladora na Política de Privacidade.
 
-## 🧑‍💼 Sistema de RH — RH CPPEM
+## 🧑‍💼 Sistema de RH — RH GM
 
-A área administrativa (`/admin`) se chama **RH CPPEM**. O nome fica em
+A área administrativa (`/admin`) se chama **RH GM**. O nome fica em
 `SYSTEM_NAME` (`src/lib/constants.ts`) e aparece no menu, no login e na aba do
 navegador. O visual da área administrativa usa a classe `.rh` (em
 `src/app/globals.css`): fundo neutro, linhas finas e cantos discretos.

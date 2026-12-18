@@ -44,7 +44,7 @@ export default function LoginPage() {
           </span>
           <div className="leading-tight">
             <h1 className="text-lg font-semibold tracking-tight text-brand-950">
-              RH <span className="text-accent-600">CPPEM</span>
+              RH <span className="text-accent-600">GM</span>
             </h1>
             <p className="text-[13px] text-stone-500">Recrutamento e seleção · Grupo Mota</p>
           </div>

@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   // Nome do sistema na aba do navegador em toda a área administrativa
-  title: { absolute: "RH CPPEM" },
+  title: { absolute: "RH GM" },
   robots: { index: false, follow: false },
 };
 
