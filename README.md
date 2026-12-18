@@ -245,7 +245,8 @@ navegador. O visual da área administrativa usa a classe `.rh` (em
 1. Rode no SQL Editor do Supabase, nessa ordem, `supabase/migrations/0010_rh.sql`,
    `0011_rh_status_vagas_roteiro.sql`, `0012_rh_mensagens_copiloto.sql`,
    `0013_rh_cultura_eliminatorias.sql`, `0014_rh_lgpd_retencao.sql`,
-   `0015_rh_uso_ia.sql` e `0016_linkedin_grupomota.sql`.
+   `0015_rh_uso_ia.sql`, `0016_linkedin_grupomota.sql`, `0017_grupo_mota_textos.sql` e
+   `0018_rh_colaboradores.sql`.
 2. Na Vercel → **Settings → Environment Variables**, adicione:
    - `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`);
    - `DEEPSEEK_API_KEY` (opcional, para o scorecard de IA; crie em platform.deepseek.com → API keys e coloque saldo).
@@ -423,13 +424,39 @@ Filtros por funil e período (90 dias, 6 meses, 12 meses ou tudo).
 - **Conversão por vaga**.
 - As tabelas baixam em CSV (abre no Excel).
 
+### Colaboradores (`/admin/colaboradores`)
+
+Banco de todas as pessoas do Grupo Mota, no lugar da planilha do Notion.
+
+- **Painel** no topo: colaboradores ativos, inativos, admissões e desligamentos em 12
+  meses, tempo médio de casa, evolução do quadro mês a mês, distribuição por setor,
+  unidade, vínculo e tempo de casa, e a qualidade do cadastro (quem está sem código
+  de conduta, autorização de imagem, CPF, banco, endereço…).
+- **Lista** com busca, filtros (situação, setor, vínculo, "só com pendências") e
+  exportação em CSV (só contato e contratação, sem CPF nem dados bancários).
+- **Ficha completa**: contratação, documentos pessoais, contato, endereço, dados
+  bancários, representante legal (menor de idade), termos assinados, observações e
+  histórico (cadastro, desligamento, reativação). CPF, RG, conta, Pix e salário
+  aparecem mascarados até marcar **Mostrar dados sensíveis**.
+- **Desligar / Reativar**: pede a data e o motivo; a ficha e os documentos continuam
+  guardados. O histórico é gravado pelo banco.
+- **Documentos**: PDF, Word ou imagem de até 20 MB no bucket privado `colaboradores`
+  (abrem por link temporário de 5 minutos).
+- **Importar da planilha antiga**: o SQL com os dados fica fora do repositório (tem
+  dados pessoais). Para enviar os PDFs de uma vez, rode no seu computador
+  `node scripts/importar-documentos-colaboradores.mjs "<pasta>" --csv="<planilha.csv>"`
+  (simula; adicione `--enviar` para enviar de verdade).
+
+Tudo é privado: só quem tem login no admin lê ou grava (RLS), e nada aparece no site público.
+
 ### Dados pessoais (LGPD)
 
 Os dados ficam no Supabase, acessíveis só para quem tem login no admin. Os
 currículos ficam em bucket privado e abrem por links temporários. "Excluir" na
 ficha apaga a pessoa, as candidaturas, o histórico, as entrevistas e o currículo.
 A Política de Privacidade (`/privacidade`) descreve a coleta, o uso de IA e o
-prazo de guarda (até 2 anos após o último envio).
+prazo de guarda (até 2 anos após o último envio). Os dados de colaboradores
+(CPF, RG, banco, salário) ficam só no banco privado e nunca vão para o repositório.
 
 **Rotina de prazo de guarda** (`/admin/configuracoes/lgpd`, também avisada no
 painel de pendências):
