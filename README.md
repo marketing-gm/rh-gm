@@ -221,12 +221,12 @@ não aparece no menu, no sitemap nem no Google (`noindex` e `robots.txt`).
   - `mota-simbolo-*`: o símbolo, que é o **logo** (junto do nome "Grupo Mota" nas barras de
     navegação, via `BrandLockup`); `mota-logomarca-*`: símbolo + nome, só nos **rodapés** e nas
     imagens de compartilhamento; `empresas/*`: CPPEM Concursos, Colégio CPPEM e Unicive Caruaru
-    (seção "Empresas do grupo").
+    (faixa compacta "Empresas Grupo Mota", logo a logo).
   - Versões: `mono` (todo branco, sobre o azul-escuro), `ouro` (branco + dourado, sobre o carvão
     do tema escuro) e `azul` (fundo claro). O componente `Logo` escolhe sozinho conforme o tema.
     Nome do grupo em `GROUP_NAME` e empresas em `GROUP_COMPANIES` (`src/lib/constants.ts`).
 - **Cores e temas:** o site de vagas é majoritariamente azul-escuro (`#081b40`, o do logo): barra
-  de navegação, hero, "Empresas do grupo", "Sobre", "Como funciona", "Conecte-se" e rodapé
+  de navegação, hero, faixa de empresas do grupo, "Sobre", "Como funciona", "Conecte-se" e rodapé
   (`.bg-deep` e `.scope-deep` em `globals.css`). O **tema escuro** (botão do solzinho) vira
   carvão (`#1c2029`) com o logo dourado. Amarelo do símbolo (`accent`) nos destaques.
 - **Fontes:** Poppins nos títulos e rótulos (a família do logo) e Inter no texto corrido.
