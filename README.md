@@ -225,8 +225,8 @@ navegador. O visual da área administrativa usa a classe `.rh` (em
 
 1. Rode no SQL Editor do Supabase, nessa ordem, `supabase/migrations/0010_rh.sql`,
    `0011_rh_status_vagas_roteiro.sql`, `0012_rh_mensagens_copiloto.sql`,
-   `0013_rh_cultura_eliminatorias.sql`, `0014_rh_lgpd_retencao.sql` e
-   `0015_rh_uso_ia.sql`.
+   `0013_rh_cultura_eliminatorias.sql`, `0014_rh_lgpd_retencao.sql`,
+   `0015_rh_uso_ia.sql` e `0016_linkedin_grupomota.sql`.
 2. Na Vercel → **Settings → Environment Variables**, adicione:
    - `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`);
    - `DEEPSEEK_API_KEY` (opcional, para o scorecard de IA; crie em platform.deepseek.com → API keys e coloque saldo).

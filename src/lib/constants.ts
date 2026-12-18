@@ -107,7 +107,7 @@ export const BRANDS: Brand[] = [
       { key: "threads", label: "Threads", href: "https://www.threads.net/@cppemconcursos" },
       { key: "facebook", label: "Facebook", href: "https://www.facebook.com/people/Cppem-Cursos-preparat%C3%B3rios/61550943416378/" },
       { key: "x", label: "X", href: "https://x.com/cppem_concursos" },
-      { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/cppem" },
+      { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/grupomota" },
     ],
   },
   {
