@@ -32,7 +32,7 @@ export default function Valores() {
   return (
     <Capitulo id="valores" numero={4} eyebrow="Passo 4 · O que orienta nossas escolhas" titulo="Valores" definicao="O que orienta nossas escolhas.">
       <blockquote data-reveal className="relative mx-auto mb-16 max-w-4xl text-center sm:mb-20">
-        <span aria-hidden className="absolute -top-10 left-1/2 -translate-x-1/2 select-none font-display text-[8rem] font-extrabold leading-none text-[#d3b87f]/20">
+        <span aria-hidden className="absolute -top-10 left-1/2 -translate-x-1/2 select-none font-display text-[8rem] font-extrabold leading-none text-[#f2b01e]/20">
           “
         </span>
         <p className="relative text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
@@ -46,7 +46,7 @@ export default function Valores() {
 
       <div id="agir" className="mt-24 scroll-mt-20 sm:mt-32">
         <div className="mb-10 max-w-3xl" data-reveal>
-          <span className="font-eyebrow text-xs font-bold uppercase tracking-[0.24em] text-[#d3b87f]">O nosso jeito de agir</span>
+          <span className="font-eyebrow text-xs font-bold uppercase tracking-[0.24em] text-[#f2b01e]">O nosso jeito de agir</span>
           <h3 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">A forma como agimos, e como não agimos</h3>
         </div>
         <div className="grid gap-6 md:grid-cols-2">

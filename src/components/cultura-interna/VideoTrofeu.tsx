@@ -58,7 +58,7 @@ export default function VideoTrofeu({ src, poster, titulo }: Props) {
   };
 
   return (
-    <div className="group relative aspect-video overflow-hidden rounded-3xl border border-[rgba(211,184,127,0.3)] bg-[#e9e9ea] shadow-[0_30px_70px_-34px_rgba(0,0,0,0.9)]">
+    <div className="group relative aspect-video overflow-hidden rounded-3xl border border-[rgba(242,176,30,0.3)] bg-[#e9e9ea] shadow-[0_30px_70px_-34px_rgba(0,0,0,0.9)]">
       <video
         ref={video}
         src={src}
@@ -74,7 +74,7 @@ export default function VideoTrofeu({ src, poster, titulo }: Props) {
         type="button"
         onClick={alternar}
         aria-label={tocando ? `Pausar o vídeo: ${titulo}` : `Assistir ao vídeo: ${titulo}`}
-        className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/65 text-[#f6e3a8] opacity-90 backdrop-blur transition hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d3b87f] sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+        className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/65 text-[#ffd26a] opacity-90 backdrop-blur transition hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f2b01e] sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
       >
         {tocando ? (
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>

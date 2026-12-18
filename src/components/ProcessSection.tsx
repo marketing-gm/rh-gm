@@ -3,7 +3,7 @@ import type { ContentItem } from "@/lib/types";
 /** "Como funciona": as etapas, do clique em "Candidatar-se" até o contato (editáveis no admin). */
 export default function ProcessSection({ steps }: { steps: ContentItem[] }) {
   return (
-    <section id="como-funciona" className="scroll-mt-20 py-14 sm:py-20" aria-labelledby="como-funciona-titulo">
+    <section id="como-funciona" className="scope-deep scroll-mt-20 py-14 sm:py-20" aria-labelledby="como-funciona-titulo">
       <div className="container-page">
         <div className="mx-auto mb-10 max-w-2xl text-center">
           <span className="eyebrow">Passo a passo</span>
@@ -19,7 +19,7 @@ export default function ProcessSection({ steps }: { steps: ContentItem[] }) {
               <span
                 aria-hidden
                 className="grid h-11 w-11 place-items-center rounded-full font-display text-lg font-extrabold text-brand-950"
-                style={{ background: "linear-gradient(150deg, #f0dcb0, #c9ae7a 55%, #af9256)" }}
+                style={{ background: "linear-gradient(150deg, #ffd878, #f2b01e 55%, #e79e00)" }}
               >
                 {i + 1}
               </span>

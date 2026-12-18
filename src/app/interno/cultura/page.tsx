@@ -30,7 +30,7 @@ export default async function CulturaInternaPage() {
     <>
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-[#d3b87f] focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-[#f2b01e] focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black"
       >
         Pular para o conteúdo
       </a>

@@ -32,7 +32,7 @@ export default async function CulturaPage() {
       <Header apply={applyTarget(settings)} />
       <main id="conteudo" tabIndex={-1} className="outline-none">
         {/* ---------- Header: só tipografia, fundo limpo ---------- */}
-        <section className="relative isolate overflow-hidden bg-brand-950 text-white" aria-labelledby="cultura-titulo">
+        <section className="relative isolate overflow-hidden bg-deep-solid text-white" aria-labelledby="cultura-titulo">
           {/* Foto da equipe, bem apagada: só uma textura de fundo */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

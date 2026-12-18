@@ -1,6 +1,6 @@
 # CPPEM Carreiras
 
-Sistema de **Vagas, Carreiras e RH** do **CPPEM Colégio e Cursos**, com:
+Sistema de **Vagas, Carreiras e RH** do **Grupo Mota**, com:
 
 - **Página pública** (`/carreiras`) — hero institucional, indicadores, busca e filtros, cards de vagas e página de detalhes.
 - **Formulário de candidatura próprio** (`/candidatura`) — as mesmas perguntas do formulário do Notion, com envio de currículo. Ao enviar, a pessoa já fica inscrita no processo seletivo.
@@ -214,9 +214,28 @@ não aparece no menu, no sitemap nem no Google (`noindex` e `robots.txt`).
 
 ---
 
-## 🧑‍💼 Sistema de RH — RH CPPEM
+## 🏷️ Identidade visual (Grupo Mota)
 
-A área administrativa (`/admin`) se chama **RH CPPEM**. O nome fica em
+- **Logos** em `public/logos` (fundo transparente; os arquivos recebidos ficam, sem alterações,
+  em `public/logos/original`):
+  - `mota-simbolo-*`: o símbolo, que é o **logo** (junto do nome "Grupo Mota" nas barras de
+    navegação, via `BrandLockup`); `mota-logomarca-*`: símbolo + nome, só nos **rodapés** e nas
+    imagens de compartilhamento; `empresas/*`: CPPEM Concursos, Colégio CPPEM e Unicive Caruaru
+    (faixa compacta "Empresas Grupo Mota", logo a logo).
+  - Versões: `mono` (todo branco, sobre o azul-escuro), `ouro` (branco + dourado, sobre o carvão
+    do tema escuro) e `azul` (fundo claro). O componente `Logo` escolhe sozinho conforme o tema.
+    Nome do grupo em `GROUP_NAME` e empresas em `GROUP_COMPANIES` (`src/lib/constants.ts`).
+- **Cores e temas:** o site de vagas é majoritariamente azul-escuro (`#081b40`, o do logo): barra
+  de navegação, hero, faixa de empresas do grupo, "Sobre", "Como funciona", "Conecte-se" e rodapé
+  (`.bg-deep` e `.scope-deep` em `globals.css`). O **tema escuro** (botão do solzinho) vira
+  carvão (`#1c2029`) com o logo dourado. Amarelo do símbolo (`accent`) nos destaques.
+- **Fontes:** Poppins nos títulos e rótulos (a família do logo) e Inter no texto corrido.
+- A **razão social** (Configurações → "Razão social") continua a da empresa e é a que aparece
+  como controladora na Política de Privacidade.
+
+## 🧑‍💼 Sistema de RH — RH GM
+
+A área administrativa (`/admin`) se chama **RH GM**. O nome fica em
 `SYSTEM_NAME` (`src/lib/constants.ts`) e aparece no menu, no login e na aba do
 navegador. O visual da área administrativa usa a classe `.rh` (em
 `src/app/globals.css`): fundo neutro, linhas finas e cantos discretos.

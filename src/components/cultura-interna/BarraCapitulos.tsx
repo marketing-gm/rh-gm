@@ -49,11 +49,12 @@ export default function BarraCapitulos({ itens }: { itens: ItemCapitulo[] }) {
   }, [ativo]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[rgba(211,184,127,0.16)] bg-[rgba(6,7,11,0.72)] backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[rgba(242,176,30,0.16)] bg-[rgba(7,23,58,0.72)] backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <a href="#topo" className="flex shrink-0 items-center gap-2.5" aria-label="Voltar ao início">
-          <Logos tam="h-8" />
-          <span className="hidden font-eyebrow text-sm font-bold uppercase tracking-[0.22em] text-[#d3b87f] sm:inline">Cultura</span>
+          <Logos className="h-9" />
+          <span className="hidden font-display text-lg leading-none text-white sm:inline"><span className="font-light italic">Grupo</span> <span className="font-semibold">Mota</span></span>
+          <span className="hidden font-eyebrow text-sm font-bold uppercase tracking-[0.22em] text-[#f2b01e] sm:inline">Cultura</span>
         </a>
         <nav aria-label="Capítulos" className="min-w-0 flex-1">
           <div ref={lista} className="ci-scroll-x flex gap-1 overflow-x-auto py-2 sm:justify-end">
@@ -65,7 +66,7 @@ export default function BarraCapitulos({ itens }: { itens: ItemCapitulo[] }) {
                   href={`#${i.id}`}
                   aria-current={on ? "true" : undefined}
                   className={`shrink-0 rounded-full px-3.5 py-1.5 text-[0.8rem] font-semibold transition-colors ${
-                    on ? "bg-[#d3b87f] text-[#1a1409]" : "text-[#cfc8b8] hover:bg-white/10 hover:text-white"
+                    on ? "bg-[#f2b01e] text-[#081a3f]" : "text-[#cfc8b8] hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   {i.rotulo}
@@ -78,7 +79,7 @@ export default function BarraCapitulos({ itens }: { itens: ItemCapitulo[] }) {
       <div className="h-[2px] w-full bg-white/5">
         <div
           ref={progresso}
-          className="h-full origin-left bg-gradient-to-r from-[#9c7a3c] via-[#f6e3a8] to-[#d3b87f]"
+          className="h-full origin-left bg-gradient-to-r from-[#b57900] via-[#ffd26a] to-[#f2b01e]"
           style={{ transform: "scaleX(0)" }}
         />
       </div>

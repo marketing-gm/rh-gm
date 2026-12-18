@@ -1,52 +1,43 @@
-import { LOGO_CPPEM, LOGO_COLEGIO } from "@/lib/constants";
-
-type LogoVariant = "cppem" | "colegio";
+import { GROUP_NAME, LOGOS_MOTA } from "@/lib/constants";
 
 interface LogoProps {
-  /** Qual logo exibir. Padrão: cppem. */
-  variant?: LogoVariant;
-  /** Altura da imagem do logo (classe Tailwind, ex.: "h-10"). */
+  /** "simbolo" é o logo; "logomarca" (símbolo + nome) fica nos rodapés. */
+  variant?: "simbolo" | "logomarca";
+  /**
+   * "auto" para superfícies escuras que trocam com o tema: todo branco sobre o azul-escuro
+   * (tema claro) e branco + dourado sobre o carvão (tema escuro). "mono", "ouro" e "azul" fixam a versão.
+   */
+  tone?: "auto" | "mono" | "ouro" | "azul";
+  /** Altura (ou largura) pela classe do Tailwind, ex.: "h-10". */
   className?: string;
-  /** Exibe o nome do grupo ao lado do logo. */
-  withWordmark?: boolean;
-  /** Cor do wordmark (sobre fundo escuro use claro). */
-  wordmarkClassName?: string;
+  priority?: boolean;
+  /** Imagem decorativa (quando o nome já aparece em texto ao lado). */
+  decorative?: boolean;
 }
 
-const SRC: Record<LogoVariant, { src: string; alt: string }> = {
-  cppem: { src: LOGO_CPPEM, alt: "CPPEM" },
-  colegio: { src: LOGO_COLEGIO, alt: "Colégio CPPEM" },
-};
-
-/**
- * Logo oficial (original dos brandbooks CPPEM / Colégio).
- * Arquivos locais em /public/logos (480x480), já otimizados.
- */
-export default function Logo({
-  variant = "cppem",
-  className = "h-10",
-  withWordmark = false,
-  wordmarkClassName = "text-white",
-}: LogoProps) {
-  const { src, alt } = SRC[variant];
+/** Logo do Grupo Mota, com fundo transparente (arquivos originais em /public/logos/original). */
+export default function Logo({ variant = "simbolo", tone = "auto", className = "h-10", priority = false, decorative = false }: LogoProps) {
+  const set = LOGOS_MOTA[variant];
+  const img = (src: string, extra: string, hidden: boolean) => (
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img
+      src={src}
+      alt={hidden || decorative ? "" : GROUP_NAME}
+      aria-hidden={hidden || decorative || undefined}
+      width={Math.round(set.ratio * 100)}
+      height={100}
+      decoding="async"
+      fetchPriority={priority ? "high" : undefined}
+      className={`${className} ${extra} w-auto max-w-full object-contain`}
+    />
+  );
+  if (tone === "mono") return img(set.mono, "", false);
+  if (tone === "ouro") return img(set.ouro, "", false);
+  if (tone === "azul") return img(set.azul, "", false);
   return (
-    <span className="flex items-center gap-3">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt={alt}
-        width={480}
-        height={480}
-        decoding="async"
-        className={`${className} w-auto object-contain`}
-      />
-      {withWordmark && (
-        <span className={`hidden leading-tight sm:block ${wordmarkClassName}`}>
-          <span className="block text-xs font-medium uppercase tracking-[0.2em] opacity-80">
-            Colégio e Cursos
-          </span>
-        </span>
-      )}
-    </span>
+    <>
+      {img(set.mono, "logo-claro", false)}
+      {img(set.ouro, "logo-escuro", true)}
+    </>
   );
 }

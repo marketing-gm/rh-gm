@@ -3,7 +3,7 @@ import { OG_SIZE, ogCard } from "@/lib/og";
 import { getJobBySlug } from "@/lib/jobs";
 import { categoryLabel, parseUnits, workTypeLabel } from "@/lib/constants";
 
-export const alt = "Vaga no CPPEM Colégio e Cursos";
+export const alt = "Vaga no Grupo Mota";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
@@ -14,7 +14,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
 
   if (!job) {
     return new ImageResponse(
-      await ogCard({ eyebrow: "Carreiras", title: "Vagas no CPPEM Colégio e Cursos", meta: "Caruaru-PE" }),
+      await ogCard({ eyebrow: "Carreiras", title: "Vagas no Grupo Mota", meta: "Caruaru-PE" }),
       { ...size }
     );
   }

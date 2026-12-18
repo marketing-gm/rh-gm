@@ -19,17 +19,17 @@ export default function Capitulo({ id, numero, eyebrow, titulo, definicao, child
             <span
               aria-hidden
               className="pointer-events-none absolute -top-8 right-0 select-none font-display text-[9rem] font-extrabold leading-none text-transparent sm:-top-14 sm:text-[15rem]"
-              style={{ WebkitTextStroke: "1.5px rgba(211,184,127,0.22)" }}
+              style={{ WebkitTextStroke: "1.5px rgba(242,176,30,0.22)" }}
             >
               {String(numero).padStart(2, "0")}
             </span>
           )}
-          <span className="font-eyebrow text-sm font-bold uppercase tracking-[0.24em] text-[#d3b87f]">{eyebrow}</span>
+          <span className="font-eyebrow text-sm font-bold uppercase tracking-[0.24em] text-[#f2b01e]">{eyebrow}</span>
           <h2 id={`${id}-titulo`} className="ci-gold-text mt-3 text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-7xl">
             {titulo}
           </h2>
-          {definicao && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#c9c3b4] sm:text-xl">{definicao}</p>}
-          <div className="mt-8 h-px w-40 bg-gradient-to-r from-[#d3b87f] to-transparent" />
+          {definicao && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#c4d3ee] sm:text-xl">{definicao}</p>}
+          <div className="mt-8 h-px w-40 bg-gradient-to-r from-[#f2b01e] to-transparent" />
         </header>
         {children}
       </div>

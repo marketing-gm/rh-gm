@@ -496,7 +496,7 @@ export default function PipelineBoard({ pipeline, onPipeline }: { pipeline: Pipe
                           setDragId(null);
                           setOver(null);
                         }}
-                        className={`group relative rounded-lg border border-white bg-white p-3.5 shadow-[0_1px_2px_rgba(11,26,64,0.06)] transition-shadow hover:shadow-md ${dragId === a.id ? "opacity-50" : ""} ${compare.includes(a.id) ? "ring-2 ring-accent-400" : ""}`}
+                        className={`group relative rounded-lg border border-white bg-white p-3.5 shadow-[0_1px_2px_rgba(13,35,84,0.06)] transition-shadow hover:shadow-md ${dragId === a.id ? "opacity-50" : ""} ${compare.includes(a.id) ? "ring-2 ring-accent-400" : ""}`}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <button

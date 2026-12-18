@@ -91,7 +91,7 @@ export default function BookingClient({ token, days, upcoming, location, instruc
         {instructions && <p className="mt-4 rounded-2xl bg-canvas2 p-4 text-sm text-inksoft">{instructions}</p>}
         <div className="mt-7 flex flex-wrap gap-3">
           <a
-            href={googleCalendarLink("Entrevista no CPPEM", booked.start, booked.end, location, "Entrevista do processo seletivo do CPPEM Colégio e Cursos.")}
+            href={googleCalendarLink("Entrevista no CPPEM", booked.start, booked.end, location, "Entrevista do processo seletivo do Grupo Mota.")}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary"
@@ -205,7 +205,7 @@ export default function BookingClient({ token, days, upcoming, location, instruc
               </div>
               <p className="text-xs text-inkmuted">Use o mesmo WhatsApp da sua candidatura: assim já ligamos a entrevista às vagas que você escolheu.</p>
               <label className="flex items-start gap-3 text-sm text-inksoft">
-                <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 accent-[#8a7040]" />
+                <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 accent-[#9a6400]" />
                 <span>
                   Concordo com a{" "}
                   <Link href="/privacidade" target="_blank" className="font-semibold text-ink underline">

@@ -29,7 +29,7 @@ const GROUPS: { title: string; items: string[] }[] = [
   { title: "Gestão", items: ["/admin/vagas", "/admin/relatorios", "/admin/configuracoes"] },
 ];
 
-/** Layout base da área administrativa (RH CPPEM) com navegação lateral. */
+/** Layout base da área administrativa (RH GM) com navegação lateral. */
 export default function AdminLayout({
   children,
   title,
@@ -152,14 +152,14 @@ export default function AdminLayout({
   );
 }
 
-/** Nome do sistema com o símbolo do CPPEM. */
+/** Nome do sistema com o símbolo do Grupo Mota. */
 function Wordmark() {
   return (
     <span className="flex items-center gap-2.5">
-      <Logo className="h-8" />
+      <Logo tone="mono" className="h-8" />
       <span className="leading-none">
         <span className="block text-[15px] font-semibold tracking-tight text-white">
-          RH <span className="text-accent-300">CPPEM</span>
+          RH <span className="text-accent-300">GM</span>
         </span>
         <span className="mt-1 block text-[11px] text-brand-300/80">Recrutamento e seleção</span>
       </span>

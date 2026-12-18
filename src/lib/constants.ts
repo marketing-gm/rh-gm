@@ -48,12 +48,27 @@ export function parseUnits(unit?: string | null): string[] {
     .filter(Boolean);
 }
 
-// Logos oficiais (originais dos brandbooks CPPEM e Colégio)
-// Guardadas em /public/logos (versões reduzidas das originais: 480x480).
-// Antes eram carregadas de um repositório externo do GitHub, o que deixava o
-// site dependente dele e baixava arquivos de vários MB.
-export const LOGO_CPPEM = "/logos/cppem.png";
-export const LOGO_COLEGIO = "/logos/colegio.png";
+/** Nome do grupo (usado em textos, títulos e dados de compartilhamento). */
+export const GROUP_NAME = "Grupo Mota";
+/** LinkedIn do grupo (pode ser trocado em Admin → Configurações). */
+export const GROUP_LINKEDIN = "https://www.linkedin.com/company/grupomota";
+
+/**
+ * Logos do Grupo Mota em /public/logos (os arquivos originais ficam, sem alterações,
+ * em /public/logos/original). Símbolo = o logo; logomarca = símbolo + nome, para rodapés.
+ * "mono" (todo branco) é para o azul-escuro, "ouro" (branco + dourado) para o tema escuro (carvão) e "azul" para fundo claro.
+ */
+export const LOGOS_MOTA = {
+  simbolo: { mono: "/logos/mota-simbolo-mono.png", ouro: "/logos/mota-simbolo-ouro.png", azul: "/logos/mota-simbolo-azul.png", ratio: 1 },
+  logomarca: { mono: "/logos/mota-logomarca-mono.png", ouro: "/logos/mota-logomarca-ouro.png", azul: "/logos/mota-logomarca-azul.png", ratio: 3.88 },
+} as const;
+
+/** Empresas do grupo (logos sem fundo, em /public/logos/empresas). */
+export const GROUP_COMPANIES = [
+  { id: "cppem", name: "CPPEM Concursos", tagline: "Cursos e preparação para concursos públicos", logo: "/logos/empresas/cppem-concursos.png", ratio: 1.086, href: "https://cppem.com.br" },
+  { id: "colegio", name: "Colégio CPPEM", tagline: "Educação que forma para a vida", logo: "/logos/empresas/colegio-cppem.png", ratio: 0.739, href: "https://colegio.cppem.com.br" },
+  { id: "unicive", name: "Unicive Caruaru", tagline: "Ensino superior EAD · Polo Caruaru-PE", logo: "/logos/empresas/unicive-caruaru.png", ratio: 0.567, href: null as string | null },
+] as const;
 
 export function workTypeLabel(value?: WorkType | null): string {
   return WORK_TYPES.find((w) => w.value === value)?.label ?? "";
@@ -107,7 +122,6 @@ export const BRANDS: Brand[] = [
       { key: "threads", label: "Threads", href: "https://www.threads.net/@cppemconcursos" },
       { key: "facebook", label: "Facebook", href: "https://www.facebook.com/people/Cppem-Cursos-preparat%C3%B3rios/61550943416378/" },
       { key: "x", label: "X", href: "https://x.com/cppem_concursos" },
-      { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/grupomota" },
     ],
   },
   {
@@ -141,4 +155,4 @@ export const BRANDS: Brand[] = [
 ];
 
 /** Nome do sistema interno de recrutamento (área administrativa). */
-export const SYSTEM_NAME = "RH CPPEM";
+export const SYSTEM_NAME = "RH GM";

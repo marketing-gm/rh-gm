@@ -74,7 +74,7 @@ export default function QuizClient({ token, questions }: { token: string; questi
                   key={k}
                   className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-sm transition-colors ${on ? "border-accent-500 bg-goldfaint font-semibold text-ink" : "border-line2 bg-surface text-inksoft hover:border-goldline"}`}
                 >
-                  <input type="radio" name={q.id} checked={on} onChange={() => setAnswers({ ...answers, [q.id]: k })} className="mt-0.5 h-4 w-4 shrink-0 accent-[#8a7040]" />
+                  <input type="radio" name={q.id} checked={on} onChange={() => setAnswers({ ...answers, [q.id]: k })} className="mt-0.5 h-4 w-4 shrink-0 accent-[#9a6400]" />
                   {o}
                 </label>
               );

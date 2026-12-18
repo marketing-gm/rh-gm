@@ -44,9 +44,9 @@ export default function JobPostingJsonLd({ job, settings }: { job: Job; settings
     identifier: { "@type": "PropertyValue", name: SITE_NAME, value: job.slug },
     hiringOrganization: {
       "@type": "Organization",
-      name: settings.company_name,
+      name: SITE_NAME,
       sameAs: base,
-      logo: `${base}/logos/cppem.png`,
+      logo: `${base}/logos/mota-simbolo-azul.png`,
     },
   };
 

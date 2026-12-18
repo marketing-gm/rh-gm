@@ -10,7 +10,7 @@ interface ConnectSectionProps {
 export default function ConnectSection({ whatsappUrl, linkedinUrl }: ConnectSectionProps) {
   if (!whatsappUrl && !linkedinUrl) return null;
   return (
-    <section id="conecte-se" className="scroll-mt-20 pb-16 pt-4 sm:pb-20">
+    <section id="conecte-se" className="scope-deep scroll-mt-20 py-14 sm:py-20">
       <div className="container-page">
         <div className="mx-auto mb-8 max-w-2xl text-center">
           <span className="eyebrow">Fique por dentro</span>
@@ -44,7 +44,7 @@ export default function ConnectSection({ whatsappUrl, linkedinUrl }: ConnectSect
             </div>
           )}
           {linkedinUrl && (
-            <div className="flex flex-col justify-between gap-6 rounded-3xl bg-gradient-to-br from-brand-800 to-brand-900 p-7 shadow-soft">
+            <div className="flex flex-col justify-between gap-6 rounded-3xl bg-deep p-7 shadow-soft">
               <div className="flex items-start gap-4">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-[#0A66C2]">
                   <SocialIcon name="linkedin" className="h-7 w-7" />
@@ -52,7 +52,7 @@ export default function ConnectSection({ whatsappUrl, linkedinUrl }: ConnectSect
                 <div>
                   <h3 className="text-xl font-bold text-white">Conecte-se conosco no LinkedIn</h3>
                   <p className="mt-1 text-sm leading-relaxed text-brand-200">
-                    Acompanhe novidades, vagas e a cultura do CPPEM Colégio e Cursos. Vamos crescer juntos.
+                    Acompanhe novidades, vagas e a cultura do Grupo Mota. Vamos crescer juntos.
                   </p>
                 </div>
               </div>

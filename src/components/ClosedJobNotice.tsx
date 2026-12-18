@@ -16,7 +16,7 @@ interface ClosedJobNoticeProps {
 export default function ClosedJobNotice({ job, related, whatsappUrl }: ClosedJobNoticeProps) {
   return (
     <div>
-      <div className="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 py-12 text-white sm:py-16">
+      <div className="relative overflow-hidden bg-deep py-12 text-white sm:py-16">
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent-500/20 blur-3xl" />
         <div className="container-page relative">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
