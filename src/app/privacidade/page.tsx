@@ -43,7 +43,7 @@ export default async function PrivacidadePage() {
     <>
       <Header apply={applyTarget(settings)} />
       <main id="conteudo" tabIndex={-1} className="outline-none">
-        <div className="bg-gradient-to-br from-[#2468d6] via-brand-600 to-brand-900 py-12 text-white sm:py-16">
+        <div className="bg-deep py-12 text-white sm:py-16">
           <div className="container-page max-w-3xl">
             <Link
               href="/carreiras"

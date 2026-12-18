@@ -23,20 +23,27 @@
   --c-bad: 190 18 60;
   --c-badsoft: 255 241 242;
 }
+/* Superfícies "profundas" (barra de navegação, hero, rodapé): azul-escuro no tema claro e carvão no escuro */
+:root {
+  --deep-solid: #081b40;
+  --deep-grad: linear-gradient(135deg, #0e2b61 0%, #081b40 55%, #061430 100%);
+}
 html[data-theme="dark"] {
+  --deep-solid: #1c2029;
+  --deep-grad: linear-gradient(135deg, #262b37 0%, #1c2029 55%, #14171e 100%);
   color-scheme: dark;
-  --c-canvas: 8 24 60;
-  --c-canvas2: 13 34 80;
-  --c-surface: 16 40 92;
-  --c-line: 32 60 118;
-  --c-line2: 46 80 148;
-  --c-ink: 243 247 255;
-  --c-inksoft: 196 213 240;
-  --c-inkmuted: 148 172 214;
-  --c-goldink: 255 208 92;
-  --c-goldsoft: 64 62 52;
-  --c-goldfaint: 20 44 96;
-  --c-goldline: 120 98 40;
+  --c-canvas: 23 26 34;
+  --c-canvas2: 28 32 41;
+  --c-surface: 34 39 50;
+  --c-line: 48 54 68;
+  --c-line2: 64 72 90;
+  --c-ink: 244 246 250;
+  --c-inksoft: 203 210 222;
+  --c-inkmuted: 150 160 178;
+  --c-goldink: 242 190 70;
+  --c-goldsoft: 70 58 28;
+  --c-goldfaint: 36 36 38;
+  --c-goldline: 130 105 40;
   --c-good: 52 211 153;
   --c-goodsoft: 16 58 72;
   --c-bad: 251 113 133;
@@ -53,6 +60,40 @@ html[data-theme="dark"] {
   h1, h2, h3, h4 {
     @apply font-display;
   }
+}
+
+/* Faixas de seção em azul-escuro (tema claro) ou carvão (tema escuro): os textos e cartões de dentro
+   usam as mesmas cores do tema e viram claro sobre escuro sozinhos. */
+.scope-deep {
+  --c-canvas: 8 27 64;
+  --c-canvas2: 8 27 64;
+  --c-surface: 14 40 90;
+  --c-line: 32 62 116;
+  --c-line2: 46 80 144;
+  --c-ink: 243 247 255;
+  --c-inksoft: 196 213 240;
+  --c-inkmuted: 150 174 216;
+  --c-goldink: 255 208 92;
+  --c-goldsoft: 60 58 48;
+  --c-goldfaint: 14 36 82;
+  --c-goldline: 120 98 40;
+  background-color: rgb(var(--c-canvas));
+  color: rgb(var(--c-ink));
+}
+html[data-theme="dark"] .scope-deep {
+  --c-canvas: 28 32 41;
+  --c-canvas2: 28 32 41;
+  --c-surface: 36 41 53;
+  --c-line: 50 57 72;
+  --c-line2: 66 75 94;
+  --c-inkmuted: 150 160 178;
+  --c-goldfaint: 36 36 38;
+}
+.bg-deep {
+  background: var(--deep-grad);
+}
+.bg-deep-solid {
+  background: var(--deep-solid);
 }
 
 @layer components {
@@ -135,7 +176,7 @@ html[data-theme="dark"] {
   outline-color: #1d4a96;
 }
 
-/* Logo do Grupo Mota: no tema claro aparece a versão azul; no escuro, a branca */
+/* Logo do Grupo Mota: no tema claro aparece a versão toda branca (sobre o azul-escuro); no escuro, a branca com dourado */
 .logo-escuro {
   display: none;
 }

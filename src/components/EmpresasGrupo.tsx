@@ -6,7 +6,7 @@ import { GROUP_COMPANIES, GROUP_NAME } from "@/lib/constants";
  */
 export default function EmpresasGrupo() {
   return (
-    <section id="empresas" aria-labelledby="empresas-titulo" className="pb-2 pt-4 sm:pb-6 sm:pt-6">
+    <section id="empresas" aria-labelledby="empresas-titulo" className="scope-deep pb-12 pt-10 sm:pb-16 sm:pt-14">
       <div className="container-page">
         <div className="mx-auto max-w-2xl text-center">
           <span className="eyebrow">Empresas do grupo</span>

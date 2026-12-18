@@ -56,11 +56,11 @@ export const GROUP_LINKEDIN = "https://www.linkedin.com/company/grupomota";
 /**
  * Logos do Grupo Mota em /public/logos (os arquivos originais ficam, sem alterações,
  * em /public/logos/original). Símbolo = o logo; logomarca = símbolo + nome, para rodapés.
- * "branco" é para fundo escuro e "azul" para fundo claro (o amarelo é igual nos dois).
+ * "mono" (todo branco) é para o azul-escuro, "ouro" (branco + dourado) para o tema escuro (carvão) e "azul" para fundo claro.
  */
 export const LOGOS_MOTA = {
-  simbolo: { branco: "/logos/mota-simbolo-branco.png", azul: "/logos/mota-simbolo-azul.png", ratio: 1 },
-  logomarca: { branco: "/logos/mota-logomarca-branca.png", azul: "/logos/mota-logomarca-azul.png", ratio: 3.88 },
+  simbolo: { mono: "/logos/mota-simbolo-mono.png", ouro: "/logos/mota-simbolo-ouro.png", azul: "/logos/mota-simbolo-azul.png", ratio: 1 },
+  logomarca: { mono: "/logos/mota-logomarca-mono.png", ouro: "/logos/mota-logomarca-ouro.png", azul: "/logos/mota-logomarca-azul.png", ratio: 3.88 },
 } as const;
 
 /** Empresas do grupo (logos sem fundo, em /public/logos/empresas). */

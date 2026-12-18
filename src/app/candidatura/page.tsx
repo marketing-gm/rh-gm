@@ -30,7 +30,7 @@ export default async function CandidaturaPage({
     <>
       <Header apply={applyTarget(settings)} />
       <main id="conteudo" tabIndex={-1} className="outline-none">
-        <div className="bg-gradient-to-br from-[#2468d6] via-brand-600 to-brand-900 py-10 text-white sm:py-14">
+        <div className="bg-deep py-10 text-white sm:py-14">
           <div className="container-page max-w-3xl">
             <Link
               href={preselected ? `/carreiras/${preselected.slug}` : "/carreiras#vagas"}

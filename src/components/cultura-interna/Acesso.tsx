@@ -13,7 +13,7 @@ export default function Acesso() {
       <div aria-hidden className="absolute left-1/2 top-1/3 -z-10 h-[60vmin] w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(242,176,30,0.16),transparent_65%)]" />
       <form action={acao} className="ci-panel w-full max-w-sm p-8 text-center">
         <div className="flex justify-center">
-          <Logos className="h-20" />
+          <Logos tom="ouro" className="h-20" />
         </div>
         <h1 className="ci-gold-text mt-4 text-3xl font-extrabold">Cultura CPPEM</h1>
         <p className="mt-2 text-sm text-[#c4d3ee]">Material interno da equipe. Digite a senha para entrar.</p>

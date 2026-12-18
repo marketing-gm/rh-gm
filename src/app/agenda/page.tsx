@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Logo from "@/components/Logo";
+import BrandLockup from "@/components/BrandLockup";
 import ThemeToggle from "@/components/ThemeToggle";
 import BookingClient from "@/components/agenda/BookingClient";
 import { getSettings } from "@/lib/settings";
@@ -23,14 +23,14 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
   return (
     <>
       {/* Página de foco: sem menu nem links para fora, só o logo do grupo */}
-      <header className="border-b border-line bg-surface">
+      <header className="border-b border-white/10 bg-deep-solid text-white">
         <div className="container-page flex h-[64px] max-w-3xl items-center justify-between gap-4">
-          <Logo className="h-11 sm:h-12" />
+          <BrandLockup symbolClassName="h-9 sm:h-10" nameClassName="text-xl sm:text-2xl" />
           <ThemeToggle />
         </div>
       </header>
       <main id="conteudo" tabIndex={-1} className="outline-none">
-        <div className="bg-gradient-to-br from-[#2468d6] via-brand-600 to-brand-900 py-10 text-white sm:py-14">
+        <div className="bg-deep py-10 text-white sm:py-14">
           <div className="container-page max-w-3xl">
             <p className="font-eyebrow text-sm font-bold uppercase tracking-[0.2em] text-accent-300">Entrevista</p>
             <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">

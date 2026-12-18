@@ -53,6 +53,7 @@ export default function BarraCapitulos({ itens }: { itens: ItemCapitulo[] }) {
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <a href="#topo" className="flex shrink-0 items-center gap-2.5" aria-label="Voltar ao início">
           <Logos className="h-9" />
+          <span className="hidden font-display text-lg leading-none text-white sm:inline"><span className="font-light italic">Grupo</span> <span className="font-semibold">Mota</span></span>
           <span className="hidden font-eyebrow text-sm font-bold uppercase tracking-[0.22em] text-[#f2b01e] sm:inline">Cultura</span>
         </a>
         <nav aria-label="Capítulos" className="min-w-0 flex-1">

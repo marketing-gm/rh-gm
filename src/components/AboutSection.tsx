@@ -10,7 +10,7 @@ interface AboutSectionProps {
 /** "Nossa missão": só o texto, centralizado e fácil de ler. */
 export default function AboutSection({ settings }: AboutSectionProps) {
   return (
-    <section id="por-que" className="py-14 sm:py-20">
+    <section id="por-que" className="scope-deep py-14 sm:py-20">
       <div className="container-page max-w-3xl text-center">
         <span className="eyebrow">Nossa missão</span>
         <h2 className="mt-3 text-3xl font-extrabold text-ink sm:text-4xl">

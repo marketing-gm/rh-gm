@@ -267,7 +267,7 @@ export default function Jornada({ items }: JornadaProps) {
       {/* A montanha: fixa no alto da tela (celular) ou ao lado do texto (computador) */}
       <div
         ref={painel}
-        className="sticky top-[68px] z-20 -mx-4 h-[210px] overflow-hidden border-b border-white/10 bg-gradient-to-b from-brand-950 to-brand-800 sm:-mx-6 sm:h-[240px] lg:top-24 lg:z-0 lg:mx-0 lg:h-[calc(100svh-8rem)] lg:max-h-[740px] lg:self-start lg:rounded-3xl lg:border lg:border-white/10"
+        className="sticky top-[68px] z-20 -mx-4 h-[210px] overflow-hidden border-b border-white/10 bg-deep sm:-mx-6 sm:h-[240px] lg:top-24 lg:z-0 lg:mx-0 lg:h-[calc(100svh-8rem)] lg:max-h-[740px] lg:self-start lg:rounded-3xl lg:border lg:border-white/10"
       >
         <div className="absolute inset-0 hidden lg:block">
           <Montanha trilha={TRILHA_ALTA} variante="alta" ativo={ativo} />

@@ -4,37 +4,40 @@ interface LogoProps {
   /** "simbolo" é o logo; "logomarca" (símbolo + nome) fica nos rodapés. */
   variant?: "simbolo" | "logomarca";
   /**
-   * "auto" troca sozinho com o tema do site (azul no claro, branco no escuro);
-   * "sobre-escuro" e "sobre-claro" fixam a versão, para fundos que não mudam.
+   * "auto" para superfícies escuras que trocam com o tema: todo branco sobre o azul-escuro
+   * (tema claro) e branco + dourado sobre o carvão (tema escuro). "mono", "ouro" e "azul" fixam a versão.
    */
-  tone?: "auto" | "sobre-escuro" | "sobre-claro";
+  tone?: "auto" | "mono" | "ouro" | "azul";
   /** Altura (ou largura) pela classe do Tailwind, ex.: "h-10". */
   className?: string;
   priority?: boolean;
+  /** Imagem decorativa (quando o nome já aparece em texto ao lado). */
+  decorative?: boolean;
 }
 
 /** Logo do Grupo Mota, com fundo transparente (arquivos originais em /public/logos/original). */
-export default function Logo({ variant = "simbolo", tone = "auto", className = "h-10", priority = false }: LogoProps) {
-  const { branco, azul, ratio } = LOGOS_MOTA[variant];
+export default function Logo({ variant = "simbolo", tone = "auto", className = "h-10", priority = false, decorative = false }: LogoProps) {
+  const set = LOGOS_MOTA[variant];
   const img = (src: string, extra: string, hidden: boolean) => (
     /* eslint-disable-next-line @next/next/no-img-element */
     <img
       src={src}
-      alt={hidden ? "" : GROUP_NAME}
-      aria-hidden={hidden || undefined}
-      width={Math.round(ratio * 100)}
+      alt={hidden || decorative ? "" : GROUP_NAME}
+      aria-hidden={hidden || decorative || undefined}
+      width={Math.round(set.ratio * 100)}
       height={100}
       decoding="async"
       fetchPriority={priority ? "high" : undefined}
       className={`${className} ${extra} w-auto max-w-full object-contain`}
     />
   );
-  if (tone === "sobre-escuro") return img(branco, "", false);
-  if (tone === "sobre-claro") return img(azul, "", false);
+  if (tone === "mono") return img(set.mono, "", false);
+  if (tone === "ouro") return img(set.ouro, "", false);
+  if (tone === "azul") return img(set.azul, "", false);
   return (
     <>
-      {img(azul, "logo-claro", false)}
-      {img(branco, "logo-escuro", true)}
+      {img(set.mono, "logo-claro", false)}
+      {img(set.ouro, "logo-escuro", true)}
     </>
   );
 }

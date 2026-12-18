@@ -10,15 +10,15 @@ function iconFor(item: ContentItem, index: number): IconName {
     : FALLBACK_ICONS[index % FALLBACK_ICONS.length];
 }
 
-/** "Por que trabalhar no CPPEM": cards com os diferenciais da empresa (editáveis no admin). */
+/** "Por que trabalhar no Grupo Mota": cards com os diferenciais da empresa (editáveis no admin). */
 export default function WhyWorkSection({ items }: { items: ContentItem[] }) {
   return (
     <section id="por-que-trabalhar" className="scroll-mt-20 bg-canvas2 py-14 sm:py-20" aria-labelledby="por-que-trabalhar-titulo">
       <div className="container-page">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <span className="eyebrow">Por que o CPPEM</span>
+          <span className="eyebrow">Por que o Grupo Mota</span>
           <h2 id="por-que-trabalhar-titulo" className="mt-3 text-3xl font-extrabold text-ink sm:text-4xl">
-            Por que trabalhar no CPPEM
+            Por que trabalhar no Grupo Mota
           </h2>
           <p className="mt-3 text-inksoft">
             Mais do que uma vaga: um lugar para crescer, aprender e fazer parte de algo maior.

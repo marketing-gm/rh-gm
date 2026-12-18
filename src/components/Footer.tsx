@@ -19,13 +19,13 @@ export default function Footer({ settings }: FooterProps) {
   const linkedin = settings.linkedin_url || GROUP_LINKEDIN;
 
   return (
-    <footer className="bg-brand-900 text-brand-100">
+    <footer className="bg-deep-solid text-brand-100">
       <div className="h-1 bg-gradient-to-r from-transparent via-accent-500 to-transparent" />
 
       <div className="container-page grid gap-5 py-6 sm:py-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-center lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-10">
         {/* Marcas */}
         <div>
-          <Logo variant="logomarca" tone="sobre-escuro" className="h-14 sm:h-[72px]" />
+          <Logo variant="logomarca" tone="auto" className="h-14 sm:h-[72px]" />
           <div className="mt-3 flex items-center gap-3">
             <a
               href={linkedin}

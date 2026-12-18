@@ -19,7 +19,7 @@ const DELAYS = ["0s", "1.2s", "2.4s", "0.6s"];
  */
 export default function Hero({ openJobsCount, areasCount, stats }: HeroProps) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#2468d6] via-brand-600 to-brand-900">
+    <section className="relative overflow-hidden bg-deep">
       <div className="pointer-events-none absolute -left-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-accent-500/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-32 right-0 h-[30rem] w-[30rem] rounded-full bg-brand-400/20 blur-3xl" />
       <div

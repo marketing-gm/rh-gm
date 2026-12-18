@@ -17,7 +17,7 @@ interface OgCardProps {
 
 /** Cartão de compartilhamento: fundo azul-marinho, logomarca do grupo e título grande. */
 export async function ogCard({ eyebrow, title, meta }: OgCardProps) {
-  const logo = await logoDataUrl("mota-logomarca-branca.png");
+  const logo = await logoDataUrl("mota-logomarca-mono.png");
   const fontSize = title.length > 60 ? 52 : title.length > 36 ? 62 : 74;
 
   return (

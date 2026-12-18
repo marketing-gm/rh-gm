@@ -40,7 +40,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm">
         <div className="mb-6 flex items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-lg bg-brand-950">
-            <Logo tone="sobre-escuro" className="h-7" />
+            <Logo tone="mono" className="h-7" />
           </span>
           <div className="leading-tight">
             <h1 className="text-lg font-semibold tracking-tight text-brand-950">

@@ -33,7 +33,7 @@ export default function ThemeToggle() {
       aria-pressed={dark}
       aria-label={dark ? "Mudar para o tema claro" : "Mudar para o tema escuro"}
       title={dark ? "Tema claro" : "Tema escuro"}
-      className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line2 bg-surface text-goldink transition-all hover:-translate-y-0.5 hover:bg-canvas2 focus:outline-none focus:ring-2 focus:ring-accent-300 ${
+      className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-accent-300 transition-all hover:-translate-y-0.5 hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-accent-300 ${
         dark ? "shadow-gold" : ""
       }`}
     >

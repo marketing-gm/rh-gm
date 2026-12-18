@@ -12,7 +12,7 @@ const POSICOES = [
 export default function Triade({ valores }: { valores: string[] }) {
   return (
     <figure className="mt-10 w-full max-w-lg">
-      <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-brand-950 to-brand-800 p-5 shadow-xl sm:p-8">
+      <div className="rounded-3xl border border-white/10 bg-deep p-5 shadow-xl sm:p-8">
         <svg
           viewBox="0 0 480 410"
           role="img"
