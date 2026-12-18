@@ -27,7 +27,7 @@ export function renderMessage(text: string, ctx: MessageContext): string {
     link_agenda: `${ctx.origin}/agenda?c=${ctx.app.booking_token}`,
     link_questionario: `${ctx.origin}/questionario?c=${ctx.app.booking_token}`,
     data_entrevista: when,
-    local: ctx.location || "no CPPEM",
+    local: ctx.location || "no Grupo Mota",
   };
   return text.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
 }

@@ -8,8 +8,8 @@ import { createServiceClient, HAS_SERVICE_ROLE } from "@/lib/supabase/service";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Questionário de cultura | Carreiras CPPEM",
-  description: "Algumas situações do dia a dia no CPPEM.",
+  title: "Questionário de cultura | Carreiras Grupo Mota",
+  description: "Algumas situações do dia a dia no Grupo Mota.",
   robots: { index: false, follow: false },
 };
 
@@ -46,13 +46,13 @@ export default async function QuestionarioPage({ searchParams }: { searchParams:
             <p className="font-eyebrow text-sm font-bold uppercase tracking-[0.2em] text-accent-300">Processo seletivo</p>
             <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">{firstName ? `${firstName}, como você agiria?` : "Como você agiria?"}</h1>
             <p className="mt-3 max-w-2xl text-lg text-brand-100">
-              São {questions.length} situações do dia a dia no CPPEM. Escolha a alternativa mais parecida com o que você faria de verdade. Leva uns 5 minutos.
+              São {questions.length} situações do dia a dia no Grupo Mota. Escolha a alternativa mais parecida com o que você faria de verdade. Leva uns 5 minutos.
             </p>
           </div>
         </div>
         <div className="container-page max-w-3xl pb-20 pt-8">
           {state === "invalido" ? (
-            <p className="card p-8 text-center text-inksoft">Este link não é válido ou o processo já foi encerrado. Fale com o RH do CPPEM pelo WhatsApp.</p>
+            <p className="card p-8 text-center text-inksoft">Este link não é válido ou o processo já foi encerrado. Fale com o RH do Grupo Mota pelo WhatsApp.</p>
           ) : state === "respondido" ? (
             <p className="card p-8 text-center text-inksoft">Você já respondeu este questionário. Obrigado! Nossa equipe vai falar com você pelo WhatsApp.</p>
           ) : (
@@ -61,7 +61,7 @@ export default async function QuestionarioPage({ searchParams }: { searchParams:
         </div>
       </main>
       <footer className="border-t border-line py-6 text-center text-xs text-inkmuted">
-        Suas respostas são usadas só neste processo seletivo, conforme a Política de Privacidade do CPPEM.
+        Suas respostas são usadas só neste processo seletivo, conforme a Política de Privacidade do Grupo Mota.
       </footer>
     </>
   );

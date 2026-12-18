@@ -12,9 +12,9 @@ import { applyTarget } from "@/lib/apply";
 
 export const revalidate = 300;
 
-const TITLE = "Nossa cultura | Carreiras CPPEM";
+const TITLE = "Nossa cultura | Carreiras Grupo Mota";
 const DESCRIPTION =
-  "Os 3 valores do CPPEM (fé inabalável, disciplina e proatividade) e a forma como agimos e como não agimos. Conheça a nossa cultura antes de se candidatar.";
+  "Os 3 valores do Grupo Mota (fé inabalável, disciplina e proatividade) e a forma como agimos e como não agimos. Conheça a nossa cultura antes de se candidatar.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -48,7 +48,7 @@ export default async function CulturaPage() {
           />
           <div className="container-page flex min-h-[600px] flex-col justify-end pb-16 pt-24 sm:min-h-[680px] lg:min-h-[740px] lg:pb-24">
             <div className="animate-fade-up">
-              <span className="font-eyebrow text-sm font-bold uppercase tracking-[0.22em] text-accent-300">Cultura CPPEM</span>
+              <span className="font-eyebrow text-sm font-bold uppercase tracking-[0.22em] text-accent-300">Cultura Grupo Mota</span>
               <h1
                 id="cultura-titulo"
                 className="mt-5 max-w-4xl text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-7xl lg:text-[6.5rem]"

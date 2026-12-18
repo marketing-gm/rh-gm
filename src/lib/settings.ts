@@ -8,7 +8,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   id: "default",
   company_name: "CPPEM Colégio e Cursos",
   about_text:
-    "Há mais de 7 anos, o CPPEM trabalha todos os dias com um único propósito ambicioso: transformar vidas por meio da educação. Somando o CPPEM Concursos e a atuação no ensino superior EAD, já são cerca de 14.000 alunos aprovados em concursos públicos em todo o Brasil — histórias reais de mudança, dignidade e futuro. Além disso, contamos com mais de 50 colaboradores e professores juntos mudando vidas.",
+    "Há mais de 7 anos, o Grupo Mota trabalha todos os dias com um único propósito ambicioso: transformar vidas por meio da educação. Somando o CPPEM Concursos e a atuação no ensino superior EAD, já são cerca de 14.000 alunos aprovados em concursos públicos em todo o Brasil — histórias reais de mudança, dignidade e futuro. Além disso, contamos com mais de 50 colaboradores e professores juntos mudando vidas.",
   stat_years: "+7 anos de história",
   stat_students: "+14.000 alunos aprovados",
   stat_team: "+50 colaboradores e professores",

@@ -8,7 +8,7 @@ import type { ContentItem } from "./types";
  * esperado de uma empresa; os diferenciais ficam em destaque.
  */
 
-/** "Por que trabalhar no CPPEM" — ícones: ver IconName em components/Icon.tsx */
+/** "Por que trabalhar no Grupo Mota" — ícones: ver IconName em components/Icon.tsx */
 export const DEFAULT_WHY_ITEMS: ContentItem[] = [
   {
     icon: "spark",
@@ -58,7 +58,7 @@ export const DEFAULT_PROCESS_STEPS: ContentItem[] = [
   },
   {
     title: "Contato",
-    text: "Quem avançar na seleção é chamado(a) pela equipe do CPPEM para as próximas etapas.",
+    text: "Quem avançar na seleção é chamado(a) pela equipe do Grupo Mota para as próximas etapas.",
   },
 ];
 
@@ -74,7 +74,7 @@ export const DEFAULT_FAQ_ITEMS: ContentItem[] = [
   },
   {
     title: "Como fico sabendo de novas vagas?",
-    text: "Entre no nosso grupo de WhatsApp de vagas e siga o CPPEM no LinkedIn: as novas oportunidades são avisadas por lá.",
+    text: "Entre no nosso grupo de WhatsApp de vagas e siga o Grupo Mota no LinkedIn: as novas oportunidades são avisadas por lá.",
   },
   {
     title: "Quando vou receber um retorno?",

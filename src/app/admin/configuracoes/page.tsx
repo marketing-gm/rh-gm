@@ -159,7 +159,7 @@ export default function ConfiguracoesPage() {
           </Card>
 
           {/* Seções da página pública */}
-          <Card title="Por que trabalhar no CPPEM (cards)">
+          <Card title="Por que trabalhar no Grupo Mota (cards)">
             <ContentListEditor
               items={settings.why_items}
               defaults={DEFAULT_WHY_ITEMS}

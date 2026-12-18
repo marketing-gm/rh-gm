@@ -23,7 +23,7 @@ export default function Simbolos() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/cultura-interna/camisa-preta.webp"
-            alt="Camisa preta do time CPPEM: logo no peito, bandeira do Brasil na manga e, nas costas, a frase Eu faço o que precisa ser feito, com a palavra feito em dourado."
+            alt="Camisa preta do time Grupo Mota: logo no peito, bandeira do Brasil na manga e, nas costas, a frase Eu faço o que precisa ser feito, com a palavra feito em dourado."
             width={1000}
             height={1000}
             loading="lazy"

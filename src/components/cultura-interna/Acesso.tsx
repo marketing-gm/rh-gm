@@ -15,7 +15,7 @@ export default function Acesso() {
         <div className="flex justify-center">
           <Logos tom="ouro" className="h-20" />
         </div>
-        <h1 className="ci-gold-text mt-4 text-3xl font-extrabold">Cultura CPPEM</h1>
+        <h1 className="ci-gold-text mt-4 text-3xl font-extrabold">Cultura Grupo Mota</h1>
         <p className="mt-2 text-sm text-[#c4d3ee]">Material interno da equipe. Digite a senha para entrar.</p>
         <label htmlFor="senha" className="sr-only">
           Senha

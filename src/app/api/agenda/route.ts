@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
   const token = typeof body.token === "string" ? body.token : null;
   const db = createServiceClient();
   const ctx = await bookingContext(db, token);
-  if (token && !ctx.app) return fail("Este link de agendamento não é válido. Fale com o RH do CPPEM.", 404);
+  if (token && !ctx.app) return fail("Este link de agendamento não é válido. Fale com o RH do Grupo Mota.", 404);
 
   const log = (applicationId: string, detail: string) =>
     db.from("application_events").insert({ application_id: applicationId, kind: "entrevista", actor: "candidato", detail });

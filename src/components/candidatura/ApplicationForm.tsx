@@ -377,7 +377,7 @@ export default function ApplicationForm({ jobs, preselectedId, whatsappGroupUrl 
             rows={7}
             className="input"
             maxLength={ABOUT_MAX}
-            placeholder="Conte quem você é, onde já trabalhou, o que sabe fazer e por que quer trabalhar no CPPEM."
+            placeholder="Conte quem você é, onde já trabalhou, o que sabe fazer e por que quer trabalhar no Grupo Mota."
             value={f.sobre}
             onChange={(e) => set("sobre", e.target.value)}
             {...aria("sobre")}
@@ -421,7 +421,7 @@ export default function ApplicationForm({ jobs, preselectedId, whatsappGroupUrl 
             <Link href="/privacidade" target="_blank" className="font-semibold text-ink underline">
               Política de Privacidade
             </Link>{" "}
-            e autorizo o CPPEM a usar os meus dados neste processo seletivo, inclusive com apoio de inteligência
+            e autorizo o Grupo Mota a usar os meus dados neste processo seletivo, inclusive com apoio de inteligência
             artificial na triagem (a decisão é sempre da nossa equipe).{req}
           </span>
         </label>

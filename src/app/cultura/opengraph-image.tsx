@@ -9,7 +9,7 @@ export default async function Image() {
   return new ImageResponse(
     await ogCard({
       eyebrow: "Nossa cultura",
-      title: "Os 3 valores do CPPEM",
+      title: "Os 3 valores do Grupo Mota",
       meta: "Fé inabalável, disciplina e proatividade. Sem enrolação.",
     }),
     { ...size }

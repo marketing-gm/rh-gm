@@ -11,8 +11,8 @@ import { createServiceClient, HAS_SERVICE_ROLE } from "@/lib/supabase/service";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Agendar entrevista | Carreiras CPPEM",
-  description: "Escolha o dia e o horário da sua entrevista no CPPEM.",
+  title: "Agendar entrevista | Carreiras Grupo Mota",
+  description: "Escolha o dia e o horário da sua entrevista no Grupo Mota.",
   robots: { index: false, follow: false },
 };
 
@@ -43,9 +43,9 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
         </div>
         <div className="container-page max-w-3xl pb-20 pt-8">
           {!ctx ? (
-            <p className="card p-8 text-center text-inksoft">O agendamento ainda não está disponível. Fale com o RH do CPPEM.</p>
+            <p className="card p-8 text-center text-inksoft">O agendamento ainda não está disponível. Fale com o RH do Grupo Mota.</p>
           ) : params.c && !ctx.app ? (
-            <p className="card p-8 text-center text-inksoft">Este link de agendamento não é válido. Fale com o RH do CPPEM pelo WhatsApp.</p>
+            <p className="card p-8 text-center text-inksoft">Este link de agendamento não é válido. Fale com o RH do Grupo Mota pelo WhatsApp.</p>
           ) : (
             <BookingClient
               token={params.c ?? null}
@@ -59,7 +59,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
         </div>
       </main>
       <footer className="border-t border-line py-6 text-center text-xs text-inkmuted">
-        Dúvidas sobre a entrevista? Fale com o RH do CPPEM pelo WhatsApp que entrou em contato com você.
+        Dúvidas sobre a entrevista? Fale com o RH do Grupo Mota pelo WhatsApp que entrou em contato com você.
       </footer>
     </>
   );

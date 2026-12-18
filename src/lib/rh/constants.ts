@@ -153,27 +153,27 @@ export const DEFAULT_MESSAGE_TEMPLATES: MessageTemplate[] = [
   {
     key: "convite",
     label: "Convite para entrevista",
-    text: "Olá, {primeiro_nome}! Aqui é do RH do CPPEM. Gostamos do seu perfil para {vagas} e queremos conhecer você. Escolha o melhor dia e horário para a sua entrevista neste link: {link_agenda}",
+    text: "Olá, {primeiro_nome}! Aqui é do RH do Grupo Mota. Gostamos do seu perfil para {vagas} e queremos conhecer você. Escolha o melhor dia e horário para a sua entrevista neste link: {link_agenda}",
   },
   {
     key: "questionario",
     label: "Questionário de cultura",
-    text: "Oi, {primeiro_nome}! Gostamos do seu perfil para {vagas}. Como próximo passo, responda este questionário rápido (uns 5 minutos) sobre situações do dia a dia no CPPEM: {link_questionario}",
+    text: "Oi, {primeiro_nome}! Gostamos do seu perfil para {vagas}. Como próximo passo, responda este questionário rápido (uns 5 minutos) sobre situações do dia a dia no Grupo Mota: {link_questionario}",
   },
   {
     key: "lembrete",
     label: "Lembrete da entrevista",
-    text: "Oi, {primeiro_nome}! Passando para lembrar da sua entrevista no CPPEM: {data_entrevista}, em {local}. Chegue com 10 minutos de antecedência. Qualquer imprevisto, é só responder aqui.",
+    text: "Oi, {primeiro_nome}! Passando para lembrar da sua entrevista no Grupo Mota: {data_entrevista}, em {local}. Chegue com 10 minutos de antecedência. Qualquer imprevisto, é só responder aqui.",
   },
   {
     key: "aprovado",
     label: "Aprovação",
-    text: "Parabéns, {primeiro_nome}! Você foi aprovado(a) no processo seletivo do CPPEM para {vagas}. Vamos combinar os próximos passos por aqui.",
+    text: "Parabéns, {primeiro_nome}! Você foi aprovado(a) no processo seletivo do Grupo Mota para {vagas}. Vamos combinar os próximos passos por aqui.",
   },
   {
     key: "devolutiva",
     label: "Devolutiva (não seguiu no processo)",
-    text: "Olá, {primeiro_nome}! Obrigado por participar do processo seletivo do CPPEM para {vagas}. Neste momento seguimos com outros perfis, mas gostamos de conhecer você e seu cadastro continua no nosso banco de talentos para próximas oportunidades. Desejamos muito sucesso!",
+    text: "Olá, {primeiro_nome}! Obrigado por participar do processo seletivo do Grupo Mota para {vagas}. Neste momento seguimos com outros perfis, mas gostamos de conhecer você e seu cadastro continua no nosso banco de talentos para próximas oportunidades. Desejamos muito sucesso!",
   },
   {
     key: "devolutiva_entrevista",
@@ -193,7 +193,7 @@ export const MESSAGE_VARS: { key: string; hint: string }[] = [
   { key: "local", hint: "endereço da entrevista" },
 ];
 
-/** Roteiro de entrevista padrão do CPPEM (o RH edita em Configurações). */
+/** Roteiro de entrevista padrão do Grupo Mota (o RH edita em Configurações). */
 export const DEFAULT_INTERVIEW_SCRIPT: InterviewScript = {
   sections: [
     {
