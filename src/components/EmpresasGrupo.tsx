@@ -6,11 +6,11 @@ import { GROUP_COMPANIES, GROUP_NAME } from "@/lib/constants";
  */
 export default function EmpresasGrupo() {
   return (
-    <section id="empresas" aria-labelledby="empresas-titulo" className="bg-canvas pt-5 sm:pt-7">
+    <section id="empresas" aria-labelledby="empresas-titulo" className="relative z-10 bg-canvas pt-2 md:-mt-14 md:bg-transparent md:pt-0">
       <div className="flex justify-center px-4">
         <h2
           id="empresas-titulo"
-          className="rounded-t-2xl border border-b-0 border-white/10 bg-deep-solid [html[data-theme=dark]_&]:bg-[#2a303c] px-7 py-3.5 text-[11px] uppercase tracking-[0.3em] text-white sm:px-10 sm:py-4 sm:text-sm"
+          className="rounded-t-2xl aba-empresas px-7 py-3.5 text-[11px] uppercase tracking-[0.3em] text-white sm:px-10 sm:py-4 sm:text-sm"
         >
           <span className="font-light">Empresas</span> <span className="font-semibold">{GROUP_NAME}</span>
         </h2>

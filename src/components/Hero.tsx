@@ -51,8 +51,8 @@ export default function Hero({ openJobsCount, areasCount }: HeroProps) {
         </div>
       </div>
 
-      {/* curva de transição para a faixa seguinte */}
-      <div className="h-10 rounded-t-[44px] bg-canvas" />
+      {/* curva de transição (só no celular; no computador a aba "Empresas" encosta na hero) */}
+      <div className="h-8 rounded-t-[44px] bg-canvas md:hidden" />
     </section>
   );
 }
