@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Triade from "@/components/cultura/Triade";
 import MontanhaTech from "@/components/cultura/MontanhaTech";
 
@@ -27,6 +27,9 @@ export default function Jornada({ items }: JornadaProps) {
   const ultimo = items.length + 1; // posição do topo
   const estado = useRef({ p: 0 });
   const desenhar = useRef<(() => void) | null>(null);
+  const registrarDesenho = useCallback((fn: (() => void) | null) => {
+    desenhar.current = fn;
+  }, []);
 
   useEffect(() => {
     const el = raiz.current;
@@ -97,7 +100,7 @@ export default function Jornada({ items }: JornadaProps) {
         className="sticky top-[68px] z-20 -mx-4 h-[210px] overflow-hidden border-b border-white/10 bg-deep sm:-mx-6 sm:h-[240px] lg:top-24 lg:z-0 lg:mx-0 lg:h-[calc(100svh-8rem)] lg:max-h-[740px] lg:self-start lg:rounded-3xl lg:border lg:border-white/10"
       >
         <div className="absolute inset-0">
-          <MontanhaTech estado={estado} desenhar={desenhar} total={items.length} />
+          <MontanhaTech estado={estado} aoPronto={registrarDesenho} total={items.length} />
         </div>
 
         <div data-contador aria-hidden className="pointer-events-none absolute left-4 top-3 sm:left-6 lg:left-7 lg:top-6">

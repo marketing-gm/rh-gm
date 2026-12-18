@@ -8,7 +8,7 @@ import { useEffect, useRef, type MutableRefObject } from "react";
  * no topo. É só desenho (canvas): o texto e o contador ficam no HTML ao lado.
  *
  * `estado.p` é a posição na subida: 0 = pé da montanha, 1 a N = cada valor, N + 1 = topo.
- * O pai chama `desenhar.current()` quando a rolagem muda.
+ * O pai recebe a função de desenhar por `aoPronto` e a chama quando a rolagem muda.
  */
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -72,7 +72,7 @@ function ao(t: number): [number, number] {
   return [TRILHA[i][0] + (TRILHA[i + 1][0] - TRILHA[i][0]) * f, TRILHA[i][1] + (TRILHA[i + 1][1] - TRILHA[i][1]) * f];
 }
 
-export default function MontanhaTech({ estado, desenhar, total }: { estado: MutableRefObject<{ p: number }>; desenhar: MutableRefObject<(() => void) | null>; total: number }) {
+export default function MontanhaTech({ estado, aoPronto, total }: { estado: MutableRefObject<{ p: number }>; aoPronto: (desenhar: (() => void) | null) => void; total: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -274,7 +274,7 @@ export default function MontanhaTech({ estado, desenhar, total }: { estado: Muta
       }
     }
 
-    desenhar.current = desenho;
+    aoPronto(desenho);
     const aoRedimensionar = () => desenho();
     window.addEventListener("resize", aoRedimensionar);
     const ro = "ResizeObserver" in window ? new ResizeObserver(desenho) : null;
@@ -299,13 +299,13 @@ export default function MontanhaTech({ estado, desenhar, total }: { estado: Muta
     io.observe(canvas);
     desenho();
     return () => {
-      desenhar.current = null;
+      aoPronto(null);
       window.removeEventListener("resize", aoRedimensionar);
       ro?.disconnect();
       io.disconnect();
       cancelAnimationFrame(anim);
     };
-  }, [estado, desenhar, total]);
+  }, [estado, aoPronto, total]);
 
   return <canvas ref={ref} aria-hidden className="h-full w-full" />;
 }
