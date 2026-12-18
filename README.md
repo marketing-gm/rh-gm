@@ -246,7 +246,7 @@ navegador. O visual da área administrativa usa a classe `.rh` (em
    `0011_rh_status_vagas_roteiro.sql`, `0012_rh_mensagens_copiloto.sql`,
    `0013_rh_cultura_eliminatorias.sql`, `0014_rh_lgpd_retencao.sql`,
    `0015_rh_uso_ia.sql`, `0016_linkedin_grupomota.sql`, `0017_grupo_mota_textos.sql` e
-   `0018_rh_colaboradores.sql`.
+   `0018_rh_colaboradores.sql` e `0019_rh_contratos_incentivos.sql`.
 2. Na Vercel → **Settings → Environment Variables**, adicione:
    - `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`);
    - `DEEPSEEK_API_KEY` (opcional, para o scorecard de IA; crie em platform.deepseek.com → API keys e coloque saldo).
@@ -448,6 +448,27 @@ Banco de todas as pessoas do Grupo Mota, no lugar da planilha do Notion.
   (simula; adicione `--enviar` para enviar de verdade).
 
 Tudo é privado: só quem tem login no admin lê ou grava (RLS), e nada aparece no site público.
+
+### Modelos de contrato (`/admin/contratos`)
+
+Biblioteca de modelos para usar com os colaboradores (substitui o banco do Notion).
+
+- Crie, edite, duplique, arquive ou exclua modelos. Cada um tem nome, vínculo
+  (CLT, PJ…), cargo/função e descrição.
+- **Texto editável** com variáveis: escreva `{{nome}}`, `{{cpf}}`, `{{endereco}}`,
+  `{{cargo}}`, `{{salario}}`, `{{data_hoje}}`… (botões no editor) e o sistema troca
+  pelos dados da ficha do colaborador.
+- **Gerar contrato**: escolha o colaborador, confira o texto preenchido (o que faltar
+  na ficha vira `__________` e é avisado), e **imprima/salve em PDF** ou **baixe em Word**.
+- **Arquivo do modelo** (PDF/Word até 20 MB) no bucket privado `contratos`.
+- A migração traz os 6 modelos que existiam no Notion (só os nomes): suba o texto ou o arquivo de cada um.
+
+### Incentivos ao time (`/admin/incentivos`)
+
+Banco de ideias de incentivos, em três prazos: **Energia imediata** (até 1 mês),
+**Consistência** (1 a 6 meses) e **Retenção e crescimento** (6 meses a 3 anos).
+Adicione, edite, arquive ou exclua ideias e acompanhe a situação (ideia, em avaliação,
+em uso). A migração traz as 29 ideias da página do Notion.
 
 ### Dados pessoais (LGPD)
 
