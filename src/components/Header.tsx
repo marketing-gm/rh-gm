@@ -15,7 +15,7 @@ export default function Header({ apply }: HeaderProps) {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-deep-solid text-white shadow-soft">
       <div className="container-page flex h-[68px] items-center justify-between gap-2 sm:gap-4">
         <Link href="/carreiras" className="flex min-w-0 items-center" aria-label="Grupo Mota — Carreiras">
-          <BrandLockup priority symbolClassName="h-8 min-[400px]:h-9 sm:h-11" nameClassName="max-[340px]:hidden text-[16px] min-[380px]:text-[17px] min-[400px]:text-[19px] sm:text-2xl" />
+          <BrandLockup priority symbolClassName="h-8 min-[400px]:h-9 sm:h-11" nameClassName="max-[340px]:hidden text-[15px] min-[380px]:text-[17px] min-[400px]:text-[19px] sm:text-2xl" />
         </Link>
 
         <HeaderSearch />
