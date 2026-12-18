@@ -246,7 +246,7 @@ navegador. O visual da área administrativa usa a classe `.rh` (em
    `0011_rh_status_vagas_roteiro.sql`, `0012_rh_mensagens_copiloto.sql`,
    `0013_rh_cultura_eliminatorias.sql`, `0014_rh_lgpd_retencao.sql`,
    `0015_rh_uso_ia.sql`, `0016_linkedin_grupomota.sql`, `0017_grupo_mota_textos.sql` e
-   `0018_rh_colaboradores.sql` e `0019_rh_contratos_incentivos.sql`.
+   `0018_rh_colaboradores.sql`, `0019_rh_contratos_incentivos.sql` e `0020_rh_materiais.sql`.
 2. Na Vercel → **Settings → Environment Variables**, adicione:
    - `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`);
    - `DEEPSEEK_API_KEY` (opcional, para o scorecard de IA; crie em platform.deepseek.com → API keys e coloque saldo).
@@ -469,6 +469,13 @@ Banco de ideias de incentivos, em três prazos: **Energia imediata** (até 1 mê
 **Consistência** (1 a 6 meses) e **Retenção e crescimento** (6 meses a 3 anos).
 Adicione, edite, arquive ou exclua ideias e acompanhe a situação (ideia, em avaliação,
 em uso). A migração traz as 29 ideias da página do Notion.
+
+### Materiais de apoio (`/admin/materiais`)
+
+Biblioteca de **guias** (PDF, Word, PowerPoint ou Excel até 20 MB, em bucket privado),
+**vídeos do YouTube** (tocam dentro do sistema) e **links**, agrupados por categoria.
+Adicione, edite, arquive ou exclua. A migração cria o *Guia 1:1 (One on One) — Boas
+práticas* (envie o PDF pelo botão do cartão) e o vídeo *Cultura de feedback*.
 
 ### Dados pessoais (LGPD)
 
