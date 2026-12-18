@@ -23,12 +23,13 @@ export default function Hero({ openJobsCount, areasCount }: HeroProps) {
         fill
         priority
         sizes="100vw"
-        className="-z-20 object-cover opacity-[0.36]"
+        className="-z-20 object-cover opacity-[0.2]"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#081b40]/80 via-[#081b40]/70 to-[#081b40]" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#050f2b]/90 via-[#050f2b]/85 to-[#050f2b]" />
 
       <Logo
         tone="mono"
+        hd
         decorative
         className="pointer-events-none absolute -right-20 top-1/2 hidden h-[34rem] -translate-y-1/2 opacity-[0.08] lg:block"
       />
