@@ -18,6 +18,8 @@ const NAV = [
   { href: "/admin/candidatos", label: "Candidatos", icon: svg(<><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20v-1a5 5 0 0 0-3.5-4.8" /></>) },
   { href: "/admin/candidatos/finalizados", label: "Finalizados", icon: svg(<><path d="M9 11.5 11.5 14 16 9" /><rect x="3.5" y="3.5" width="17" height="17" rx="4" /></>) },
   { href: "/admin/colaboradores", label: "Colaboradores", icon: svg(<><circle cx="9" cy="8" r="3.2" /><path d="M3 19.5v-.5a4.5 4.5 0 0 1 4.5-4.5h3A4.5 4.5 0 0 1 15 19v.5" /><circle cx="17.5" cy="9.5" r="2.4" /><path d="M17.5 14a3.8 3.8 0 0 1 3.8 3.8v.7" /></>) },
+  { href: "/admin/contratos", label: "Modelos de contrato", icon: svg(<><path d="M6.5 3.5h8l4 4v13h-12z" /><path d="M14.5 3.5v4h4M9.5 12h6M9.5 15.5h6M9.5 8.5h2" /></>) },
+  { href: "/admin/incentivos", label: "Incentivos", icon: svg(<><path d="M12 3.5 14.4 9l5.9.5-4.5 3.9 1.4 5.8L12 16l-5.2 3.2 1.4-5.8L3.7 9.5 9.6 9z" /></>) },
   { href: "/admin/relatorios", label: "Relatórios", icon: svg(<><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></>) },
   { href: "/admin/agenda", label: "Agenda", icon: svg(<><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M8 3v4M16 3v4M3.5 10h17" /></>) },
   { href: "/admin/vagas", label: "Vagas", icon: svg(<><rect x="3" y="7.5" width="18" height="12" rx="2.5" /><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 13h18" /></>) },
@@ -27,7 +29,7 @@ const NAV = [
 /** Grupos do menu lateral */
 const GROUPS: { title: string; items: string[] }[] = [
   { title: "Recrutamento", items: ["/admin/dashboard", "/admin/candidatos", "/admin/candidatos/finalizados", "/admin/agenda"] },
-  { title: "Pessoas", items: ["/admin/colaboradores"] },
+  { title: "Pessoas", items: ["/admin/colaboradores", "/admin/contratos", "/admin/incentivos"] },
   { title: "Gestão", items: ["/admin/vagas", "/admin/relatorios", "/admin/configuracoes"] },
 ];
 
