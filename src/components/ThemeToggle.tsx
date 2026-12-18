@@ -1,20 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Icon from "./Icon";
 
 const KEY = "cppem_theme";
+
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+}
+
+const getTheme = (): "light" | "dark" => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
 /**
  * Botão do "solzinho": alterna entre o visual claro e o escuro.
  * A escolha fica salva no navegador; na primeira visita segue o tema do aparelho.
  */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
-
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
-  }, []);
+  // O tema vive no atributo data-theme do <html> (definido antes da hidratação); só o lemos.
+  const theme = useSyncExternalStore(subscribe, getTheme, () => null);
 
   function toggle() {
     const next = theme === "dark" ? "light" : "dark";
@@ -22,7 +27,6 @@ export default function ThemeToggle() {
     try {
       localStorage.setItem(KEY, next);
     } catch {}
-    setTheme(next);
   }
 
   const dark = theme === "dark";
