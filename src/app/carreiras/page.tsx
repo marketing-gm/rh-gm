@@ -50,15 +50,10 @@ export default async function CarreirasPage({ searchParams }: PageProps) {
     <>
       <Header apply={applyTarget(settings)} />
       <main id="conteudo" tabIndex={-1} className="outline-none">
-        <Hero
-          openJobsCount={jobs.length}
-          areasCount={areasCount}
-          stats={[settings.stat_years, settings.stat_students, settings.stat_team, settings.stat_extra].filter(
-            Boolean
-          ) as string[]}
-        />
+        <Hero openJobsCount={jobs.length} areasCount={areasCount} />
         <EmpresasGrupo />
-        <JobsExplorer jobs={jobs} initialParams={params} />
+        {/* key: uma nova busca vinda do navbar recria a lista já filtrada */}
+        <JobsExplorer key={JSON.stringify(params)} jobs={jobs} initialParams={params} />
         <AboutSection settings={settings} />
         <WhyWorkSection items={cleanItems(settings.why_items, DEFAULT_WHY_ITEMS)} />
         <ProcessSection steps={cleanItems(settings.process_steps, DEFAULT_PROCESS_STEPS)} />

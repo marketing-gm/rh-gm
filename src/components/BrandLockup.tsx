@@ -10,7 +10,7 @@ export default function BrandLockup({ symbolClassName = "h-10 sm:h-11", nameClas
   return (
     <span className="flex min-w-0 items-center gap-2.5 sm:gap-3">
       <Logo className={symbolClassName} decorative priority={priority} />
-      <span className={`font-display leading-none tracking-tight text-white ${nameClassName}`}>
+      <span className={`whitespace-nowrap font-display leading-none tracking-tight text-white ${nameClassName}`}>
         <span className="font-light italic">{first}</span> <span className="font-semibold">{rest.join(" ")}</span>
       </span>
     </span>
