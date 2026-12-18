@@ -91,7 +91,7 @@ export default function BookingClient({ token, days, upcoming, location, instruc
         {instructions && <p className="mt-4 rounded-2xl bg-canvas2 p-4 text-sm text-inksoft">{instructions}</p>}
         <div className="mt-7 flex flex-wrap gap-3">
           <a
-            href={googleCalendarLink("Entrevista no CPPEM", booked.start, booked.end, location, "Entrevista do processo seletivo do Grupo Mota.")}
+            href={googleCalendarLink("Entrevista no Grupo Mota", booked.start, booked.end, location, "Entrevista do processo seletivo do Grupo Mota.")}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary"
@@ -136,7 +136,7 @@ export default function BookingClient({ token, days, upcoming, location, instruc
       {cancelled && <p className="card p-5 text-inksoft">Sua entrevista foi cancelada. Se quiser, escolha um novo horário abaixo.</p>}
       {days.length === 0 ? (
         <p className="card p-8 text-center text-inksoft">
-          No momento não há horários livres. Fale com o RH do CPPEM pelo WhatsApp para combinar.
+          No momento não há horários livres. Fale com o RH do Grupo Mota pelo WhatsApp para combinar.
         </p>
       ) : (
         <>

@@ -99,7 +99,7 @@ export interface Valor {
   texto: string;
 }
 
-/** Os 3 valores do CPPEM. */
+/** Os 3 valores do Grupo Mota. */
 export const VALORES: Valor[] = [
   {
     titulo: "Fé Inabalável",

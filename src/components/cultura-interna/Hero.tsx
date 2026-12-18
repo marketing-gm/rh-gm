@@ -52,7 +52,7 @@ export default function Hero() {
           >
             <span className="ci-gold-text">Cultura</span>
             <br />
-            <span className="text-white">CPPEM.</span>
+            <span className="text-white">Grupo Mota.</span>
           </h1>
 
           <p data-reveal style={{ ["--d" as string]: "180ms" }} className="mt-8 max-w-xl text-xl leading-relaxed text-[#d3def2] sm:text-2xl">

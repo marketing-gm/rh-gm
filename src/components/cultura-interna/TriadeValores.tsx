@@ -27,7 +27,7 @@ export default function TriadeValores({ valores }: { valores: Valor[] }) {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
       <div data-reveal="zoom" className="ci-panel mx-auto w-full max-w-xl p-5 sm:p-8">
-        <svg viewBox="0 0 480 410" role="img" aria-label={`Tríade dos valores do CPPEM: ${valores.map((v) => v.titulo).join(", ")}.`} className="h-auto w-full">
+        <svg viewBox="0 0 480 410" role="img" aria-label={`Tríade dos valores do Grupo Mota: ${valores.map((v) => v.titulo).join(", ")}.`} className="h-auto w-full">
           <defs>
             <radialGradient id="tv-brilho" cx="50%" cy="50%" r="50%">
               <stop offset="0" stopColor="#fff8e6" stopOpacity="0.6" />

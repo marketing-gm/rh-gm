@@ -167,7 +167,7 @@ export default function RhConfigPage() {
             action={
               <button
                 type="button"
-                onClick={() => confirm("Voltar para o roteiro padrão do CPPEM?") && (setScript(DEFAULT_INTERVIEW_SCRIPT), touch())}
+                onClick={() => confirm("Voltar para o roteiro padrão do Grupo Mota?") && (setScript(DEFAULT_INTERVIEW_SCRIPT), touch())}
                 className="text-xs font-semibold text-brand-500 underline hover:text-brand-900"
               >
                 Roteiro original

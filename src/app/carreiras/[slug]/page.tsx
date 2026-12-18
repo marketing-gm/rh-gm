@@ -20,10 +20,10 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const job = await getJobBySlug(slug);
-  if (!job) return { title: "Vaga não encontrada | CPPEM", robots: { index: false } };
+  if (!job) return { title: "Vaga não encontrada | Grupo Mota", robots: { index: false } };
 
   const closed = job.status !== "aberta";
-  const title = closed ? `${job.title} (vaga encerrada) | Carreiras CPPEM` : `${job.title} | Carreiras CPPEM`;
+  const title = closed ? `${job.title} (vaga encerrada) | Carreiras Grupo Mota` : `${job.title} | Carreiras Grupo Mota`;
   const description = closed
     ? "Esta vaga foi encerrada. Veja outras oportunidades abertas no Grupo Mota."
     : job.short_description || `Vaga de ${job.title} no Grupo Mota, em ${job.location}.`;

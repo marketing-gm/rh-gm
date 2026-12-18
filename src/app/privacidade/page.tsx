@@ -9,7 +9,7 @@ import { applyTarget } from "@/lib/apply";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Política de Privacidade | Carreiras CPPEM",
+  title: "Política de Privacidade | Carreiras Grupo Mota",
   description:
     "Como o Grupo Mota trata os dados pessoais de quem se candidata a uma vaga: quais dados, para quê, por quanto tempo e quais são os seus direitos.",
   alternates: { canonical: "/privacidade" },
@@ -52,7 +52,7 @@ export default async function PrivacidadePage() {
               <Icon name="arrow" className="h-4 w-4 rotate-180" /> Voltar para as vagas
             </Link>
             <h1 className="mt-5 text-3xl font-extrabold leading-tight sm:text-5xl">Política de Privacidade</h1>
-            <p className="mt-3 text-lg text-brand-100">Para quem acessa o site de vagas e se candidata no CPPEM.</p>
+            <p className="mt-3 text-lg text-brand-100">Para quem acessa o site de vagas e se candidata no Grupo Mota.</p>
             <p className="mt-2 text-sm text-brand-200">Última atualização: {UPDATED_AT}</p>
           </div>
         </div>
@@ -63,7 +63,7 @@ export default async function PrivacidadePage() {
             <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed text-inksoft marker:text-goldink">
               <li>
                 Quando você se candidata pelo site, guardamos os dados que você informa e o seu currículo para conduzir
-                o processo seletivo. Só a equipe de RH do CPPEM tem acesso.
+                o processo seletivo. Só a equipe de RH do Grupo Mota tem acesso.
               </li>
               <li>
                 Usamos inteligência artificial para ajudar na triagem inicial. Quem decide é sempre uma pessoa da nossa
@@ -158,7 +158,7 @@ export default async function PrivacidadePage() {
           <H2 id="compartilhamento">4. Com quem compartilhamos</H2>
           <UL>
             <li>
-              <strong>Equipe do CPPEM:</strong> o acesso aos dados das candidaturas é restrito às pessoas envolvidas no
+              <strong>Equipe do Grupo Mota:</strong> o acesso aos dados das candidaturas é restrito às pessoas envolvidas no
               processo seletivo.
             </li>
             <li>
@@ -231,7 +231,7 @@ export default async function PrivacidadePage() {
                 .
               </>
             ) : (
-              <>fale com a gente pelos canais oficiais de atendimento do CPPEM, indicados no rodapé desta página.</>
+              <>fale com a gente pelos canais oficiais de atendimento do Grupo Mota, indicados no rodapé desta página.</>
             )}{" "}
             Se acreditar que os seus direitos não foram respeitados, você também pode registrar reclamação junto à ANPD
             (gov.br/anpd).

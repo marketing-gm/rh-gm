@@ -11,7 +11,7 @@ import { applyTarget } from "@/lib/apply";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Candidatura | Carreiras CPPEM",
+  title: "Candidatura | Carreiras Grupo Mota",
   description: "Envie a sua candidatura para as vagas do Grupo Mota.",
   robots: { index: false, follow: true },
 };

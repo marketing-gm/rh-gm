@@ -1,5 +1,5 @@
 /**
- * Questionário situacional da cultura CPPEM: um cenário do dia a dia para cada mandamento.
+ * Questionário situacional da cultura Grupo Mota: um cenário do dia a dia para cada mandamento.
  * Não é teste psicológico: mostra como a pessoa diz que agiria em situações reais do trabalho,
  * comparando com a nossa cultura. A pontuação de cada alternativa fica só no servidor
  * (culture-quiz-scores.ts), para não aparecer no navegador do candidato.

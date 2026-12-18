@@ -25,7 +25,7 @@ export default function ClosedJobNotice({ job, related, whatsappUrl }: ClosedJob
           <h1 className="mt-4 max-w-3xl text-3xl font-extrabold leading-tight sm:text-5xl">{job.title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-brand-100">
             Esta vaga já foi preenchida ou encerrada e não recebe mais candidaturas. Mas há outras
-            oportunidades abertas no CPPEM.
+            oportunidades abertas no Grupo Mota.
           </p>
           <Link href="/carreiras#vagas" className="btn-primary mt-7">
             Ver vagas abertas

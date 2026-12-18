@@ -43,7 +43,7 @@ export type JobInput = Omit<Job, "id" | "created_at" | "updated_at">;
 export interface ContentItem {
   title: string;
   text: string;
-  /** Ícone do card (só usado em "Por que trabalhar no CPPEM"). */
+  /** Ícone do card (só usado em "Por que trabalhar no Grupo Mota"). */
   icon?: string;
 }
 

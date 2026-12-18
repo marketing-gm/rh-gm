@@ -10,7 +10,7 @@ export default function Fecho() {
           <Logos completa tom="ouro" className="h-24 drop-shadow-[0_10px_30px_rgba(242,176,30,0.35)] sm:h-32 lg:h-40" />
         </div>
         <h2 data-reveal style={{ ["--d" as string]: "100ms" }} className="mt-10 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl">
-          Seja bem-vindo(a) à cultura <span className="ci-gold-text">CPPEM.</span>
+          Seja bem-vindo(a) à cultura <span className="ci-gold-text">Grupo Mota.</span>
         </h2>
         <p className="mt-14 font-eyebrow text-xs font-bold uppercase tracking-[0.26em] text-[#8ea2c6]">Material interno · Não compartilhar fora da equipe</p>
       </div>

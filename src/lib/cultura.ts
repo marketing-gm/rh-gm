@@ -15,7 +15,7 @@ export interface Valor {
   texto: string;
 }
 
-/** Os 3 valores do CPPEM: cada um é um checkpoint na montanha da página. */
+/** Os 3 valores do Grupo Mota: cada um é um checkpoint na montanha da página. */
 export const VALORES: Valor[] = [
   {
     titulo: "Fé Inabalável",

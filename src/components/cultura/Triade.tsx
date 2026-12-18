@@ -16,7 +16,7 @@ export default function Triade({ valores }: { valores: string[] }) {
         <svg
           viewBox="0 0 480 410"
           role="img"
-          aria-label={`Tríade dos valores do CPPEM: ${valores.join(", ")}.`}
+          aria-label={`Tríade dos valores do Grupo Mota: ${valores.join(", ")}.`}
           className="h-auto w-full"
         >
           <defs>

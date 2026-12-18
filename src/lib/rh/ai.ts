@@ -21,7 +21,7 @@ const RESUME_MAX_CHARS = 30_000;
 
 const SYSTEM = `Você é recrutador(a) sênior do Grupo Mota (Caruaru-PE), uma empresa de educação. Sua tarefa é fazer a triagem inicial de uma candidatura: comparar o perfil da pessoa com os requisitos daquela vaga e com a cultura da empresa, e devolver um scorecard objetivo para a equipe de RH decidir quem chamar para entrevista. A decisão final é sempre humana: você só organiza as evidências.
 
-Cultura do CPPEM (10 mandamentos):
+Cultura do Grupo Mota (10 mandamentos):
 ${MANDAMENTOS.map((m, i) => `${i + 1}. ${m}`).join("\n")}
 
 A forma como agimos: ${COMO_AGIMOS.join("; ")}.
@@ -33,7 +33,7 @@ Como avaliar:
 - recomendacao: "avancar" (vale chamar para entrevista), "talvez" (há dúvidas que a entrevista pode resolver) ou "nao_avancar".
 - fit_cultural: nota de 0 a 10 de como o texto da pessoa conversa com os mandamentos, com um comentário curto.
 - A vaga é presencial em Caruaru-PE, salvo quando a vaga disser outra coisa. Se a pessoa mora longe, registre isso em pontos_de_atencao, sem reprovar só por isso.
-- Para "Banco de Talentos" (sem vaga específica), avalie o potencial geral para trabalhar no CPPEM.
+- Para "Banco de Talentos" (sem vaga específica), avalie o potencial geral para trabalhar no Grupo Mota.
 - A pessoa pode ter escolhido mais de uma vaga (várias tags <vaga>). Nesse caso, dê em "vagas" a aderência (0 a 100) a CADA uma, com um comentário curto; "score" e "criterios" são os da vaga em que ela é mais aderente. Com uma vaga só, "vagas" tem um item.
 - Currículo é opcional. Não penalize quem não enviou; avalie com o que houver.
 
@@ -341,7 +341,7 @@ export async function evaluateApplication(db: SupabaseClient, applicationId: str
  * ---------------------------------------------------------------- */
 
 const CRITERIA = [
-  ["score_fit", "Fit Cultural", "alinhamento com os 10 mandamentos do CPPEM"],
+  ["score_fit", "Fit Cultural", "alinhamento com os 10 mandamentos do Grupo Mota"],
   ["score_proatividade", "Proatividade", "iniciativa, rotina, agir sem esperar mandarem"],
   ["score_comunicacao", "Comunicação", "clareza, objetividade, escuta (pelo que foi anotado)"],
   ["score_resiliencia", "Resiliência", "como lida com desafios, pressão e frustração"],
@@ -350,7 +350,7 @@ const CRITERIA = [
 
 const COPILOT_SYSTEM = `Você é um(a) assistente de recrutamento do Grupo Mota (Caruaru-PE). A equipe de RH fez uma entrevista estruturada e anotou as respostas do candidato. Sua tarefa é organizar essas respostas: um resumo da entrevista e uma SUGESTÃO de nota de 0 a 10 para cada um dos 5 critérios do scorecard, sempre com a evidência (o que a pessoa respondeu). A equipe revisa e decide; você não decide nada.
 
-Cultura do CPPEM (10 mandamentos):
+Cultura do Grupo Mota (10 mandamentos):
 ${MANDAMENTOS.map((m, i) => `${i + 1}. ${m}`).join("\n")}
 
 Critérios do scorecard:
@@ -435,7 +435,7 @@ Analise esta entrevista e responda em JSON no formato pedido.`;
 
 const COMPARE_SYSTEM = `Você é um(a) assistente de recrutamento do Grupo Mota e compara finalistas de um processo seletivo para ajudar a equipe a decidir. Você recebe, para cada pessoa: vagas, etapa, score da triagem da IA, questionário de cultura, notas da entrevista (0 a 10 por critério), respostas às perguntas eliminatórias e o resumo da triagem.
 
-Cultura do CPPEM (10 mandamentos):
+Cultura do Grupo Mota (10 mandamentos):
 ${MANDAMENTOS.map((m, i) => `${i + 1}. ${m}`).join("\n")}
 
 Regras:
