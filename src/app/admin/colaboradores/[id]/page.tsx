@@ -10,9 +10,9 @@ import DocumentosBox from "@/components/admin/rh/colaboradores/DocumentosBox";
 import StatusDialog from "@/components/admin/rh/colaboradores/StatusDialog";
 import { createClient } from "@/lib/supabase/client";
 import { formatDateTime } from "@/lib/rh/format";
+import { enderecoCompleto } from "@/lib/rh/contratos";
 import {
   brl,
-  formatCep,
   formatCnpj,
   formatCpf,
   formatDay,
@@ -27,28 +27,30 @@ import {
   type Colaborador,
 } from "@/lib/rh/colaboradores";
 
-function Card({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
+/** Linha da ficha: rótulo à esquerda, valor à direita, uma embaixo da outra (como o "contato" do WhatsApp). */
+function Linha({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
+  if (children == null || children === "" || children === false) return null;
   return (
-    <section className={`rounded-lg border border-stone-200 bg-white p-5 ${className}`} aria-label={title}>
-      <h2 className="text-[15px] font-semibold text-brand-950">{title}</h2>
-      <div className="mt-4">{children}</div>
-    </section>
-  );
-}
-
-function Dado({ label, children }: { label: string; children: React.ReactNode }) {
-  const vazio = children == null || children === "";
-  return (
-    <div className="min-w-0">
-      <dt className="text-xs font-medium uppercase tracking-wide text-stone-500">{label}</dt>
-      <dd className={`mt-0.5 break-words text-sm ${vazio ? "text-stone-400" : "text-brand-950"}`}>{vazio ? "—" : children}</dd>
+    <div className="flex items-baseline justify-between gap-4 px-5 py-2.5">
+      <dt className="shrink-0 text-[13px] text-stone-500">{rotulo}</dt>
+      <dd className="min-w-0 break-words text-right text-sm font-medium text-brand-950">{children}</dd>
     </div>
   );
 }
 
-const Grade = ({ children }: { children: React.ReactNode }) => <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">{children}</dl>;
+/** Bloco com título pequeno e linhas; fica oculto quando não tem nenhuma linha preenchida. */
+function Bloco({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+  return (
+    <section aria-label={titulo} className="hidden border-t border-stone-100 has-[dt]:block">
+      <h2 className="px-5 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-brand-600">{titulo}</h2>
+      <dl className="divide-y divide-stone-50 pb-2">{children}</dl>
+    </section>
+  );
+}
 
-/** Ficha do colaborador: dados, documentos, histórico e situação (ativo/inativo). */
+const ok = (v: boolean) => (v ? <span className="text-emerald-700">Assinado</span> : <span className="text-amber-700">Pendente</span>);
+
+/** Ficha do colaborador: resumida, com os dados um abaixo do outro. */
 export default function ColaboradorPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
@@ -95,6 +97,12 @@ export default function ColaboradorPage() {
     router.replace("/admin/colaboradores");
   }
 
+  const voltar = (
+    <Link href="/admin/colaboradores" className="rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-sm font-semibold text-brand-800 hover:bg-stone-50">
+      Voltar
+    </Link>
+  );
+
   if (c === undefined) {
     return (
       <AdminLayout title="Colaborador">
@@ -104,11 +112,8 @@ export default function ColaboradorPage() {
   }
   if (c === null) {
     return (
-      <AdminLayout title="Colaborador">
+      <AdminLayout title="Colaborador" actions={voltar}>
         <p className="text-brand-700">Colaborador não encontrado.</p>
-        <Link href="/admin/colaboradores" className="mt-3 inline-block text-sm font-semibold text-brand-700 underline">
-          Voltar para a lista
-        </Link>
       </AdminLayout>
     );
   }
@@ -116,73 +121,13 @@ export default function ColaboradorPage() {
   const ativo = c.status === "ativo";
   const pend = ativo ? pendencias(c, docs) : [];
   const wa = whatsappLink(c.telefone);
-  const mostra = (v: string | null, fmt: (s: string | null) => string = (x) => x ?? "") => (v ? (sensivel ? fmt(v) : maskEnd(v)) : "");
+  // dado sensível: mascarado até marcar "Mostrar dados sensíveis"
+  const sens = (v: string | null, fmt: (s: string | null) => string = (x) => x ?? "") => (v ? (sensivel ? fmt(v) : maskEnd(v)) : "");
+  const cargoSetor = [c.cargo, c.setor].filter(Boolean).join(" · ");
+  const endereco = enderecoCompleto(c);
 
   return (
-    <AdminLayout
-      title={c.nome}
-      subtitle={[c.cargo, c.setor, c.unidade].filter(Boolean).join(" · ") || "Ficha do colaborador"}
-      actions={
-        <>
-          <Link href="/admin/colaboradores" className="rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-sm font-semibold text-brand-800 hover:bg-stone-50">
-            Voltar
-          </Link>
-          {!editando && (
-            <button type="button" onClick={() => setEditando(true)} className="rounded-lg border border-brand-200 bg-white px-3.5 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50">
-              Editar ficha
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => setStatus(true)}
-            className={`rounded-lg px-3.5 py-2 text-sm font-semibold text-white ${ativo ? "bg-red-700 hover:bg-red-800" : "bg-brand-900 hover:bg-brand-800"}`}
-          >
-            {ativo ? "Desligar" : "Reativar"}
-          </button>
-        </>
-      }
-    >
-      {/* Resumo */}
-      <div className="mb-5 flex flex-wrap items-center gap-4 rounded-lg border border-stone-200 bg-white p-5">
-        <Avatar name={c.nome} size="lg" />
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            {ativo ? (
-              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">Ativo</span>
-            ) : (
-              <span className="rounded-full bg-stone-200 px-2.5 py-0.5 text-xs font-semibold text-stone-700">Inativo</span>
-            )}
-            {c.tipo_vinculo && <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-800">{vinculoLabel(c.tipo_vinculo)}</span>}
-          </div>
-          <p className="mt-1.5 text-sm text-stone-600">
-            {c.data_admissao ? (
-              <>
-                Admitido(a) em {formatDay(c.data_admissao)} · {tempoDeCasa(c)} de casa
-              </>
-            ) : (
-              "Data de admissão não informada"
-            )}
-            {!ativo && c.data_desligamento && (
-              <>
-                {" "}
-                · Desligado(a) em {formatDay(c.data_desligamento)}
-                {c.motivo_desligamento ? ` (${c.motivo_desligamento})` : ""}
-              </>
-            )}
-          </p>
-        </div>
-        <label className="flex items-center gap-2 text-sm text-stone-600">
-          <input type="checkbox" checked={sensivel} onChange={(e) => setSensivel(e.target.checked)} />
-          Mostrar dados sensíveis
-        </label>
-      </div>
-
-      {pend.length > 0 && (
-        <div className="mb-5 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          <strong>Pendências da ficha:</strong> {pend.map((p) => p.label).join(" · ")}.
-        </div>
-      )}
-
+    <AdminLayout title="Ficha do colaborador" actions={editando ? undefined : voltar}>
       {editando ? (
         <ColaboradorForm
           colaborador={c}
@@ -193,124 +138,143 @@ export default function ColaboradorPage() {
           }}
         />
       ) : (
-        <div className="space-y-5">
-          <Card title="Contratação">
-            <Grade>
-              <Dado label="Vínculo">{vinculoLabel(c.tipo_vinculo)}</Dado>
-              <Dado label="Cargo">{c.cargo}</Dado>
-              <Dado label="Setor">{c.setor}</Dado>
-              <Dado label="Unidade">{c.unidade}</Dado>
-              <Dado label="Admissão">{formatDay(c.data_admissao)}</Dado>
-              <Dado label="Salário mensal bruto">{c.salario_bruto != null ? (sensivel ? brl(c.salario_bruto) : "R$ ••••") : ""}</Dado>
-            </Grade>
-          </Card>
-
-          <Card title="Documentos pessoais">
-            <Grade>
-              <Dado label="CPF">{mostra(c.cpf, formatCpf)}</Dado>
-              <Dado label="CNPJ">{mostra(c.cnpj, formatCnpj)}</Dado>
-              <Dado label="RG">{mostra(c.rg)}</Dado>
-              <Dado label="Órgão expedidor">{c.orgao_expedidor}</Dado>
-            </Grade>
-          </Card>
-
-          <div className="grid gap-5 lg:grid-cols-2">
-            <Card title="Contato">
-              <Grade>
-                <Dado label="Telefone">
-                  {c.telefone ? (
-                    wa ? (
-                      <a href={wa} target="_blank" rel="noopener noreferrer" className="text-brand-700 underline">
-                        {formatTelefone(c.telefone)}
-                      </a>
-                    ) : (
-                      formatTelefone(c.telefone)
-                    )
-                  ) : (
-                    ""
-                  )}
-                </Dado>
-                <Dado label="E-mail">{c.email ? <a href={`mailto:${c.email}`} className="text-brand-700 underline">{c.email}</a> : ""}</Dado>
-              </Grade>
-            </Card>
-            <Card title="Endereço residencial">
-              <Grade>
-                <Dado label="Logradouro">{[c.logradouro, c.numero].filter(Boolean).join(", ")}</Dado>
-                <Dado label="Complemento">{c.complemento}</Dado>
-                <Dado label="Bairro">{c.bairro}</Dado>
-                <Dado label="Cidade / UF">{[c.cidade, c.uf].filter(Boolean).join(" / ")}</Dado>
-                <Dado label="CEP">{formatCep(c.cep)}</Dado>
-              </Grade>
-            </Card>
-          </div>
-
-          <Card title="Dados bancários">
-            <Grade>
-              <Dado label="Instituição">{c.banco}</Dado>
-              <Dado label="Agência">{mostra(c.agencia)}</Dado>
-              <Dado label="Conta">{mostra(c.conta)}</Dado>
-              <Dado label="Chave Pix">{mostra(c.chave_pix)}</Dado>
-            </Grade>
-          </Card>
-
-          {c.menor_idade && (
-            <Card title="Representante legal (menor de idade)">
-              <Grade>
-                <Dado label="Nome">{c.representante_nome}</Dado>
-                <Dado label="CPF">{mostra(c.representante_cpf, formatCpf)}</Dado>
-                <Dado label="RG">{mostra(c.representante_rg)}</Dado>
-                <Dado label="Órgão expedidor">{c.representante_orgao_expedidor}</Dado>
-                <Dado label="Telefone">{formatTelefone(c.representante_telefone)}</Dado>
-                <Dado label="E-mail">{c.representante_email}</Dado>
-              </Grade>
-            </Card>
-          )}
-
-          <Card title="Termos e declarações">
-            <Grade>
-              <Dado label="Código de conduta e ética">{c.codigo_conduta_assinado ? "Assinado" : "Pendente"}</Dado>
-              <Dado label="Autorização de imagem e voz">{c.autorizacao_imagem_assinada ? "Assinada" : "Pendente"}</Dado>
-              <Dado label="Declaração de ciência">{c.declaracao_ciencia}</Dado>
-              <Dado label="Cadastro recebido em">{c.recebido_em ? formatDateTime(c.recebido_em) : ""}</Dado>
-            </Grade>
-            {c.observacoes && (
-              <div className="mt-4 border-t border-stone-100 pt-4">
-                <p className="text-xs font-medium uppercase tracking-wide text-stone-500">Observações</p>
-                <p className="mt-1 whitespace-pre-wrap text-sm text-brand-950">{c.observacoes}</p>
+        <div className="mx-auto max-w-2xl space-y-4">
+          {/* Cartão principal: perfil + dados, tudo numa coluna */}
+          <article className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+            <header className="flex flex-col items-center px-5 pb-5 pt-7 text-center">
+              <Avatar name={c.nome} size="lg" />
+              <h1 className="mt-3 text-xl font-semibold text-brand-950">{c.nome}</h1>
+              {cargoSetor && <p className="mt-0.5 text-sm text-stone-600">{cargoSetor}</p>}
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5">
+                {ativo ? (
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">Ativo</span>
+                ) : (
+                  <span className="rounded-full bg-stone-200 px-2.5 py-0.5 text-xs font-semibold text-stone-700">Inativo</span>
+                )}
+                {c.tipo_vinculo && <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-800">{vinculoLabel(c.tipo_vinculo)}</span>}
+                {c.unidade && <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-semibold text-stone-700">{c.unidade}</span>}
               </div>
-            )}
-          </Card>
-        </div>
-      )}
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                {wa && (
+                  <a href={wa} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-stone-200 px-3.5 py-1.5 text-sm font-semibold text-brand-800 hover:bg-stone-50">
+                    WhatsApp
+                  </a>
+                )}
+                <button type="button" onClick={() => setEditando(true)} className="rounded-lg border border-stone-200 px-3.5 py-1.5 text-sm font-semibold text-brand-800 hover:bg-stone-50">
+                  Editar
+                </button>
+                <button type="button" onClick={() => setStatus(true)} className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold text-white ${ativo ? "bg-red-700 hover:bg-red-800" : "bg-brand-900 hover:bg-brand-800"}`}>
+                  {ativo ? "Desligar" : "Reativar"}
+                </button>
+              </div>
+            </header>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
-        <Card title="Documentos anexados" className="lg:col-span-2">
-          <DocumentosBox colaboradorId={c.id} docs={docs} onChanged={carregar} />
-        </Card>
-        <Card title="Histórico">
-          {eventos.length === 0 ? (
-            <p className="text-sm text-stone-500">Sem registros.</p>
-          ) : (
-            <ol className="space-y-3">
+            {pend.length > 0 && (
+              <p className="border-t border-amber-100 bg-amber-50 px-5 py-2.5 text-[13px] text-amber-900">
+                <strong>Falta:</strong> {pend.map((p) => p.label).join(" · ")}
+              </p>
+            )}
+
+            <Bloco titulo="Contato">
+              <Linha rotulo="Telefone">{formatTelefone(c.telefone)}</Linha>
+              <Linha rotulo="E-mail">{c.email && <a href={`mailto:${c.email}`} className="text-brand-700 hover:underline">{c.email}</a>}</Linha>
+            </Bloco>
+
+            <Bloco titulo="Trabalho">
+              <Linha rotulo="Admissão">{c.data_admissao && `${formatDay(c.data_admissao)} · ${tempoDeCasa(c)}`}</Linha>
+              <Linha rotulo="Desligamento">{!ativo && c.data_desligamento && `${formatDay(c.data_desligamento)}${c.motivo_desligamento ? ` · ${c.motivo_desligamento}` : ""}`}</Linha>
+              <Linha rotulo="Salário">{c.salario_bruto != null && (sensivel ? brl(c.salario_bruto) : "R$ ••••")}</Linha>
+            </Bloco>
+
+            <Bloco titulo="Documentos pessoais">
+              <Linha rotulo="CPF">{sens(c.cpf, formatCpf)}</Linha>
+              <Linha rotulo="CNPJ">{sens(c.cnpj, formatCnpj)}</Linha>
+              <Linha rotulo="RG">{c.rg && `${sens(c.rg)}${c.orgao_expedidor ? ` · ${c.orgao_expedidor}` : ""}`}</Linha>
+            </Bloco>
+
+            <Bloco titulo="Endereço">
+              <Linha rotulo="Residência">{endereco}</Linha>
+            </Bloco>
+
+            <Bloco titulo="Pagamento">
+              <Linha rotulo="Banco">{c.banco}</Linha>
+              <Linha rotulo="Agência / conta">{(c.agencia || c.conta) && `${sens(c.agencia)}${c.agencia && c.conta ? " / " : ""}${sens(c.conta)}`}</Linha>
+              <Linha rotulo="Chave Pix">{sens(c.chave_pix)}</Linha>
+            </Bloco>
+
+            {c.menor_idade && (
+              <Bloco titulo="Representante legal">
+                <Linha rotulo="Nome">{c.representante_nome}</Linha>
+                <Linha rotulo="CPF">{sens(c.representante_cpf, formatCpf)}</Linha>
+                <Linha rotulo="Telefone">{formatTelefone(c.representante_telefone)}</Linha>
+                <Linha rotulo="E-mail">{c.representante_email}</Linha>
+              </Bloco>
+            )}
+
+            <Bloco titulo="Termos">
+              <Linha rotulo="Código de conduta">{ok(c.codigo_conduta_assinado)}</Linha>
+              <Linha rotulo="Imagem e voz">{ok(c.autorizacao_imagem_assinada)}</Linha>
+              <Linha rotulo="Declaração de ciência">{c.declaracao_ciencia}</Linha>
+            </Bloco>
+
+            {c.observacoes && (
+              <Bloco titulo="Observações">
+                <Linha rotulo="Nota">{c.observacoes}</Linha>
+              </Bloco>
+            )}
+
+            <label className="flex items-center justify-center gap-2 border-t border-stone-100 px-5 py-3 text-[13px] text-stone-600">
+              <input type="checkbox" checked={sensivel} onChange={(e) => setSensivel(e.target.checked)} />
+              Mostrar dados sensíveis (CPF, RG, banco, Pix, salário)
+            </label>
+          </article>
+
+          {/* Secundários: recolhidos para a ficha ficar curta */}
+          <details className="group rounded-xl border border-stone-200 bg-white">
+            <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-semibold text-brand-950">
+              <span>
+                Documentos anexados <span className="ml-1 font-normal text-stone-500">({docs.length})</span>
+              </span>
+              <span className="text-stone-400 transition-transform group-open:rotate-180" aria-hidden>
+                ⌄
+              </span>
+            </summary>
+            <div className="border-t border-stone-100 p-5">
+              <DocumentosBox colaboradorId={c.id} docs={docs} onChanged={carregar} />
+            </div>
+          </details>
+
+          <details className="group rounded-xl border border-stone-200 bg-white">
+            <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-semibold text-brand-950">
+              <span>
+                Histórico <span className="ml-1 font-normal text-stone-500">({eventos.length})</span>
+              </span>
+              <span className="text-stone-400 transition-transform group-open:rotate-180" aria-hidden>
+                ⌄
+              </span>
+            </summary>
+            <ol className="space-y-3 border-t border-stone-100 p-5">
+              {eventos.length === 0 && <li className="text-sm text-stone-500">Sem registros.</li>}
               {eventos.map((e) => (
                 <li key={e.id} className="border-l-2 border-stone-200 pl-3">
                   <p className="text-sm font-medium text-brand-950">{e.tipo === "cadastro" ? "Cadastro" : e.tipo === "desligamento" ? "Desligamento" : "Reativação"}</p>
                   <p className="text-xs text-stone-500">
                     {formatDay(e.data)}
                     {e.detalhe ? ` · ${e.detalhe}` : ""}
+                    {e.tipo === "cadastro" && c.recebido_em ? ` · recebido em ${formatDateTime(c.recebido_em)}` : ""}
                   </p>
                 </li>
               ))}
             </ol>
-          )}
-        </Card>
-      </div>
+          </details>
 
-      <div className="mt-8 flex justify-end">
-        <button type="button" onClick={excluir} className="text-xs font-semibold text-rose-700 underline hover:text-rose-900">
-          Excluir ficha definitivamente
-        </button>
-      </div>
+          <div className="flex justify-center pt-2">
+            <button type="button" onClick={excluir} className="text-xs font-semibold text-rose-700 underline hover:text-rose-900">
+              Excluir ficha definitivamente
+            </button>
+          </div>
+        </div>
+      )}
 
       {status && (
         <StatusDialog
