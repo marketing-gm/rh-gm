@@ -286,3 +286,24 @@ export interface ColabPauta {
   texto: string;
   usada: boolean;
 }
+
+/** Checklists padrão (os mesmos que o banco cria sozinho para fichas novas). */
+export const CHECKLIST_PADRAO: Record<"admissao" | "desligamento", { titulo: string; auto: ColabTarefa["auto"] }[]> = {
+  admissao: [
+    { titulo: "Contrato gerado e assinado", auto: null },
+    { titulo: "Código de conduta e ética assinado", auto: "conduta" },
+    { titulo: "Autorização de imagem e voz assinada", auto: "imagem" },
+    { titulo: "Dados pessoais e bancários completos", auto: "dados" },
+    { titulo: "Acessos e ferramentas criados", auto: null },
+    { titulo: "Apresentação ao time e à cultura", auto: null },
+    { titulo: "Primeiro 1:1 agendado", auto: null },
+  ],
+  desligamento: [
+    { titulo: "Termo de desligamento ou distrato assinado", auto: null },
+    { titulo: "Acerto financeiro e pagamento final", auto: null },
+    { titulo: "Devolução de equipamentos e materiais", auto: null },
+    { titulo: "Acessos e senhas desativados", auto: null },
+    { titulo: "Time e parceiros avisados", auto: null },
+    { titulo: "Conversa de saída (feedback)", auto: null },
+  ],
+};

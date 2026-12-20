@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { formatDay, tarefaFeita, type ColabTarefa, type Colaborador } from "@/lib/rh/colaboradores";
+import { CHECKLIST_PADRAO, formatDay, tarefaFeita, type ColabTarefa, type Colaborador } from "@/lib/rh/colaboradores";
 
 /** Quantos itens estão prontos (os automáticos contam pelos dados da ficha). */
 export function progressoChecklist(c: Colaborador, tarefas: ColabTarefa[], fase: "admissao" | "desligamento") {
@@ -97,9 +97,32 @@ function Fase({ titulo, fase, c, tarefas, onChanged }: { titulo: string; fase: "
 /** Checklists da pessoa: admissão (sempre) e desligamento (quando ela é desligada). */
 export default function ChecklistBox({ colaborador, tarefas, onChanged }: { colaborador: Colaborador; tarefas: ColabTarefa[]; onChanged: () => void }) {
   const temAdmissao = tarefas.some((t) => t.fase === "admissao");
+  const [criando, setCriando] = useState(false);
+  const [erro, setErro] = useState("");
+
+  async function criarPadrao() {
+    setCriando(true);
+    setErro("");
+    const fase = colaborador.status === "ativo" ? "admissao" : "desligamento";
+    const { error } = await createClient()
+      .from("colaborador_tarefas")
+      .insert(CHECKLIST_PADRAO[fase].map((t, i) => ({ colaborador_id: colaborador.id, fase, titulo: t.titulo, auto: t.auto, ordem: i + 1 })));
+    setCriando(false);
+    if (error) return setErro("Não foi possível criar o checklist.");
+    onChanged();
+  }
+
   return (
     <div className="space-y-6">
-      {!temAdmissao && tarefas.length === 0 && <p className="text-sm text-stone-500">Esta ficha não tem checklist. Você pode criar os itens que quiser abaixo.</p>}
+      {tarefas.length === 0 && (
+        <div className="rounded-lg border border-dashed border-stone-300 p-4">
+          <p className="text-sm text-stone-600">Esta ficha (importada de antes do sistema) não tem checklist. Crie o padrão se quiser acompanhar a pessoa, ou adicione só os itens que importam.</p>
+          <button type="button" onClick={criarPadrao} disabled={criando} className="btn-secondary mt-3">
+            {criando ? "Criando…" : colaborador.status === "ativo" ? "Criar checklist de admissão padrão" : "Criar checklist de desligamento padrão"}
+          </button>
+          {erro && <p role="alert" className="mt-2 text-sm text-red-700">{erro}</p>}
+        </div>
+      )}
       <Fase titulo="Admissão" fase="admissao" c={colaborador} tarefas={tarefas} onChanged={onChanged} />
       <Fase titulo="Desligamento" fase="desligamento" c={colaborador} tarefas={tarefas} onChanged={onChanged} />
     </div>

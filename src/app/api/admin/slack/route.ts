@@ -25,6 +25,7 @@ export async function GET() {
       workspace: conexao?.ok ? (conexao.team as string) : null,
       erro: conexao && !conexao.ok ? conexao.error : null,
       canalPadrao: CANAL_PADRAO || null,
+      interacoes: !!process.env.SLACK_SIGNING_SECRET,
       cronSecret: !!process.env.CRON_SECRET && (process.env.CRON_SECRET?.length ?? 0) >= 16,
       eventos: EVENTOS,
       regras: r.data ?? [],
