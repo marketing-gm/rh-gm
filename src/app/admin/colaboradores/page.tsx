@@ -3,24 +3,36 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import AdminLayout from "@/components/admin/AdminLayout";
+import AlertasPainel from "@/components/admin/rh/colaboradores/AlertasPainel";
 import ColaboradoresPainel from "@/components/admin/rh/colaboradores/ColaboradoresPainel";
 import ColaboradoresLista from "@/components/admin/rh/colaboradores/ColaboradoresLista";
 import { createClient } from "@/lib/supabase/client";
 import { fetchAll } from "@/lib/rh/fetch-all";
-import type { Colaborador } from "@/lib/rh/colaboradores";
+import type { ColabConversa, ColabTarefa, Colaborador } from "@/lib/rh/colaboradores";
 
 /** Banco de colaboradores: painel com os totais e a lista para ativar/inativar. */
 export default function ColaboradoresPage() {
   const [todos, setTodos] = useState<Colaborador[] | null>(null);
   const [error, setError] = useState("");
 
-  const buscar = useCallback(
-    () => fetchAll<Colaborador>((from, to) => createClient().from("colaboradores").select("*").order("nome").range(from, to)),
-    []
-  );
-  const aplicar = useCallback((r: { data: Colaborador[]; error: string | null }) => {
-    setTodos(r.data);
-    setError(r.error ? "Não foi possível carregar os colaboradores. Confira se a migração 0018 foi executada no Supabase." : "");
+  const [conversas, setConversas] = useState<ColabConversa[]>([]);
+  const [tarefas, setTarefas] = useState<ColabTarefa[]>([]);
+
+  const buscar = useCallback(async () => {
+    const db = createClient();
+    const [pessoas, conv, tar] = await Promise.all([
+      fetchAll<Colaborador>((from, to) => db.from("colaboradores").select("*").order("nome").range(from, to)),
+      // se a migração 0021 ainda não rodou, o painel funciona sem os alertas de 1:1 e checklist
+      fetchAll<ColabConversa>((from, to) => db.from("colaborador_conversas").select("id,colaborador_id,tipo,data,proximo,created_at").order("data", { ascending: false }).range(from, to)),
+      fetchAll<ColabTarefa>((from, to) => db.from("colaborador_tarefas").select("id,colaborador_id,fase,titulo,auto,concluida,ordem,created_at,concluida_em").eq("concluida", false).range(from, to)),
+    ]);
+    return { pessoas, conv: conv.error ? [] : conv.data, tar: tar.error ? [] : tar.data };
+  }, []);
+  const aplicar = useCallback((r: { pessoas: { data: Colaborador[]; error: string | null }; conv: ColabConversa[]; tar: ColabTarefa[] }) => {
+    setTodos(r.pessoas.data);
+    setConversas(r.conv);
+    setTarefas(r.tar);
+    setError(r.pessoas.error ? "Não foi possível carregar os colaboradores. Confira se a migração 0018 foi executada no Supabase." : "");
   }, []);
   const carregar = useCallback(() => buscar().then(aplicar), [buscar, aplicar]);
 
@@ -47,7 +59,7 @@ export default function ColaboradoresPage() {
         <p className="text-brand-500">Carregando…</p>
       ) : (
         <div className="space-y-6">
-          <ColaboradoresPainel todos={todos} />
+          <ColaboradoresPainel todos={todos} alertas={<AlertasPainel todos={todos} conversas={conversas} tarefas={tarefas} />} />
           <ColaboradoresLista todos={todos} onChanged={carregar} />
         </div>
       )}

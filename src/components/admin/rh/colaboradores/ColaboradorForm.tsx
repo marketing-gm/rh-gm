@@ -14,6 +14,8 @@ interface F {
   setor: string;
   unidade: string;
   data_admissao: string;
+  data_fim_contrato: string;
+  data_nascimento: string;
   salario_bruto: string;
   cpf: string;
   cnpj: string;
@@ -55,6 +57,8 @@ function inicial(c?: Colaborador): F {
     setor: s(c?.setor),
     unidade: s(c?.unidade),
     data_admissao: s(c?.data_admissao),
+    data_fim_contrato: s(c?.data_fim_contrato),
+    data_nascimento: s(c?.data_nascimento),
     salario_bruto: c?.salario_bruto != null ? String(c.salario_bruto).replace(".", ",") : "",
     cpf: formatCpf(c?.cpf),
     cnpj: formatCnpj(c?.cnpj),
@@ -137,6 +141,8 @@ export default function ColaboradorForm({ colaborador, onCancel, onSaved }: { co
       setor: nul(f.setor),
       unidade: nul(f.unidade),
       data_admissao: f.data_admissao || null,
+      data_fim_contrato: f.data_fim_contrato || null,
+      data_nascimento: f.data_nascimento || null,
       salario_bruto: salario,
       cpf: dig(f.cpf),
       cnpj: dig(f.cnpj),
@@ -200,6 +206,8 @@ export default function ColaboradorForm({ colaborador, onCancel, onSaved }: { co
         {campo("setor", "Setor")}
         {campo("unidade", "Unidade", { placeholder: "Ex.: Colégio CPPEM" })}
         {campo("data_admissao", "Data de admissão", { type: "date" })}
+        {campo("data_fim_contrato", "Fim do contrato (PJ, estágio…)", { type: "date" })}
+        {campo("data_nascimento", "Data de nascimento", { type: "date" })}
         {campo("salario_bruto", "Salário mensal bruto (R$)", { inputMode: "decimal", placeholder: "2.500,00" })}
       </Grupo>
 
