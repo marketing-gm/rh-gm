@@ -17,6 +17,7 @@ export default function ConversaDialog({ colaboradorId, nome, conversa, onClose,
     acoes_lider: conversa?.acoes_lider ?? "",
     riscos: conversa?.riscos ?? "",
     proximo: conversa?.proximo ?? "",
+    privada: conversa?.privada ?? false,
   });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -38,7 +39,7 @@ export default function ConversaDialog({ colaboradorId, nome, conversa, onClose,
     if (f.proximo && f.proximo < f.data) return setError("O próximo 1:1 não pode ser antes desta conversa.");
     setSaving(true);
     const n = (v: string) => v.trim() || null;
-    const dados = { tipo: f.tipo, data: f.data, lider: n(f.lider), pauta: n(f.pauta), decisoes: n(f.decisoes), acoes_liderado: n(f.acoes_liderado), acoes_lider: n(f.acoes_lider), riscos: n(f.riscos), proximo: f.proximo || null };
+    const dados = { tipo: f.tipo, data: f.data, lider: n(f.lider), pauta: n(f.pauta), decisoes: n(f.decisoes), acoes_liderado: n(f.acoes_liderado), acoes_lider: n(f.acoes_lider), riscos: n(f.riscos), proximo: f.proximo || null, ...(f.privada !== (conversa?.privada ?? false) ? { privada: f.privada } : {}) };
     const db = createClient();
     const { error: err } = conversa ? await db.from("colaborador_conversas").update(dados).eq("id", conversa.id) : await db.from("colaborador_conversas").insert({ ...dados, colaborador_id: colaboradorId });
     setSaving(false);
@@ -98,6 +99,12 @@ export default function ConversaDialog({ colaboradorId, nome, conversa, onClose,
         <label className="block text-sm font-medium text-brand-800">
           Próximo 1:1 <span className="font-normal text-stone-500">(opcional; avisa no painel quando atrasar)</span>
           <input type="date" className="input mt-1 sm:max-w-[12rem]" value={f.proximo} onChange={(e) => set("proximo", e.target.value)} />
+        </label>
+        <label className="flex items-start gap-2 text-sm text-brand-800">
+          <input type="checkbox" className="mt-1" checked={f.privada} onChange={(e) => set("privada", e.target.checked)} />
+          <span>
+            Conversa privada <span className="text-stone-500">(não aparece no portal do colaborador; &ldquo;Riscos e impedimentos&rdquo; nunca aparece)</span>
+          </span>
         </label>
         {error && (
           <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">

@@ -53,6 +53,12 @@ export interface Colaborador {
   data_fim_contrato: string | null;
   candidato_id: string | null;
   lider_id: string | null;
+  portal_ativo: boolean;
+  portal_sessao: number;
+  portal_ultimo_acesso: string | null;
+  emergencia_nome: string | null;
+  emergencia_telefone: string | null;
+  emergencia_parentesco: string | null;
 }
 
 export interface ColabDocumento {
@@ -63,13 +69,15 @@ export interface ColabDocumento {
   nome_arquivo: string;
   storage_path: string;
   tamanho: number | null;
+  visivel_colaborador: boolean;
+  enviado_por: "rh" | "colaborador" | "cadastro";
 }
 
 export interface ColabEvento {
   id: string;
   created_at: string;
   colaborador_id: string;
-  tipo: "cadastro" | "desligamento" | "reativacao" | "cadastro_online";
+  tipo: "cadastro" | "desligamento" | "reativacao" | "cadastro_online" | "dados_atualizados" | "solicitacao";
   data: string;
   detalhe: string | null;
 }
@@ -259,6 +267,7 @@ export interface ColabConversa {
   acoes_lider: string | null;
   riscos: string | null;
   proximo: string | null;
+  privada: boolean;
 }
 export const TIPOS_CONVERSA: { value: ConversaTipo; label: string }[] = [
   { value: "1a1_resultado", label: "1:1 de resultado" },
@@ -266,3 +275,12 @@ export const TIPOS_CONVERSA: { value: ConversaTipo; label: string }[] = [
   { value: "feedback", label: "Feedback" },
 ];
 export const tipoConversaLabel = (t: string) => TIPOS_CONVERSA.find((x) => x.value === t)?.label ?? "Conversa";
+
+/** Sugestão de pauta feita pelo colaborador no portal. */
+export interface ColabPauta {
+  id: string;
+  created_at: string;
+  colaborador_id: string;
+  texto: string;
+  usada: boolean;
+}

@@ -106,6 +106,11 @@ export default function MateriaisPage() {
     if (error) setError("Não foi possível alterar o material.");
     carregar();
   }
+  async function alternarPortal(m: Material) {
+    const { error } = await createClient().from("materiais").update({ visivel_colaborador: !m.visivel_colaborador }).eq("id", m.id);
+    if (error) setError("Não foi possível alterar. A migração 0023 foi executada?");
+    carregar();
+  }
   async function excluir(m: Material) {
     if (!confirm(`Excluir "${m.titulo}"${m.arquivo_path ? " e o arquivo enviado" : ""}? Isso não pode ser desfeito.`)) return;
     const db = createClient();
@@ -211,6 +216,7 @@ export default function MateriaisPage() {
                             className="rounded-md px-2 py-0.5 text-lg leading-none text-stone-500 hover:bg-stone-100 hover:text-brand-950"
                             items={[
                               { label: "Editar", onSelect: () => setDialog({ material: m }) },
+                              { label: m.visivel_colaborador ? "Ocultar do portal" : "Mostrar no portal do colaborador", onSelect: () => alternarPortal(m) },
                               { label: m.ativo ? "Arquivar" : "Restaurar", onSelect: () => alternarAtivo(m) },
                               { label: "Excluir", danger: true, onSelect: () => excluir(m) },
                             ]}
@@ -253,6 +259,7 @@ export default function MateriaisPage() {
                             </button>
                           )}
                           {!m.ativo && <span className="rounded-full bg-stone-200 px-2 py-0.5 text-xs font-semibold text-stone-700">Arquivado</span>}
+                          {m.visivel_colaborador && <span className="rounded-full bg-sky-50 px-2 py-0.5 text-xs font-semibold text-sky-800">No portal</span>}
                         </div>
                       </div>
                     </article>

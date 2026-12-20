@@ -61,6 +61,12 @@ export default function DocumentosBox({ colaboradorId, docs, onChanged }: { cola
     window.open(data.signedUrl, "_blank", "noopener,noreferrer");
   }
 
+  async function alternarVisivel(d: ColabDocumento) {
+    const { error } = await createClient().from("colaborador_documentos").update({ visivel_colaborador: !d.visivel_colaborador }).eq("id", d.id);
+    if (error) setMsg("Não foi possível alterar. A migração 0023 foi executada?");
+    onChanged();
+  }
+
   async function apagar(d: ColabDocumento) {
     if (!confirm(`Apagar "${d.nome_arquivo}"? Isso não pode ser desfeito.`)) return;
     const db = createClient();
@@ -82,8 +88,13 @@ export default function DocumentosBox({ colaboradorId, docs, onChanged }: { cola
                 <p className="truncate font-medium text-brand-950">{d.nome_arquivo}</p>
                 <p className="text-xs text-stone-500">
                   {tipoDocumentoLabel(d.tipo)} · {tamanho(d.tamanho)} · enviado em {formatDateTime(d.created_at)}
+                  {d.enviado_por === "colaborador" && <span className="ml-1 rounded bg-sky-50 px-1.5 py-0.5 text-sky-800">enviado pelo colaborador</span>}
                 </p>
               </div>
+              <label className="flex items-center gap-1.5 text-xs text-stone-600" title="Aparece no portal do colaborador">
+                <input type="checkbox" checked={!!d.visivel_colaborador} onChange={() => alternarVisivel(d)} />
+                Visível no portal
+              </label>
               <button type="button" onClick={() => abrir(d)} className="rounded-md border border-stone-200 px-2.5 py-1 text-xs font-semibold text-brand-800 hover:bg-stone-50">
                 Abrir
               </button>

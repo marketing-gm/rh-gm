@@ -8,6 +8,7 @@ import { Avatar } from "@/components/admin/rh/charts";
 import ColaboradorForm from "@/components/admin/rh/colaboradores/ColaboradorForm";
 import ChecklistBox, { progressoChecklist } from "@/components/admin/rh/colaboradores/ChecklistBox";
 import ConversasBox from "@/components/admin/rh/colaboradores/ConversasBox";
+import PortalAcessoBox from "@/components/admin/rh/colaboradores/PortalAcessoBox";
 import ConviteBox from "@/components/admin/rh/colaboradores/ConviteBox";
 import DocumentosBox from "@/components/admin/rh/colaboradores/DocumentosBox";
 import StatusDialog from "@/components/admin/rh/colaboradores/StatusDialog";
@@ -27,6 +28,7 @@ import {
   whatsappLink,
   conviteSituacao,
   type ColabConversa,
+  type ColabPauta,
   type ColabConvite,
   type ColabDocumento,
   type ColabEvento,
@@ -67,19 +69,21 @@ export default function ColaboradorPage() {
   const [tarefas, setTarefas] = useState<ColabTarefa[]>([]);
   const [convites, setConvites] = useState<ColabConvite[]>([]);
   const [conversas, setConversas] = useState<ColabConversa[]>([]);
+  const [pautas, setPautas] = useState<ColabPauta[]>([]);
   const [editando, setEditando] = useState(false);
   const [status, setStatus] = useState(false);
   const [sensivel, setSensivel] = useState(false);
 
   const buscar = useCallback(async () => {
     const db = createClient();
-    const [a, d, e, t, v, k] = await Promise.all([
+    const [a, d, e, t, v, k, pa] = await Promise.all([
       db.from("colaboradores").select("*").eq("id", id).maybeSingle(),
       db.from("colaborador_documentos").select("*").eq("colaborador_id", id).order("created_at", { ascending: false }),
       db.from("colaborador_eventos").select("*").eq("colaborador_id", id).order("created_at", { ascending: false }),
       db.from("colaborador_tarefas").select("*").eq("colaborador_id", id).order("ordem"),
       db.from("colaborador_convites").select("*").eq("colaborador_id", id).order("created_at", { ascending: false }),
       db.from("colaborador_conversas").select("*").eq("colaborador_id", id).order("data", { ascending: false }),
+      db.from("colaborador_pautas").select("*").eq("colaborador_id", id).eq("usada", false).order("created_at"),
     ]);
     return {
       c: (a.data as Colaborador | null) ?? null,
@@ -88,15 +92,17 @@ export default function ColaboradorPage() {
       tarefas: (t.data as ColabTarefa[]) ?? [],
       convites: (v.data as ColabConvite[]) ?? [],
       conversas: (k.data as ColabConversa[]) ?? [],
+      pautas: (pa.data as ColabPauta[]) ?? [],
     };
   }, [id]);
-  const aplicar = useCallback((r: { c: Colaborador | null; docs: ColabDocumento[]; eventos: ColabEvento[]; tarefas: ColabTarefa[]; convites: ColabConvite[]; conversas: ColabConversa[] }) => {
+  const aplicar = useCallback((r: { c: Colaborador | null; docs: ColabDocumento[]; eventos: ColabEvento[]; tarefas: ColabTarefa[]; convites: ColabConvite[]; conversas: ColabConversa[]; pautas: ColabPauta[] }) => {
     setC(r.c);
     setDocs(r.docs);
     setEventos(r.eventos);
     setTarefas(r.tarefas);
     setConvites(r.convites);
     setConversas(r.conversas);
+    setPautas(r.pautas);
   }, []);
   const carregar = useCallback(() => buscar().then(aplicar), [buscar, aplicar]);
 
@@ -287,6 +293,20 @@ export default function ColaboradorPage() {
           <details className="group rounded-xl border border-stone-200 bg-white">
             <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-semibold text-brand-950">
               <span>
+                Portal do colaborador <span className="ml-1 font-normal text-stone-500">({c.portal_ativo === false ? "bloqueado" : c.portal_ultimo_acesso ? "já acessou" : "ainda não acessou"})</span>
+              </span>
+              <span className="text-stone-400 transition-transform group-open:rotate-180" aria-hidden>
+                ⌄
+              </span>
+            </summary>
+            <div className="border-t border-stone-100 p-5">
+              <PortalAcessoBox colaborador={c} onChanged={carregar} />
+            </div>
+          </details>
+
+          <details className="group rounded-xl border border-stone-200 bg-white">
+            <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-semibold text-brand-950">
+              <span>
                 Link de cadastro <span className="ml-1 font-normal text-stone-500">({conviteResumo})</span>
               </span>
               <span className="text-stone-400 transition-transform group-open:rotate-180" aria-hidden>
@@ -308,7 +328,7 @@ export default function ColaboradorPage() {
               </span>
             </summary>
             <div className="border-t border-stone-100 p-5">
-              <ConversasBox colaborador={c} conversas={conversas} onChanged={carregar} />
+              <ConversasBox colaborador={c} conversas={conversas} pautas={pautas} onChanged={carregar} />
             </div>
           </details>
 
