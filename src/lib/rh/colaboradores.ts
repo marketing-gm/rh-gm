@@ -52,6 +52,7 @@ export interface Colaborador {
   data_nascimento: string | null;
   data_fim_contrato: string | null;
   candidato_id: string | null;
+  lider_id: string | null;
 }
 
 export interface ColabDocumento {

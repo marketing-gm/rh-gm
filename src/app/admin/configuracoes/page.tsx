@@ -125,6 +125,17 @@ export default function ConfiguracoesPage() {
           </Link>
 
           <Link
+            href="/admin/configuracoes/usuarios"
+            className="card flex items-center justify-between gap-4 p-5 transition-shadow hover:shadow-md"
+          >
+            <span>
+              <span className="block font-bold text-brand-950">Usuários e perfis</span>
+              <span className="mt-0.5 block text-sm text-brand-500">Quem da equipe entra no sistema: Admin, RH e Líder</span>
+            </span>
+            <span aria-hidden className="text-brand-400">→</span>
+          </Link>
+
+          <Link
             href="/admin/configuracoes/lgpd"
             className="card flex items-center justify-between gap-4 p-5 transition-shadow hover:shadow-md"
           >

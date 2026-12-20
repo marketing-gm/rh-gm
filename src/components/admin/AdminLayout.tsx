@@ -123,9 +123,9 @@ export default function AdminLayout({
           </nav>
           <div className="border-t border-white/10 px-3 py-3">
             {email && (
-              <p className="truncate px-3 pb-1 text-xs text-brand-300/80" title={email}>
+              <Link href="/admin/conta" className="block truncate px-3 pb-1 text-xs text-brand-300/80 hover:text-white" title={`${email} · Minha conta`}>
                 {email}
-              </p>
+              </Link>
             )}
             <div className="flex items-center justify-between gap-2">
               <button
