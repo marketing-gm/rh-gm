@@ -18,6 +18,7 @@ import AiScorecard from "./AiScorecard";
 import { Avatar } from "./charts";
 import EditCandidateDialog from "./EditCandidateDialog";
 import CultureQuizCard from "./CultureQuizCard";
+import CriarColaboradorDialog from "./colaboradores/CriarColaboradorDialog";
 import InterviewCopilot from "./InterviewCopilot";
 import InterviewGuide from "./InterviewGuide";
 import InterviewScorecard from "./InterviewScorecard";
@@ -73,8 +74,20 @@ export default function CandidateDetail({ id, initialApp }: { id: string; initia
   const [reload, setReload] = useState(0);
   // Recarrega o scorecard quando as notas vêm do copiloto
   const [scoreKey, setScoreKey] = useState(0);
+  // Ficha de colaborador de quem foi contratado
+  const [ficha, setFicha] = useState<string | null>(null);
+  const [criarColab, setCriarColab] = useState(false);
 
   const refresh = useCallback(() => setReload((n) => n + 1), []);
+
+  useEffect(() => {
+    createClient()
+      .from("colaboradores")
+      .select("id")
+      .eq("candidato_id", id)
+      .maybeSingle()
+      .then(({ data }) => setFicha((data?.id as string | undefined) ?? null));
+  }, [id, reload]);
 
   useEffect(() => {
     let alive = true;
@@ -397,6 +410,16 @@ export default function CandidateDetail({ id, initialApp }: { id: string; initia
                       Enviar devolutiva
                     </button>
                   )}
+                  {app.status === "contratado" &&
+                    (ficha ? (
+                      <Link href={`/admin/colaboradores/${ficha}`} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold ring-1 ring-current/20">
+                        Ver ficha de colaborador
+                      </Link>
+                    ) : (
+                      <button type="button" onClick={() => setCriarColab(true)} className="rounded-lg bg-brand-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-800">
+                        Criar ficha de colaborador
+                      </button>
+                    ))}
                   {app.status === "contratado" && (
                     <button type="button" onClick={() => changeStatus("desligado")} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold ring-1 ring-current/20">
                       Desligar
@@ -605,6 +628,15 @@ export default function CandidateDetail({ id, initialApp }: { id: string; initia
         </div>
       )}
 
+      {criarColab && app && (
+        <CriarColaboradorDialog
+          candidatoId={c.id}
+          jobId={app.job_id}
+          cargoInicial={app.job_title}
+          onClose={() => setCriarColab(false)}
+          onCreated={(novo) => setFicha(novo)}
+        />
+      )}
       {editing && (
         <EditCandidateDialog
           candidate={c}

@@ -36,7 +36,7 @@ function evolucao(todos: Colaborador[], meses: number): { data: Datum[]; semData
 }
 
 /** Painel do banco de colaboradores: totais, movimentação e distribuição. */
-export default function ColaboradoresPainel({ todos }: { todos: Colaborador[] }) {
+export default function ColaboradoresPainel({ todos, alertas }: { todos: Colaborador[]; alertas?: React.ReactNode }) {
   const s = useMemo(() => {
     const hoje = todayIso();
     const ativos = todos.filter((c) => c.status === "ativo");
@@ -75,6 +75,8 @@ export default function ColaboradoresPainel({ todos }: { todos: Colaborador[] })
         <KpiCard label="Admissões em 12 meses" value={nf.format(s.admitidos12)} hint={`${nf.format(s.desligados12)} desligamento${s.desligados12 === 1 ? "" : "s"} no período`} />
         <KpiCard label="Tempo médio de casa" value={tempoMedio} hint={s.comAdm ? `${nf.format(s.comAdm)} ativos com data de admissão` : "Preencha as datas de admissão"} />
       </div>
+
+      {alertas}
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Panel className="lg:col-span-2" title="Evolução do quadro" subtitle="Pessoas ativas no fim de cada mês (conta só quem tem data de admissão)">

@@ -6,6 +6,9 @@ import { useCallback, useEffect, useState } from "react";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { Avatar } from "@/components/admin/rh/charts";
 import ColaboradorForm from "@/components/admin/rh/colaboradores/ColaboradorForm";
+import ChecklistBox, { progressoChecklist } from "@/components/admin/rh/colaboradores/ChecklistBox";
+import ConversasBox from "@/components/admin/rh/colaboradores/ConversasBox";
+import ConviteBox from "@/components/admin/rh/colaboradores/ConviteBox";
 import DocumentosBox from "@/components/admin/rh/colaboradores/DocumentosBox";
 import StatusDialog from "@/components/admin/rh/colaboradores/StatusDialog";
 import { createClient } from "@/lib/supabase/client";
@@ -22,8 +25,12 @@ import {
   tempoDeCasa,
   vinculoLabel,
   whatsappLink,
+  conviteSituacao,
+  type ColabConversa,
+  type ColabConvite,
   type ColabDocumento,
   type ColabEvento,
+  type ColabTarefa,
   type Colaborador,
 } from "@/lib/rh/colaboradores";
 
@@ -57,27 +64,39 @@ export default function ColaboradorPage() {
   const [c, setC] = useState<Colaborador | null | undefined>(undefined);
   const [docs, setDocs] = useState<ColabDocumento[]>([]);
   const [eventos, setEventos] = useState<ColabEvento[]>([]);
+  const [tarefas, setTarefas] = useState<ColabTarefa[]>([]);
+  const [convites, setConvites] = useState<ColabConvite[]>([]);
+  const [conversas, setConversas] = useState<ColabConversa[]>([]);
   const [editando, setEditando] = useState(false);
   const [status, setStatus] = useState(false);
   const [sensivel, setSensivel] = useState(false);
 
   const buscar = useCallback(async () => {
     const db = createClient();
-    const [a, d, e] = await Promise.all([
+    const [a, d, e, t, v, k] = await Promise.all([
       db.from("colaboradores").select("*").eq("id", id).maybeSingle(),
       db.from("colaborador_documentos").select("*").eq("colaborador_id", id).order("created_at", { ascending: false }),
       db.from("colaborador_eventos").select("*").eq("colaborador_id", id).order("created_at", { ascending: false }),
+      db.from("colaborador_tarefas").select("*").eq("colaborador_id", id).order("ordem"),
+      db.from("colaborador_convites").select("*").eq("colaborador_id", id).order("created_at", { ascending: false }),
+      db.from("colaborador_conversas").select("*").eq("colaborador_id", id).order("data", { ascending: false }),
     ]);
     return {
       c: (a.data as Colaborador | null) ?? null,
       docs: (d.data as ColabDocumento[]) ?? [],
       eventos: (e.data as ColabEvento[]) ?? [],
+      tarefas: (t.data as ColabTarefa[]) ?? [],
+      convites: (v.data as ColabConvite[]) ?? [],
+      conversas: (k.data as ColabConversa[]) ?? [],
     };
   }, [id]);
-  const aplicar = useCallback((r: { c: Colaborador | null; docs: ColabDocumento[]; eventos: ColabEvento[] }) => {
+  const aplicar = useCallback((r: { c: Colaborador | null; docs: ColabDocumento[]; eventos: ColabEvento[]; tarefas: ColabTarefa[]; convites: ColabConvite[]; conversas: ColabConversa[] }) => {
     setC(r.c);
     setDocs(r.docs);
     setEventos(r.eventos);
+    setTarefas(r.tarefas);
+    setConvites(r.convites);
+    setConversas(r.conversas);
   }, []);
   const carregar = useCallback(() => buscar().then(aplicar), [buscar, aplicar]);
 
@@ -123,6 +142,13 @@ export default function ColaboradorPage() {
   const wa = whatsappLink(c.telefone);
   // dado sensível: mascarado até marcar "Mostrar dados sensíveis"
   const sens = (v: string | null, fmt: (s: string | null) => string = (x) => x ?? "") => (v ? (sensivel ? fmt(v) : maskEnd(v)) : "");
+  const admissao = progressoChecklist(c, tarefas, "admissao");
+  const deslig = progressoChecklist(c, tarefas, "desligamento");
+  // abre o checklist sozinho enquanto há itens em aberto (admissão recente ou desligamento em andamento)
+  const abrirChecklist = ativo ? admissao.total > 0 && admissao.feitas < admissao.total : deslig.total > 0 && deslig.feitas < deslig.total;
+  const vigente = convites.find((x) => conviteSituacao(x) === "aberto");
+  const preenchido = convites.find((x) => conviteSituacao(x) === "preenchido");
+  const conviteResumo = vigente ? "aguardando" : preenchido ? "preenchido" : convites.length ? "sem link vigente" : "nenhum";
   const cargoSetor = [c.cargo, c.setor].filter(Boolean).join(" · ");
   const endereco = enderecoCompleto(c);
 
@@ -169,6 +195,15 @@ export default function ColaboradorPage() {
               </div>
             </header>
 
+            {c.candidato_id && (
+              <p className="border-t border-stone-100 px-5 py-2 text-center text-[12px] text-stone-500">
+                Veio do processo seletivo ·{" "}
+                <Link href={`/admin/candidatos/${c.candidato_id}`} className="font-semibold text-brand-700 hover:underline">
+                  ver candidatura
+                </Link>
+              </p>
+            )}
+
             {pend.length > 0 && (
               <p className="border-t border-amber-100 bg-amber-50 px-5 py-2.5 text-[13px] text-amber-900">
                 <strong>Falta:</strong> {pend.map((p) => p.label).join(" · ")}
@@ -181,7 +216,9 @@ export default function ColaboradorPage() {
             </Bloco>
 
             <Bloco titulo="Trabalho">
+              <Linha rotulo="Nascimento">{c.data_nascimento && formatDay(c.data_nascimento)}</Linha>
               <Linha rotulo="Admissão">{c.data_admissao && `${formatDay(c.data_admissao)} · ${tempoDeCasa(c)}`}</Linha>
+              <Linha rotulo="Fim do contrato">{c.data_fim_contrato && formatDay(c.data_fim_contrato)}</Linha>
               <Linha rotulo="Desligamento">{!ativo && c.data_desligamento && `${formatDay(c.data_desligamento)}${c.motivo_desligamento ? ` · ${c.motivo_desligamento}` : ""}`}</Linha>
               <Linha rotulo="Salário">{c.salario_bruto != null && (sensivel ? brl(c.salario_bruto) : "R$ ••••")}</Linha>
             </Bloco>
@@ -230,6 +267,51 @@ export default function ColaboradorPage() {
           </article>
 
           {/* Secundários: recolhidos para a ficha ficar curta */}
+          <details className="group rounded-xl border border-stone-200 bg-white" open={abrirChecklist}>
+            <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-semibold text-brand-950">
+              <span>
+                Checklist{" "}
+                <span className="ml-1 font-normal text-stone-500">
+                  ({ativo ? `admissão ${admissao.feitas}/${admissao.total}` : `desligamento ${deslig.feitas}/${deslig.total}`})
+                </span>
+              </span>
+              <span className="text-stone-400 transition-transform group-open:rotate-180" aria-hidden>
+                ⌄
+              </span>
+            </summary>
+            <div className="border-t border-stone-100 p-5">
+              <ChecklistBox colaborador={c} tarefas={tarefas} onChanged={carregar} />
+            </div>
+          </details>
+
+          <details className="group rounded-xl border border-stone-200 bg-white">
+            <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-semibold text-brand-950">
+              <span>
+                Link de cadastro <span className="ml-1 font-normal text-stone-500">({conviteResumo})</span>
+              </span>
+              <span className="text-stone-400 transition-transform group-open:rotate-180" aria-hidden>
+                ⌄
+              </span>
+            </summary>
+            <div className="border-t border-stone-100 p-5">
+              <ConviteBox colaborador={c} convites={convites} onChanged={carregar} />
+            </div>
+          </details>
+
+          <details className="group rounded-xl border border-stone-200 bg-white">
+            <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-semibold text-brand-950">
+              <span>
+                1:1 e feedback <span className="ml-1 font-normal text-stone-500">({conversas.length})</span>
+              </span>
+              <span className="text-stone-400 transition-transform group-open:rotate-180" aria-hidden>
+                ⌄
+              </span>
+            </summary>
+            <div className="border-t border-stone-100 p-5">
+              <ConversasBox colaborador={c} conversas={conversas} onChanged={carregar} />
+            </div>
+          </details>
+
           <details className="group rounded-xl border border-stone-200 bg-white">
             <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-semibold text-brand-950">
               <span>

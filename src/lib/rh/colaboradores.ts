@@ -49,6 +49,9 @@ export interface Colaborador {
   declaracao_ciencia: string | null;
   recebido_em: string | null;
   observacoes: string | null;
+  data_nascimento: string | null;
+  data_fim_contrato: string | null;
+  candidato_id: string | null;
 }
 
 export interface ColabDocumento {
@@ -65,7 +68,7 @@ export interface ColabEvento {
   id: string;
   created_at: string;
   colaborador_id: string;
-  tipo: "cadastro" | "desligamento" | "reativacao";
+  tipo: "cadastro" | "desligamento" | "reativacao" | "cadastro_online";
   data: string;
   detalhe: string | null;
 }
@@ -199,3 +202,66 @@ export function buscaTexto(c: Colaborador): string {
 
 /** Remove acentos para comparar texto. */
 export const semAcento = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+/* ------------------------- checklist, convite e conversas ------------------------- */
+
+export interface ColabTarefa {
+  id: string;
+  created_at: string;
+  colaborador_id: string;
+  fase: "admissao" | "desligamento";
+  titulo: string;
+  /** Item que se marca sozinho pelos dados da ficha */
+  auto: "conduta" | "imagem" | "dados" | null;
+  concluida: boolean;
+  concluida_em: string | null;
+  ordem: number;
+}
+
+/** O item automático está pronto? (os manuais usam `concluida`) */
+export function tarefaFeita(t: ColabTarefa, c: Colaborador): boolean {
+  if (t.auto === "conduta") return c.codigo_conduta_assinado;
+  if (t.auto === "imagem") return c.autorizacao_imagem_assinada;
+  if (t.auto === "dados") return !pendencias(c).some((p) => p.grupo === "dado");
+  return t.concluida;
+}
+
+export interface ColabConvite {
+  id: string;
+  created_at: string;
+  colaborador_id: string;
+  token: string;
+  expira_em: string;
+  usado_em: string | null;
+  revogado: boolean;
+}
+
+export type ConviteSituacao = "aberto" | "preenchido" | "expirado" | "revogado";
+export function conviteSituacao(c: ColabConvite, agora = Date.now()): ConviteSituacao {
+  if (c.revogado) return "revogado";
+  if (c.usado_em) return "preenchido";
+  if (new Date(c.expira_em).getTime() < agora) return "expirado";
+  return "aberto";
+}
+
+export type ConversaTipo = "1a1_resultado" | "1a1_desenvolvimento" | "feedback";
+export interface ColabConversa {
+  id: string;
+  created_at: string;
+  colaborador_id: string;
+  tipo: ConversaTipo;
+  data: string;
+  lider: string | null;
+  pauta: string | null;
+  decisoes: string | null;
+  acoes_liderado: string | null;
+  acoes_lider: string | null;
+  riscos: string | null;
+  proximo: string | null;
+}
+export const TIPOS_CONVERSA: { value: ConversaTipo; label: string }[] = [
+  { value: "1a1_resultado", label: "1:1 de resultado" },
+  { value: "1a1_desenvolvimento", label: "1:1 de desenvolvimento" },
+  { value: "feedback", label: "Feedback" },
+];
+export const tipoConversaLabel = (t: string) => TIPOS_CONVERSA.find((x) => x.value === t)?.label ?? "Conversa";

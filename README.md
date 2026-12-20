@@ -246,7 +246,8 @@ navegador. O visual da área administrativa usa a classe `.rh` (em
    `0011_rh_status_vagas_roteiro.sql`, `0012_rh_mensagens_copiloto.sql`,
    `0013_rh_cultura_eliminatorias.sql`, `0014_rh_lgpd_retencao.sql`,
    `0015_rh_uso_ia.sql`, `0016_linkedin_grupomota.sql`, `0017_grupo_mota_textos.sql` e
-   `0018_rh_colaboradores.sql`, `0019_rh_contratos_incentivos.sql` e `0020_rh_materiais.sql`.
+   `0018_rh_colaboradores.sql`, `0019_rh_contratos_incentivos.sql`, `0020_rh_materiais.sql` e
+   `0021_rh_admissao_conversas.sql`.
 2. Na Vercel → **Settings → Environment Variables**, adicione:
    - `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`);
    - `DEEPSEEK_API_KEY` (opcional, para o scorecard de IA; crie em platform.deepseek.com → API keys e coloque saldo).
@@ -442,6 +443,21 @@ Banco de todas as pessoas do Grupo Mota, no lugar da planilha do Notion.
   guardados. O histórico é gravado pelo banco.
 - **Documentos**: PDF, Word ou imagem de até 20 MB no bucket privado `colaboradores`
   (abrem por link temporário de 5 minutos).
+- **Contratado vira colaborador**: em **Finalizados** (e na ficha do candidato), o botão
+  **Criar ficha** traz nome, contato, cargo, setor e unidade do processo seletivo e
+  guarda o vínculo com a candidatura.
+- **Checklists** de admissão (7 itens) e de desligamento (6 itens), criados pelo banco
+  para fichas novas; os itens de conduta, imagem e dados se marcam sozinhos quando o
+  termo/dado é preenchido. Fichas importadas do Notion não recebem checklist.
+- **Link de cadastro** (`/cadastro-colaborador/<token>`): gere na ficha e mande por
+  WhatsApp. A própria pessoa preenche dados, endereço, banco e envia documentos
+  (válido por 14 dias, uso único, com aceite LGPD; menores informam o responsável).
+  Exige `SUPABASE_SERVICE_ROLE_KEY` na Vercel.
+- **1:1 e feedback**: registre pauta, decisões, ações da pessoa e do líder, riscos e
+  próximo 1:1 (modelo do guia de 1:1).
+- **Atenção e próximos eventos** no painel: fim de período de experiência (45/90 dias),
+  contrato vencendo, 1:1 atrasado ou nunca feito, checklist parado, aniversários e
+  tempo de casa.
 - **Importar da planilha antiga**: o SQL com os dados fica fora do repositório (tem
   dados pessoais). Para enviar os PDFs de uma vez, rode no seu computador
   `node scripts/importar-documentos-colaboradores.mjs "<pasta>" --csv="<planilha.csv>"`

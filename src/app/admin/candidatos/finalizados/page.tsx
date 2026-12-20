@@ -14,6 +14,7 @@ import { feedbackKey } from "@/lib/rh/messages";
 import { loadRhSettings } from "@/lib/rh/rh-settings";
 import { useOrigin } from "@/lib/use-origin";
 import MessageDialog from "@/components/admin/rh/MessageDialog";
+import CriarColaboradorDialog from "@/components/admin/rh/colaboradores/CriarColaboradorDialog";
 import type { AppStatus, Application, MessageTemplate, Pipeline } from "@/lib/types";
 
 type Row = Pick<
@@ -56,6 +57,8 @@ export default function FinalizadosPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [tab, setTab] = useState<Tab>("contratado");
+  const [fichas, setFichas] = useState<Record<string, string>>({});
+  const [criar, setCriar] = useState<Row | null>(null);
   const [funil, setFunil] = useState<Funil>("todos");
   const [periodo, setPeriodo] = useState<Periodo>("tudo");
   const [search, setSearch] = useState("");
@@ -75,6 +78,12 @@ export default function FinalizadosPage() {
     let alive = true;
     const db = createClient();
     loadRhSettings(db).then((s) => alive && setTemplates(s.message_templates));
+    db.from("colaboradores")
+      .select("id,candidato_id")
+      .not("candidato_id", "is", null)
+      .then(({ data }) => {
+        if (alive && data) setFichas(Object.fromEntries((data as { id: string; candidato_id: string }[]).map((x) => [x.candidato_id, x.id])));
+      });
     fetchAll<Row>((from, to) =>
       db
         .from("applications")
@@ -352,6 +361,16 @@ export default function FinalizadosPage() {
                           <td className="px-2 py-3 text-xs text-brand-700">{formatDate(r.closed_at ?? r.stage_changed_at)}</td>
                           <td className="px-2 py-3">
                             <div className="flex justify-end gap-1.5">
+                              {r.status === "contratado" &&
+                                (fichas[r.candidate_id] ? (
+                                  <Link href={`/admin/colaboradores/${fichas[r.candidate_id]}`} className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">
+                                    Ver ficha
+                                  </Link>
+                                ) : (
+                                  <button type="button" onClick={() => setCriar(r)} className="rounded-lg bg-brand-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-brand-800">
+                                    Criar ficha
+                                  </button>
+                                ))}
                               {r.status === "contratado" && (
                                 <button type="button" onClick={() => change(r, "desligado")} className="rounded-lg border border-brand-200 px-2.5 py-1 text-xs font-semibold text-brand-700 hover:bg-brand-50">
                                   Desligar
@@ -388,6 +407,16 @@ export default function FinalizadosPage() {
             )}
           </Panel>
         </div>
+      )}
+
+      {criar && (
+        <CriarColaboradorDialog
+          candidatoId={criar.candidate_id}
+          jobId={criar.job_id}
+          cargoInicial={criar.job_title}
+          onClose={() => setCriar(null)}
+          onCreated={(id) => setFichas((f) => ({ ...f, [criar.candidate_id]: id }))}
+        />
       )}
 
       {queue && queue[qi] && queue[qi].candidates && (
