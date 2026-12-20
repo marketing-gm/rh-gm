@@ -5,6 +5,7 @@ import Dicionario from "@/components/cultura-interna/Dicionario";
 import Hero from "@/components/cultura-interna/Hero";
 import Simbolos from "@/components/cultura-interna/Simbolos";
 import Fecho from "@/components/cultura-interna/Fecho";
+import Link from "next/link";
 import Herois from "@/components/cultura-interna/Herois";
 import Praticas from "@/components/cultura-interna/Praticas";
 import Revelar from "@/components/cultura-interna/Revelar";
@@ -42,6 +43,16 @@ export default async function CulturaInternaPage() {
         <Herois />
         <Praticas />
         <Valores />
+        <section aria-label="Hub de Recordes" className="mx-auto max-w-5xl px-5 py-16 sm:px-8">
+          <Link
+            href="/interno/cultura/recordes"
+            className="ci-panel group flex flex-col items-center gap-3 rounded-[2rem] px-6 py-12 text-center transition-colors hover:border-[#f2b01e]"
+          >
+            <span className="font-eyebrow text-xs font-bold uppercase tracking-[0.3em] text-[#f2b01e]">Quem bateu marcas históricas</span>
+            <span className="ci-gold-text text-3xl font-extrabold uppercase sm:text-5xl">Hub de Recordes</span>
+            <span className="text-[#c9d6ee]">Veja os recordes da equipe →</span>
+          </Link>
+        </section>
         <Fecho />
       </main>
       <Revelar />

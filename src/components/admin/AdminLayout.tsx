@@ -21,6 +21,7 @@ const NAV = [
   { href: "/admin/contratos", label: "Modelos de contrato", icon: svg(<><path d="M6.5 3.5h8l4 4v13h-12z" /><path d="M14.5 3.5v4h4M9.5 12h6M9.5 15.5h6M9.5 8.5h2" /></>) },
   { href: "/admin/solicitacoes", label: "Solicitações", icon: svg(<><path d="M4 5.5h16v10H9l-5 4Z" /><path d="M8.5 9.5h7M8.5 12h4" /></>) },
   { href: "/admin/comunicados", label: "Comunicados", icon: svg(<><path d="M4 10v4h3l6 4V6L7 10Z" /><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5" /></>) },
+  { href: "/admin/recordes", label: "Recordes", icon: svg(<><path d="M8 4h8v5a4 4 0 0 1-8 0Z" /><path d="M8 6H5v1.5A3 3 0 0 0 8 10.500M16 6h3v1.5A3 3 0 0 1 16 10.500M12 13v4M8.500 20h7" /></>) },
   { href: "/admin/incentivos", label: "Incentivos", icon: svg(<><path d="M12 3.5 14.4 9l5.9.5-4.5 3.9 1.4 5.8L12 16l-5.2 3.2 1.4-5.8L3.7 9.5 9.6 9z" /></>) },
   { href: "/admin/materiais", label: "Materiais de apoio", icon: svg(<><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v14H6.5A2.5 2.5 0 0 0 4 20.5z" /><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20M9 8.5h7M9 11.5h5" /></>) },
   { href: "/admin/relatorios", label: "Relatórios", icon: svg(<><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></>) },
@@ -32,7 +33,7 @@ const NAV = [
 /** Grupos do menu lateral */
 const GROUPS: { title: string; items: string[] }[] = [
   { title: "Recrutamento", items: ["/admin/dashboard", "/admin/candidatos", "/admin/candidatos/finalizados", "/admin/agenda"] },
-  { title: "Pessoas", items: ["/admin/colaboradores", "/admin/solicitacoes", "/admin/comunicados", "/admin/contratos", "/admin/incentivos", "/admin/materiais"] },
+  { title: "Pessoas", items: ["/admin/colaboradores", "/admin/solicitacoes", "/admin/comunicados", "/admin/recordes", "/admin/contratos", "/admin/incentivos", "/admin/materiais"] },
   { title: "Gestão", items: ["/admin/vagas", "/admin/relatorios", "/admin/configuracoes"] },
 ];
 
