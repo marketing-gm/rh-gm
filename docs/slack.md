@@ -25,6 +25,13 @@ O resumo diário traz: fim da experiência (45/90 dias), contratos vencendo, 1:1
 6. Rode `supabase/migrations/0026_rh_slack.sql` no SQL Editor do Supabase.
 7. Em **Configurações → Slack**, use "Enviar teste ao canal" e "Enviar teste para mim".
 
+## Botões nas mensagens (opcional)
+Com isto, a mensagem de "Nova solicitação" ganha o botão **Aprovar e atualizar a ficha** (ou **Marcar como concluída**), sem abrir o RH GM. Recusar continua no RH GM, porque pede um motivo.
+1. No app do Slack → **Basic Information** → copie o **Signing Secret** e coloque na Vercel como `SLACK_SIGNING_SECRET`.
+2. **Interactivity & Shortcuts** → ligue e use a URL: `https://SEU-SITE/api/slack/interacoes`.
+3. Adicione o escopo `users:read.email` (já listado acima) e reinstale o app se o Slack pedir.
+Quem clica precisa ter, no Slack, o **mesmo e-mail** de um usuário Admin ou RH ativo no RH GM; qualquer outra pessoa recebe um aviso de que não tem permissão.
+
 ## Como o líder recebe a mensagem direta
 O app procura a pessoa no Slack pelo **e-mail**: o do perfil do líder (Usuários e perfis) ou, se não houver, o e-mail da ficha. Precisa ser o mesmo e-mail da conta do Slack.
 

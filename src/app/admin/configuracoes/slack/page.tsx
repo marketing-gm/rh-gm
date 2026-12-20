@@ -12,6 +12,7 @@ interface Estado {
   erro: string | null;
   canalPadrao: string | null;
   cronSecret: boolean;
+  interacoes: boolean;
   migracao: boolean;
   eventos: { id: string; titulo: string; descricao: string; destino: string }[];
   regras: { evento: string; ativo: boolean; canal: string | null }[];
@@ -71,6 +72,7 @@ export default function SlackPage() {
               <Item ok={e.conectado} texto={e.workspace ? `Conectado ao workspace ${e.workspace}` : "Conexão com o Slack"} ajuda={e.erro ? `O Slack respondeu: ${e.erro}` : "Configure o token primeiro."} />
               <Item ok={!!e.canalPadrao} texto={e.canalPadrao ? `Canal padrão: ${e.canalPadrao}` : "Canal padrão (SLACK_CANAL_RH)"} ajuda="Defina SLACK_CANAL_RH na Vercel (ex.: #rh-gm) ou um canal por aviso abaixo." />
               <Item ok={e.cronSecret} texto="Segredo do resumo diário (CRON_SECRET)" ajuda="Defina CRON_SECRET na Vercel (texto aleatório de 16+ caracteres) para o resumo diário rodar." />
+              <Item ok={e.interacoes} texto="Botões no Slack (SLACK_SIGNING_SECRET)" ajuda="Opcional: permite aprovar pedidos direto da mensagem. Veja docs/slack.md." />
               <Item ok={e.migracao} texto="Migração 0026 executada" ajuda="Rode supabase/migrations/0026_rh_slack.sql no Supabase." />
             </ul>
             <div className="mt-3 flex flex-wrap gap-2">

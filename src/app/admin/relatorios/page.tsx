@@ -97,31 +97,37 @@ export default function RelatoriosPage() {
   const [vaga, setVaga] = useState("");
 
   useEffect(() => {
+    let vivo = true;
     const db = createClient();
-    Promise.all([
-      fetchAll<App>((from, to) =>
-        db
+    // Só traz o período escolhido e quem ainda está em processo (antes: o histórico inteiro a cada visita)
+    const corte = periodo === "tudo" ? null : new Date(Date.now() - Number(periodo) * DAY).toISOString();
+    (async () => {
+      const a = await fetchAll<App>((from, to) => {
+        const q = db
           .from("applications")
-          .select(
-            "id,pipeline,stage,status,jobs,job_id,job_title,created_at,closed_at,stage_changed_at,feedback_sent_at,candidates(sources)",
-          )
-          .order("created_at")
-          .range(from, to),
-      ),
-      fetchAll<Ev>((from, to) =>
-        db
-          .from("application_events")
-          .select("application_id,kind,to_stage,created_at")
-          .in("kind", ["criada", "etapa", "status"])
-          .order("created_at")
-          .range(from, to),
-      ),
-    ]).then(([a, e]) => {
+          .select("id,pipeline,stage,status,jobs,job_id,job_title,created_at,closed_at,stage_changed_at,feedback_sent_at,candidates(sources)")
+          .order("created_at");
+        return (corte ? q.or(`created_at.gte.${corte},closed_at.gte.${corte},status.eq.em_processo`) : q).range(from, to);
+      });
+      // Eventos só das candidaturas trazidas, em blocos (a lista de ids vai na URL)
+      const ids = a.data.map((x) => x.id);
+      const eventos: Ev[] = [];
+      for (let i = 0; i < ids.length && !a.error; i += 100) {
+        const bloco = ids.slice(i, i + 100);
+        const e = await fetchAll<Ev>((from, to) =>
+          db.from("application_events").select("application_id,kind,to_stage,created_at").in("application_id", bloco).in("kind", ["criada", "etapa", "status"]).order("created_at").range(from, to),
+        );
+        eventos.push(...e.data);
+      }
+      if (!vivo) return;
       setApps(a.data);
-      setEvents(e.data);
+      setEvents(eventos);
       setError(a.error ? "Não foi possível carregar os dados." : "");
-    });
-  }, []);
+    })();
+    return () => {
+      vivo = false;
+    };
+  }, [periodo]);
 
   const r = useMemo(() => {
     if (!apps) return null;

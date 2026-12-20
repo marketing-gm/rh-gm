@@ -139,16 +139,20 @@ export default function DashboardPage() {
   useEffect(() => {
     const db = createClient();
     const now = new Date();
+    // Só traz do banco o que o painel usa: o período escolhido, o anterior (para a comparação) e quem
+    // ainda está em processo. Antes, toda visita baixava o histórico inteiro.
+    const dias = periodo === "tudo" ? null : Number(periodo);
+    const corte = dias ? new Date(now.getTime() - 2 * dias * 86_400_000).toISOString() : null;
     Promise.all([
       // só as vagas abertas e só as colunas que o painel usa
       db.from("jobs").select("id,title,status,category,department,discipline").eq("status", "aberta"),
-      fetchAll<DashApp>((from, to) =>
-        db
+      fetchAll<DashApp>((from, to) => {
+        const q = db
           .from("applications")
           .select("id,candidate_id,job_id,job_title,jobs,pipeline,stage,status,closed_at,ai_score,interview_score,created_at,stage_changed_at,feedback_sent_at,ai_status,updated_at,candidates(full_name,sources)")
-          .order("created_at", { ascending: false })
-          .range(from, to)
-      ),
+          .order("created_at", { ascending: false });
+        return (corte ? q.or(`created_at.gte.${corte},status.eq.em_processo,closed_at.gte.${corte},stage_changed_at.gte.${corte}`) : q).range(from, to);
+      }),
       db
         .from("interviews")
         .select("id,candidate_id,application_id,starts_at,candidates(full_name),applications(job_title)")
@@ -186,7 +190,7 @@ export default function DashboardPage() {
         );
       setLoading(false);
     });
-  }, [reloadKey]);
+  }, [reloadKey, periodo]);
 
   const view = useMemo(() => {
     const days = periodo === "tudo" ? null : Number(periodo);

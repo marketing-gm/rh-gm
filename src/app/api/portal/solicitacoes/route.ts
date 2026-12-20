@@ -3,7 +3,7 @@ import { avisar } from "@/lib/slack/enviar";
 import { esc, mensagem as blocosSlack } from "@/lib/slack/mensagens";
 import { createServiceClient } from "@/lib/supabase/service";
 import { exigirPortal, fail, ok, txt } from "@/lib/portal/http";
-import { CAMPOS_SENSIVEIS } from "@/lib/portal/campos";
+import { CAMPOS_SENSIVEIS, labelCampo } from "@/lib/portal/campos";
 import { cpfValido, soDigitos } from "@/lib/rh/cadastro-valida";
 
 export const runtime = "nodejs";
@@ -56,8 +56,8 @@ export async function POST(req: NextRequest) {
     return fail("Tipo de solicitação inválido.");
   }
 
-  const { error } = await db.from("colaborador_solicitacoes").insert({ colaborador_id: colab.id, tipo, assunto, mensagem, alteracoes });
-  if (error) return fail("Não foi possível enviar. Tente de novo.", 500);
+  const { data: criada, error } = await db.from("colaborador_solicitacoes").insert({ colaborador_id: colab.id, tipo, assunto, mensagem, alteracoes }).select("id").single();
+  if (error || !criada) return fail("Não foi possível enviar. Tente de novo.", 500);
   await db.from("colaborador_eventos").insert({
     colaborador_id: colab.id,
     tipo: "solicitacao",
@@ -68,7 +68,13 @@ export async function POST(req: NextRequest) {
     avisar({
       evento: "solicitacao_nova",
       texto: esc(`Nova solicitação de ${colab.nome}: ${assunto}`),
-      blocks: blocosSlack(`Nova solicitação de ${esc(colab.nome)}`, [esc(assunto)], { texto: "Ver solicitações", caminho: "/admin/solicitacoes" }),
+      blocks: blocosSlack(
+        `Nova solicitação de ${esc(colab.nome)}`,
+        [esc(assunto), ...(alteracoes ? [`Dados a corrigir: ${Object.keys(alteracoes).map((k) => labelCampo(k)).join(", ")}`] : [])],
+        { texto: "Ver solicitações", caminho: "/admin/solicitacoes" },
+        // Aprovar/concluir direto do Slack (recusar exige um motivo, então fica no RH GM)
+        process.env.SLACK_SIGNING_SECRET ? [{ texto: tipo === "dados" ? "Aprovar e atualizar a ficha" : "Marcar como concluída", id: "solicitacao_resolver", valor: criada.id, estilo: "primary" }] : [],
+      ),
     }),
   );
   return ok();
