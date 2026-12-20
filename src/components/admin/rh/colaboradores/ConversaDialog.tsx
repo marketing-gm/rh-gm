@@ -6,11 +6,26 @@ import { createClient } from "@/lib/supabase/client";
 import { TIPOS_CONVERSA, todayIso, type ColabConversa, type ConversaTipo } from "@/lib/rh/colaboradores";
 
 /** Registrar (ou editar) um 1:1 ou feedback. Os campos seguem o "Guia 1:1 — Boas práticas". */
-export default function ConversaDialog({ colaboradorId, nome, conversa, onClose, onSaved }: { colaboradorId: string; nome: string; conversa?: ColabConversa; onClose: () => void; onSaved: () => void }) {
+export default function ConversaDialog({
+  colaboradorId,
+  nome,
+  conversa,
+  onClose,
+  onSaved,
+  modoLider,
+}: {
+  colaboradorId: string;
+  nome: string;
+  conversa?: ColabConversa;
+  onClose: () => void;
+  onSaved: () => void;
+  /** Quando o Líder registra (em /lider): salva pela API dele, sem "privada" e sem links do admin */
+  modoLider?: { nomeLider: string };
+}) {
   const [f, setF] = useState({
     tipo: (conversa?.tipo ?? "1a1_resultado") as ConversaTipo,
     data: conversa?.data ?? todayIso(),
-    lider: conversa?.lider ?? "",
+    lider: conversa?.lider ?? modoLider?.nomeLider ?? "",
     pauta: conversa?.pauta ?? "",
     decisoes: conversa?.decisoes ?? "",
     acoes_liderado: conversa?.acoes_liderado ?? "",
@@ -25,11 +40,11 @@ export default function ConversaDialog({ colaboradorId, nome, conversa, onClose,
 
   // sugere o líder: quem está logado
   useEffect(() => {
-    if (conversa) return;
+    if (conversa || modoLider) return;
     createClient()
       .auth.getSession()
       .then(({ data }) => setF((x) => (x.lider ? x : { ...x, lider: data.session?.user?.email?.split("@")[0] ?? "" })));
-  }, [conversa]);
+  }, [conversa, modoLider]);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -40,6 +55,17 @@ export default function ConversaDialog({ colaboradorId, nome, conversa, onClose,
     setSaving(true);
     const n = (v: string) => v.trim() || null;
     const dados = { tipo: f.tipo, data: f.data, lider: n(f.lider), pauta: n(f.pauta), decisoes: n(f.decisoes), acoes_liderado: n(f.acoes_liderado), acoes_lider: n(f.acoes_lider), riscos: n(f.riscos), proximo: f.proximo || null, ...(f.privada !== (conversa?.privada ?? false) ? { privada: f.privada } : {}) };
+    if (modoLider) {
+      const r = await fetch("/api/lider/conversas", {
+        method: conversa ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...dados, ...(conversa ? { id: conversa.id } : { colaborador_id: colaboradorId }) }),
+      });
+      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; message?: string };
+      setSaving(false);
+      if (!r.ok || !j.ok) return setError(j.message ?? "Não foi possível salvar.");
+      return onSaved();
+    }
     const db = createClient();
     const { error: err } = conversa ? await db.from("colaborador_conversas").update(dados).eq("id", conversa.id) : await db.from("colaborador_conversas").insert({ ...dados, colaborador_id: colaboradorId });
     setSaving(false);
@@ -61,13 +87,15 @@ export default function ConversaDialog({ colaboradorId, nome, conversa, onClose,
           <h2 id="conv-title" className="text-lg font-bold text-brand-950">
             {conversa ? "Editar conversa" : "Registrar conversa"} · {nome.split(" ")[0]}
           </h2>
-          <p className="mt-1 text-[13px] text-stone-500">
-            Roteiro e perguntas no{" "}
-            <Link href="/admin/materiais" target="_blank" className="font-semibold text-brand-700 underline">
-              Guia 1:1 (Materiais de apoio)
-            </Link>
-            .
-          </p>
+          {!modoLider && (
+            <p className="mt-1 text-[13px] text-stone-500">
+              Roteiro e perguntas no{" "}
+              <Link href="/admin/materiais" target="_blank" className="font-semibold text-brand-700 underline">
+                Guia 1:1 (Materiais de apoio)
+              </Link>
+              .
+            </p>
+          )}
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
           <label className="block text-sm font-medium text-brand-800 sm:col-span-1">
@@ -100,12 +128,14 @@ export default function ConversaDialog({ colaboradorId, nome, conversa, onClose,
           Próximo 1:1 <span className="font-normal text-stone-500">(opcional; avisa no painel quando atrasar)</span>
           <input type="date" className="input mt-1 sm:max-w-[12rem]" value={f.proximo} onChange={(e) => set("proximo", e.target.value)} />
         </label>
-        <label className="flex items-start gap-2 text-sm text-brand-800">
+        {!modoLider && (
+          <label className="flex items-start gap-2 text-sm text-brand-800">
           <input type="checkbox" className="mt-1" checked={f.privada} onChange={(e) => set("privada", e.target.checked)} />
           <span>
             Conversa privada <span className="text-stone-500">(não aparece no portal do colaborador; &ldquo;Riscos e impedimentos&rdquo; nunca aparece)</span>
           </span>
-        </label>
+          </label>
+        )}
         {error && (
           <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
             {error}
