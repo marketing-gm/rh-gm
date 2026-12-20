@@ -140,7 +140,8 @@ export default function DashboardPage() {
     const db = createClient();
     const now = new Date();
     Promise.all([
-      db.from("jobs").select("*"),
+      // só as vagas abertas e só as colunas que o painel usa
+      db.from("jobs").select("id,title,status,category,department,discipline").eq("status", "aberta"),
       fetchAll<DashApp>((from, to) =>
         db
           .from("applications")

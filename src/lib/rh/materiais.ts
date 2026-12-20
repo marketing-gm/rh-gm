@@ -15,6 +15,7 @@ export interface Material {
   arquivo_tamanho: number | null;
   ativo: boolean;
   ordem: number;
+  visivel_colaborador?: boolean;
 }
 
 export const TIPOS_MATERIAL: { value: MaterialTipo; label: string; plural: string }[] = [

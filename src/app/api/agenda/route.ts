@@ -1,3 +1,4 @@
+import { limitadoPorIp } from "@/lib/rate-limit";
 import { NextResponse, type NextRequest } from "next/server";
 import { createServiceClient, HAS_SERVICE_ROLE } from "@/lib/supabase/service";
 import { bookingContext } from "@/lib/rh/booking";
@@ -30,7 +31,7 @@ const fail = (message: string, status = 400) => NextResponse.json({ ok: false, m
 export async function POST(req: NextRequest) {
   if (!HAS_SERVICE_ROLE) return fail("O agendamento ainda não está disponível.", 503);
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "local";
-  if (rateLimited(ip)) return fail("Muitas tentativas. Tente de novo em alguns minutos.", 429);
+  if (rateLimited(ip) || (await limitadoPorIp(req, "agenda", 20))) return fail("Muitas tentativas. Tente de novo em alguns minutos.", 429);
 
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") return fail("Pedido inválido.");

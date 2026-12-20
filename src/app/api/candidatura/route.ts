@@ -1,4 +1,5 @@
 import { after, NextResponse, type NextRequest } from "next/server";
+import { limitadoPorIp } from "@/lib/rate-limit";
 import { createServiceClient, HAS_SERVICE_ROLE } from "@/lib/supabase/service";
 import { evaluateApplication, HAS_AI } from "@/lib/rh/ai";
 import { jobsOf, TALENT_POOL } from "@/lib/rh/constants";
@@ -119,7 +120,7 @@ export async function POST(req: NextRequest) {
 
   // Conta só envios válidos: quem está corrigindo um campo não é bloqueado
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "local";
-  if (rateLimited(ip)) {
+  if (rateLimited(ip) || (await limitadoPorIp(req, "candidatura", 8))) {
     return NextResponse.json({ ok: false, message: "Muitos envios em pouco tempo. Tente de novo em alguns minutos." }, { status: 429 });
   }
 

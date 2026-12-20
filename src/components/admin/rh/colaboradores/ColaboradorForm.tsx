@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { UFS, VINCULOS, formatCep, formatCnpj, formatCpf, formatTelefone, type Colaborador } from "@/lib/rh/colaboradores";
 import { onlyDigits } from "@/lib/rh/validate";
@@ -13,6 +13,7 @@ interface F {
   cargo: string;
   setor: string;
   unidade: string;
+  lider_id: string;
   data_admissao: string;
   data_fim_contrato: string;
   data_nascimento: string;
@@ -56,6 +57,7 @@ function inicial(c?: Colaborador): F {
     cargo: s(c?.cargo),
     setor: s(c?.setor),
     unidade: s(c?.unidade),
+    lider_id: s(c?.lider_id),
     data_admissao: s(c?.data_admissao),
     data_fim_contrato: s(c?.data_fim_contrato),
     data_nascimento: s(c?.data_nascimento),
@@ -112,6 +114,16 @@ export default function ColaboradorForm({ colaborador, onCancel, onSaved }: { co
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const set = <K extends keyof F>(k: K, v: F[K]) => setF((x) => ({ ...x, [k]: v }));
+  const [lideres, setLideres] = useState<{ id: string; nome: string }[]>([]);
+  useEffect(() => {
+    createClient()
+      .from("colaboradores")
+      .select("id, nome")
+      .eq("status", "ativo")
+      .order("nome")
+      .limit(1000)
+      .then(({ data }) => setLideres(((data as { id: string; nome: string }[] | null) ?? []).filter((p) => p.id !== colaborador?.id)));
+  }, [colaborador?.id]);
 
   const campo = (k: keyof F, label: string, props: React.InputHTMLAttributes<HTMLInputElement> & { span?: string } = {}) => {
     const { span, ...rest } = props;
@@ -140,6 +152,7 @@ export default function ColaboradorForm({ colaborador, onCancel, onSaved }: { co
       cargo: nul(f.cargo),
       setor: nul(f.setor),
       unidade: nul(f.unidade),
+      lider_id: f.lider_id || null,
       data_admissao: f.data_admissao || null,
       data_fim_contrato: f.data_fim_contrato || null,
       data_nascimento: f.data_nascimento || null,
@@ -205,6 +218,17 @@ export default function ColaboradorForm({ colaborador, onCancel, onSaved }: { co
         {campo("cargo", "Cargo")}
         {campo("setor", "Setor")}
         {campo("unidade", "Unidade", { placeholder: "Ex.: Colégio CPPEM" })}
+        <label className="block text-sm font-medium text-brand-800">
+          Líder
+          <select className="input mt-1" value={f.lider_id} onChange={(e) => set("lider_id", e.target.value)}>
+            <option value="">Sem líder definido</option>
+            {lideres.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.nome}
+              </option>
+            ))}
+          </select>
+        </label>
         {campo("data_admissao", "Data de admissão", { type: "date" })}
         {campo("data_fim_contrato", "Fim do contrato (PJ, estágio…)", { type: "date" })}
         {campo("data_nascimento", "Data de nascimento", { type: "date" })}
