@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import AdminLayout from "@/components/admin/AdminLayout";
+import RecordesAdmin from "@/components/admin/rh/RecordesAdmin";
 import ActionMenu from "@/components/admin/ui/ActionMenu";
 import { KpiCard, Segmented } from "@/components/admin/rh/charts";
 import IncentivoDialog from "@/components/admin/rh/incentivos/IncentivoDialog";
@@ -185,6 +186,8 @@ export default function IncentivosPage() {
           }}
         />
       )}
+
+      <RecordesAdmin />
     </AdminLayout>
   );
 }

@@ -61,6 +61,16 @@ export default function ListaRecordes({ recordes }: { recordes: RecordeVisivel[]
                     {r.fotos.length > 1 && <span className="absolute bottom-2 right-2 rounded-full bg-black/60 px-2.5 py-1 text-xs font-semibold text-white">+{r.fotos.length - 1} foto{r.fotos.length > 2 ? "s" : ""}</span>}
                   </button>
                 )}
+                {r.fotos.length > 1 && (
+                  <div className="flex gap-2 overflow-x-auto px-6 pt-4">
+                    {r.fotos.slice(1).map((f, i) => (
+                      <button key={f} type="button" onClick={() => setAberta({ src: f, titulo: r.titulo })} className="h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-[rgba(242,176,30,0.3)]" aria-label={`Ampliar foto ${i + 2} de ${r.titulo}`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={f} alt="" loading="lazy" className="h-full w-full object-cover" />
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <div className="flex flex-1 flex-col p-6">
                   {r.area && <span className="mb-3 w-fit rounded-full bg-[rgba(242,176,30,0.16)] px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-[#ffd26a]">{r.area}</span>}
                   <h2 className="ci-gold-text text-xl font-extrabold uppercase leading-tight">{r.titulo}</h2>
@@ -75,16 +85,6 @@ export default function ListaRecordes({ recordes }: { recordes: RecordeVisivel[]
                   </dl>
                 </div>
               </article>
-              {r.fotos.length > 1 && (
-                <div className="mt-2 flex gap-2 overflow-x-auto">
-                  {r.fotos.slice(1).map((f, i) => (
-                    <button key={f} type="button" onClick={() => setAberta({ src: f, titulo: r.titulo })} className="h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-[rgba(242,176,30,0.3)]" aria-label={`Ampliar foto ${i + 2} de ${r.titulo}`}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={f} alt="" loading="lazy" className="h-full w-full object-cover" />
-                    </button>
-                  ))}
-                </div>
-              )}
             </li>
           ))}
         </ul>
