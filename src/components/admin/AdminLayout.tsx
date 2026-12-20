@@ -56,9 +56,10 @@ export default function AdminLayout({
   const [email, setEmail] = useState("");
 
   useEffect(() => {
+    // getSession lê a sessão guardada no navegador: não faz chamada de rede (getUser faria uma por página)
     createClient()
-      .auth.getUser()
-      .then(({ data }) => setEmail(data.user?.email ?? ""));
+      .auth.getSession()
+      .then(({ data }) => setEmail(data.session?.user?.email ?? ""));
   }, []);
 
   async function signOut() {

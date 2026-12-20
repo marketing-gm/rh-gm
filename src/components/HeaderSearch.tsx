@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { EVENTO_BUSCA } from "./JobsExplorerUrl";
 import Icon from "./Icon";
 
 /**
@@ -11,6 +12,7 @@ import Icon from "./Icon";
  */
 export default function HeaderSearch() {
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [term, setTerm] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -19,6 +21,12 @@ export default function HeaderSearch() {
     e.preventDefault();
     const q = term.trim();
     setOpen(false);
+    if (pathname === "/carreiras") {
+      // Já está na lista: filtra na hora, sem recarregar a página
+      window.dispatchEvent(new CustomEvent(EVENTO_BUSCA, { detail: { q } }));
+      document.getElementById("vagas")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
     router.push(q ? `/carreiras?busca=${encodeURIComponent(q)}#vagas` : "/carreiras#vagas");
   }
 

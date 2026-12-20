@@ -27,8 +27,8 @@ export default function ConversaDialog({ colaboradorId, nome, conversa, onClose,
   useEffect(() => {
     if (conversa) return;
     createClient()
-      .auth.getUser()
-      .then(({ data }) => setF((x) => (x.lider ? x : { ...x, lider: data.user?.email?.split("@")[0] ?? "" })));
+      .auth.getSession()
+      .then(({ data }) => setF((x) => (x.lider ? x : { ...x, lider: data.session?.user?.email?.split("@")[0] ?? "" })));
   }, [conversa]);
 
   async function save(e: React.FormEvent) {

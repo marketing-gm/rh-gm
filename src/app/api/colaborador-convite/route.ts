@@ -1,3 +1,4 @@
+import { limitadoPorIp } from "@/lib/rate-limit";
 import { NextResponse, type NextRequest } from "next/server";
 import { randomUUID } from "node:crypto";
 import { createServiceClient, HAS_SERVICE_ROLE } from "@/lib/supabase/service";
@@ -31,7 +32,7 @@ const nomeSeguro = (n: string) => n.normalize("NFD").replace(/[̀-ͯ]/g, "").rep
 export async function POST(req: NextRequest) {
   if (!HAS_SERVICE_ROLE) return fail("O cadastro ainda não está disponível.", 503);
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "local";
-  if (rateLimited(ip)) return fail("Muitas tentativas. Tente de novo em alguns minutos.", 429);
+  if (rateLimited(ip) || (await limitadoPorIp(req, "convite", 40))) return fail("Muitas tentativas. Tente de novo em alguns minutos.", 429);
 
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") return fail("Pedido inválido.");

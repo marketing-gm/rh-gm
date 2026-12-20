@@ -1,3 +1,4 @@
+import { limitadoPorIp } from "@/lib/rate-limit";
 import { NextResponse, type NextRequest } from "next/server";
 import { createServiceClient, HAS_SERVICE_ROLE } from "@/lib/supabase/service";
 import { scoreQuiz } from "@/lib/rh/culture-quiz-scores";
@@ -20,7 +21,7 @@ const fail = (message: string, status = 400) => NextResponse.json({ ok: false, m
 export async function POST(req: NextRequest) {
   if (!HAS_SERVICE_ROLE) return fail("O questionário ainda não está disponível.", 503);
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "local";
-  if (rateLimited(ip)) return fail("Muitas tentativas. Tente de novo em alguns minutos.", 429);
+  if (rateLimited(ip) || (await limitadoPorIp(req, "questionario", 20))) return fail("Muitas tentativas. Tente de novo em alguns minutos.", 429);
   const body = await req.json().catch(() => null);
   const token = typeof body?.token === "string" ? body.token : "";
   if (!/^[0-9a-f]{32}$/.test(token)) return fail("Link inválido.", 404);

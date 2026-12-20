@@ -13,6 +13,11 @@ import { applyTarget } from "@/lib/apply";
 
 export const revalidate = 60;
 
+// Sem páginas pré-geradas no build: cada vaga é gerada na primeira visita e fica em cache (ISR de 60 s)
+export function generateStaticParams() {
+  return [];
+}
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
