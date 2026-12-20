@@ -248,7 +248,7 @@ navegador. O visual da área administrativa usa a classe `.rh` (em
    `0015_rh_uso_ia.sql`, `0016_linkedin_grupomota.sql`, `0017_grupo_mota_textos.sql` e
    `0018_rh_colaboradores.sql`, `0019_rh_contratos_incentivos.sql`, `0020_rh_materiais.sql` e
    `0021_rh_admissao_conversas.sql`, `0022_rh_perfis_acesso.sql`, `0023_rh_portal_colaborador.sql` e
-   `0024_rh_indices_desempenho.sql`.
+   `0024_rh_indices_desempenho.sql` e `0025_rh_lider_conversas.sql`.
 2. Na Vercel → **Settings → Environment Variables**, adicione:
    - `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`);
    - `DEEPSEEK_API_KEY` (opcional, para o scorecard de IA; crie em platform.deepseek.com → API keys e coloque saldo).
@@ -472,8 +472,10 @@ Quem entra no RH GM tem um papel, definido pelo Admin:
 
 - **Admin**: tudo, inclusive criar usuários e trocar papéis (sempre sobra pelo menos um).
 - **RH**: opera recrutamento e colaboradores; não gerencia usuários.
-- **Líder**: vê só a própria equipe em **Minha equipe** (`/lider`): tempo de casa, 1:1, alertas. Sem CPF,
-  banco, salário nem documentos. A equipe é formada por quem tem o líder definido na ficha.
+- **Líder**: vê só a própria equipe em **Minha equipe** (`/lider`): tempo de casa, vínculo, alertas, pautas
+  sugeridas pelos colaboradores e histórico de 1:1. Abre cada pessoa, **registra 1:1 e feedback** e edita ou
+  apaga só o que ele mesmo registrou (conversas privadas do RH não aparecem). Sem CPF, banco, salário nem
+  documentos. A equipe é formada por quem tem o líder definido na ficha. Troca a própria senha em `/lider/conta`.
 
 O papel vale no banco (RLS): sem papel Admin/RH ninguém lê nem grava dados do RH, mesmo logado.
 Usuário novo = e-mail + senha provisória (a pessoa troca em **Minha conta**).

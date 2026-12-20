@@ -268,6 +268,8 @@ export interface ColabConversa {
   riscos: string | null;
   proximo: string | null;
   privada: boolean;
+  /** Quem registrou (usuário do Supabase); o Líder só edita o que criou */
+  criada_por?: string | null;
 }
 export const TIPOS_CONVERSA: { value: ConversaTipo; label: string }[] = [
   { value: "1a1_resultado", label: "1:1 de resultado" },
