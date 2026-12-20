@@ -247,7 +247,8 @@ navegador. O visual da área administrativa usa a classe `.rh` (em
    `0013_rh_cultura_eliminatorias.sql`, `0014_rh_lgpd_retencao.sql`,
    `0015_rh_uso_ia.sql`, `0016_linkedin_grupomota.sql`, `0017_grupo_mota_textos.sql` e
    `0018_rh_colaboradores.sql`, `0019_rh_contratos_incentivos.sql`, `0020_rh_materiais.sql` e
-   `0021_rh_admissao_conversas.sql`.
+   `0021_rh_admissao_conversas.sql`, `0022_rh_perfis_acesso.sql`, `0023_rh_portal_colaborador.sql` e
+   `0024_rh_indices_desempenho.sql`.
 2. Na Vercel → **Settings → Environment Variables**, adicione:
    - `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`);
    - `DEEPSEEK_API_KEY` (opcional, para o scorecard de IA; crie em platform.deepseek.com → API keys e coloque saldo).
@@ -464,6 +465,38 @@ Banco de todas as pessoas do Grupo Mota, no lugar da planilha do Notion.
   (simula; adicione `--enviar` para enviar de verdade).
 
 Tudo é privado: só quem tem login no admin lê ou grava (RLS), e nada aparece no site público.
+
+### Perfis de acesso (Configurações → Usuários e perfis)
+
+Quem entra no RH GM tem um papel, definido pelo Admin:
+
+- **Admin**: tudo, inclusive criar usuários e trocar papéis (sempre sobra pelo menos um).
+- **RH**: opera recrutamento e colaboradores; não gerencia usuários.
+- **Líder**: vê só a própria equipe em **Minha equipe** (`/lider`): tempo de casa, 1:1, alertas. Sem CPF,
+  banco, salário nem documentos. A equipe é formada por quem tem o líder definido na ficha.
+
+O papel vale no banco (RLS): sem papel Admin/RH ninguém lê nem grava dados do RH, mesmo logado.
+Usuário novo = e-mail + senha provisória (a pessoa troca em **Minha conta**).
+Desligue **"Allow new users to sign up"** no Supabase (Authentication).
+
+### Portal do colaborador (`/meu`)
+
+Cada colaborador entra com **CPF + data de nascimento** (a ficha precisa ter os dois) e vê só os próprios dados:
+vínculo, tempo de casa, experiência, líder, checklist de integração, documentos liberados pelo RH, 1:1 e
+feedbacks (nunca "riscos" nem conversas privadas), avisos e materiais. Pode atualizar telefone, e-mail,
+endereço e contato de emergência na hora, sugerir pauta para o 1:1, enviar documentos e abrir pedidos
+(declarações, correção de CPF/RG/banco/nome/nascimento, que o RH aprova em **Solicitações**).
+
+Segurança: sessão própria assinada (12 h, cookie HttpOnly), 5 tentativas erradas bloqueiam o CPF por 30 min
+(RH desbloqueia na ficha), CPF/banco só aparecem mascarados, salário nunca aparece. No RH: **Solicitações**,
+**Comunicados** (para todos, um setor ou uma unidade) e, na ficha, "Portal do colaborador" (bloquear, derrubar
+sessões, enviar o link pelo WhatsApp). Documentos e materiais só aparecem no portal se marcados como visíveis.
+
+### Saúde do sistema (Configurações → Saúde do sistema)
+
+Mostra chaves do servidor, migrações aplicadas, volume de dados e um checklist de segurança do Supabase.
+O relatório completo de auditoria e otimização está em `docs/auditoria-e-otimizacao.md`.
+
 
 ### Modelos de contrato (`/admin/contratos`)
 

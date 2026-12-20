@@ -125,6 +125,17 @@ export default function ConfiguracoesPage() {
           </Link>
 
           <Link
+            href="/admin/configuracoes/sistema"
+            className="card flex items-center justify-between gap-4 p-5 transition-shadow hover:shadow-md"
+          >
+            <span>
+              <span className="block font-bold text-brand-950">Saúde do sistema</span>
+              <span className="mt-0.5 block text-sm text-brand-500">Migrações, chaves, volume de dados e checklist de segurança</span>
+            </span>
+            <span aria-hidden className="text-brand-400">→</span>
+          </Link>
+
+          <Link
             href="/admin/configuracoes/usuarios"
             className="card flex items-center justify-between gap-4 p-5 transition-shadow hover:shadow-md"
           >
