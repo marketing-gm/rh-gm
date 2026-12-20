@@ -248,7 +248,7 @@ navegador. O visual da área administrativa usa a classe `.rh` (em
    `0015_rh_uso_ia.sql`, `0016_linkedin_grupomota.sql`, `0017_grupo_mota_textos.sql` e
    `0018_rh_colaboradores.sql`, `0019_rh_contratos_incentivos.sql`, `0020_rh_materiais.sql` e
    `0021_rh_admissao_conversas.sql`, `0022_rh_perfis_acesso.sql`, `0023_rh_portal_colaborador.sql` e
-   `0024_rh_indices_desempenho.sql` e `0025_rh_lider_conversas.sql`.
+   `0024_rh_indices_desempenho.sql`, `0025_rh_lider_conversas.sql` e `0026_rh_slack.sql`.
 2. Na Vercel → **Settings → Environment Variables**, adicione:
    - `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`);
    - `DEEPSEEK_API_KEY` (opcional, para o scorecard de IA; crie em platform.deepseek.com → API keys e coloque saldo).
@@ -493,6 +493,13 @@ Segurança: sessão própria assinada (12 h, cookie HttpOnly), 5 tentativas erra
 (RH desbloqueia na ficha), CPF/banco só aparecem mascarados, salário nunca aparece. No RH: **Solicitações**,
 **Comunicados** (para todos, um setor ou uma unidade) e, na ficha, "Portal do colaborador" (bloquear, derrubar
 sessões, enviar o link pelo WhatsApp). Documentos e materiais só aparecem no portal se marcados como visíveis.
+
+### Slack (Configurações → Slack)
+
+Avisos no Slack do grupo: nova candidatura e nova solicitação de colaborador no canal do RH, assunto sugerido
+para o 1:1 por mensagem direta ao líder, e um resumo diário (dias úteis, 8h) para o RH e para cada líder.
+Cada aviso liga/desliga e pode ter canal próprio. Variáveis na Vercel: `SLACK_BOT_TOKEN`, `SLACK_CANAL_RH`,
+`CRON_SECRET`. Passo a passo em `docs/slack.md`.
 
 ### Saúde do sistema (Configurações → Saúde do sistema)
 

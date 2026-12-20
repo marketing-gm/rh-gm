@@ -1,4 +1,6 @@
-import { type NextRequest } from "next/server";
+import { after, type NextRequest } from "next/server";
+import { avisar } from "@/lib/slack/enviar";
+import { esc, mensagem as blocosSlack } from "@/lib/slack/mensagens";
 import { createServiceClient } from "@/lib/supabase/service";
 import { exigirPortal, fail, ok, txt } from "@/lib/portal/http";
 import { CAMPOS_SENSIVEIS } from "@/lib/portal/campos";
@@ -62,5 +64,12 @@ export async function POST(req: NextRequest) {
     data: new Date().toLocaleDateString("sv-SE", { timeZone: "America/Recife" }),
     detalhe: `Solicitação aberta no portal: ${assunto}`,
   });
+  after(() =>
+    avisar({
+      evento: "solicitacao_nova",
+      texto: esc(`Nova solicitação de ${colab.nome}: ${assunto}`),
+      blocks: blocosSlack(`Nova solicitação de ${esc(colab.nome)}`, [esc(assunto)], { texto: "Ver solicitações", caminho: "/admin/solicitacoes" }),
+    }),
+  );
   return ok();
 }
