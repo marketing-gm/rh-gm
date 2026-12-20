@@ -498,7 +498,7 @@ sessões, enviar o link pelo WhatsApp). Documentos e materiais só aparecem no p
 
 Página da equipe (mesma senha da cultura interna, fora do Google) com os recordes: marca batida, descrição,
 período, recordista, área e fotos, com filtro por área. Substitui o Notion. O Admin/RH adiciona, edita, oculta e
-exclui em **Recordes** (menu Pessoas) e envia fotos novas (bucket privado `recordes`, link temporário).
+exclui em **Incentivos → Recordes da equipe** e envia fotos novas (bucket privado `recordes`, link temporário).
 A migração 0027 já traz os 9 recordes do Notion; as fotos deles estão em `public/cultura-interna/recordes`.
 
 ### Slack (Configurações → Slack)
