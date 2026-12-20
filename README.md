@@ -248,7 +248,7 @@ navegador. O visual da área administrativa usa a classe `.rh` (em
    `0015_rh_uso_ia.sql`, `0016_linkedin_grupomota.sql`, `0017_grupo_mota_textos.sql` e
    `0018_rh_colaboradores.sql`, `0019_rh_contratos_incentivos.sql`, `0020_rh_materiais.sql` e
    `0021_rh_admissao_conversas.sql`, `0022_rh_perfis_acesso.sql`, `0023_rh_portal_colaborador.sql` e
-   `0024_rh_indices_desempenho.sql`, `0025_rh_lider_conversas.sql` e `0026_rh_slack.sql`.
+   `0024_rh_indices_desempenho.sql`, `0025_rh_lider_conversas.sql` e `0026_rh_slack.sql` e `0027_rh_recordes.sql`.
 2. Na Vercel → **Settings → Environment Variables**, adicione:
    - `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`);
    - `DEEPSEEK_API_KEY` (opcional, para o scorecard de IA; crie em platform.deepseek.com → API keys e coloque saldo).
@@ -493,6 +493,13 @@ Segurança: sessão própria assinada (12 h, cookie HttpOnly), 5 tentativas erra
 (RH desbloqueia na ficha), CPF/banco só aparecem mascarados, salário nunca aparece. No RH: **Solicitações**,
 **Comunicados** (para todos, um setor ou uma unidade) e, na ficha, "Portal do colaborador" (bloquear, derrubar
 sessões, enviar o link pelo WhatsApp). Documentos e materiais só aparecem no portal se marcados como visíveis.
+
+### Hub de Recordes (`/interno/cultura/recordes` · admin em Recordes)
+
+Página da equipe (mesma senha da cultura interna, fora do Google) com os recordes: marca batida, descrição,
+período, recordista, área e fotos, com filtro por área. Substitui o Notion. O Admin/RH adiciona, edita, oculta e
+exclui em **Recordes** (menu Pessoas) e envia fotos novas (bucket privado `recordes`, link temporário).
+A migração 0027 já traz os 9 recordes do Notion; as fotos deles estão em `public/cultura-interna/recordes`.
 
 ### Slack (Configurações → Slack)
 
