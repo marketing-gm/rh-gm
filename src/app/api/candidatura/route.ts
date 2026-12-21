@@ -1,7 +1,5 @@
 import { after, NextResponse, type NextRequest } from "next/server";
 import { limitadoPorIp } from "@/lib/rate-limit";
-import { avisar } from "@/lib/slack/enviar";
-import { esc, mensagem } from "@/lib/slack/mensagens";
 import { createServiceClient, HAS_SERVICE_ROLE } from "@/lib/supabase/service";
 import { evaluateApplication, HAS_AI } from "@/lib/rh/ai";
 import { jobsOf, TALENT_POOL } from "@/lib/rh/constants";
@@ -239,17 +237,6 @@ export async function POST(req: NextRequest) {
       after(async () => {
         await Promise.all(toEvaluate.map((id) => evaluateApplication(db, id)));
       });
-    }
-
-    if (added.length) {
-      // Aviso no Slack do RH, sem atrasar a resposta ao candidato
-      after(() =>
-        avisar({
-          evento: "candidatura_nova",
-          texto: esc(`Nova candidatura: ${profile.full_name}`),
-          blocks: mensagem(`Nova candidatura: ${esc(profile.full_name)}`, [`Vaga${added.length > 1 ? "s" : ""}: ${added.map(esc).join(", ")}`], { texto: "Abrir no RH GM", caminho: `/admin/candidatos/${candidateId}` }),
-        }),
-      );
     }
 
     return NextResponse.json({
