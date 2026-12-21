@@ -1,9 +1,7 @@
-import { after, type NextRequest } from "next/server";
-import { avisar } from "@/lib/slack/enviar";
-import { esc, mensagem as blocosSlack } from "@/lib/slack/mensagens";
+import { type NextRequest } from "next/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { exigirPortal, fail, ok, txt } from "@/lib/portal/http";
-import { CAMPOS_SENSIVEIS, labelCampo } from "@/lib/portal/campos";
+import { CAMPOS_SENSIVEIS } from "@/lib/portal/campos";
 import { cpfValido, soDigitos } from "@/lib/rh/cadastro-valida";
 
 export const runtime = "nodejs";
@@ -64,18 +62,5 @@ export async function POST(req: NextRequest) {
     data: new Date().toLocaleDateString("sv-SE", { timeZone: "America/Recife" }),
     detalhe: `Solicitação aberta no portal: ${assunto}`,
   });
-  after(() =>
-    avisar({
-      evento: "solicitacao_nova",
-      texto: esc(`Nova solicitação de ${colab.nome}: ${assunto}`),
-      blocks: blocosSlack(
-        `Nova solicitação de ${esc(colab.nome)}`,
-        [esc(assunto), ...(alteracoes ? [`Dados a corrigir: ${Object.keys(alteracoes).map((k) => labelCampo(k)).join(", ")}`] : [])],
-        { texto: "Ver solicitações", caminho: "/admin/solicitacoes" },
-        // Aprovar/concluir direto do Slack (recusar exige um motivo, então fica no RH GM)
-        process.env.SLACK_SIGNING_SECRET ? [{ texto: tipo === "dados" ? "Aprovar e atualizar a ficha" : "Marcar como concluída", id: "solicitacao_resolver", valor: criada.id, estilo: "primary" }] : [],
-      ),
-    }),
-  );
   return ok();
 }

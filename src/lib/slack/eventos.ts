@@ -1,17 +1,19 @@
-/** Avisos que o RH GM envia ao Slack. */
-export type EventoSlack = "solicitacao_nova" | "pauta_sugerida" | "resumo_rh" | "resumo_lider" | "teste";
+/** Avisos que o RH GM envia ao Slack (só estes dois, de propósito: o canal não pode lotar). */
+export type EventoSlack = "contrato_vencendo" | "resumo_mensal" | "teste";
 
 export interface InfoEvento {
   id: EventoSlack;
   titulo: string;
   descricao: string;
-  /** canal do RH ou mensagem direta ao líder */
   destino: "canal" | "dm_lider" | "teste";
 }
 
 export const EVENTOS: InfoEvento[] = [
-  { id: "solicitacao_nova", titulo: "Nova solicitação de colaborador", descricao: "Quando um colaborador abre um pedido no portal.", destino: "canal" },
-  { id: "pauta_sugerida", titulo: "Assunto sugerido para o 1:1", descricao: "Mensagem direta ao líder quando alguém da equipe sugere uma pauta.", destino: "dm_lider" },
-  { id: "resumo_rh", titulo: "Resumo diário do RH", descricao: "Todo dia útil de manhã: experiência, contratos, 1:1 atrasados e pedidos em análise.", destino: "canal" },
-  { id: "resumo_lider", titulo: "Resumo diário do líder", descricao: "Todo dia útil de manhã, mensagem direta ao líder com os alertas da equipe dele.", destino: "dm_lider" },
+  {
+    id: "contrato_vencendo",
+    titulo: "Contrato ou experiência prestes a vencer",
+    descricao: "Uma mensagem só quando algo cruza o prazo: contrato a 30 e a 7 dias do fim; período de experiência a 10 e a 3 dias. Cada item avisa no máximo duas vezes.",
+    destino: "canal",
+  },
+  { id: "resumo_mensal", titulo: "Resumo mensal do RH", descricao: "Uma mensagem por mês, no primeiro dia útil: quadro de pessoas, admissões, desligamentos, candidaturas e vagas.", destino: "canal" },
 ];
