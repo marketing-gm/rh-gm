@@ -5,7 +5,6 @@ O RH GM envia avisos ao Slack por um **app do Slack com Bot Token** (só envia m
 ## Avisos disponíveis (Configurações → Slack liga/desliga cada um)
 | Aviso | Vai para |
 |---|---|
-| Nova candidatura pelo site | canal do RH |
 | Nova solicitação de colaborador | canal do RH |
 | Colaborador sugeriu assunto para o 1:1 | mensagem direta ao líder |
 | Resumo diário do RH (dias úteis, 8h) | canal do RH |
