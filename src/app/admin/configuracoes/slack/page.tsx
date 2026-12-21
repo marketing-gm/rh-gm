@@ -12,7 +12,6 @@ interface Estado {
   erro: string | null;
   canalPadrao: string | null;
   cronSecret: boolean;
-  interacoes: boolean;
   migracao: boolean;
   eventos: { id: string; titulo: string; descricao: string; destino: string }[];
   regras: { evento: string; ativo: boolean; canal: string | null }[];
@@ -49,7 +48,7 @@ export default function SlackPage() {
     const x = await buscar();
     if (x) setE(x);
   }
-  async function testar(destino: "canal" | "dm") {
+  async function testar(destino: "canal") {
     setMsg("Enviando teste…");
     const r = await fetch("/api/admin/slack", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ destino }) });
     const j = (await r.json().catch(() => ({}))) as { message?: string };
@@ -72,12 +71,10 @@ export default function SlackPage() {
               <Item ok={e.conectado} texto={e.workspace ? `Conectado ao workspace ${e.workspace}` : "Conexão com o Slack"} ajuda={e.erro ? `O Slack respondeu: ${e.erro}` : "Configure o token primeiro."} />
               <Item ok={!!e.canalPadrao} texto={e.canalPadrao ? `Canal padrão: ${e.canalPadrao}` : "Canal padrão (SLACK_CANAL_RH)"} ajuda="Defina SLACK_CANAL_RH na Vercel (ex.: #rh-gm) ou um canal por aviso abaixo." />
               <Item ok={e.cronSecret} texto="Segredo do resumo diário (CRON_SECRET)" ajuda="Defina CRON_SECRET na Vercel (texto aleatório de 16+ caracteres) para o resumo diário rodar." />
-              <Item ok={e.interacoes} texto="Botões no Slack (SLACK_SIGNING_SECRET)" ajuda="Opcional: permite aprovar pedidos direto da mensagem. Veja docs/slack.md." />
               <Item ok={e.migracao} texto="Migração 0026 executada" ajuda="Rode supabase/migrations/0026_rh_slack.sql no Supabase." />
             </ul>
             <div className="mt-3 flex flex-wrap gap-2">
               <button className="btn-secondary" disabled={!e.conectado} onClick={() => testar("canal")}>Enviar teste ao canal</button>
-              <button className="btn-secondary" disabled={!e.conectado} onClick={() => testar("dm")}>Enviar teste para mim (DM)</button>
             </div>
           </section>
 

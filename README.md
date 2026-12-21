@@ -503,10 +503,10 @@ A migração 0027 já traz os 9 recordes do Notion; as fotos deles estão em `pu
 
 ### Slack (Configurações → Slack)
 
-Avisos no Slack do grupo: nova solicitação de colaborador no canal do RH, assunto sugerido
-para o 1:1 por mensagem direta ao líder, e um resumo diário (dias úteis, 8h) para o RH e para cada líder.
-Cada aviso liga/desliga e pode ter canal próprio. Com `SLACK_SIGNING_SECRET`, a mensagem de nova solicitação ganha o botão de aprovar/concluir (só para quem tem o mesmo e-mail de um Admin/RH). Variáveis na Vercel: `SLACK_BOT_TOKEN`, `SLACK_CANAL_RH`,
-`CRON_SECRET`. Passo a passo em `docs/slack.md`.
+Só dois avisos, para não lotar o canal: **contrato ou experiência prestes a vencer** (contrato a 30 e a 7 dias;
+experiência CLT a 10 e a 3 dias) e o **resumo mensal do RH** (primeiro dia útil do mês). Cada um liga/desliga e
+pode ter canal próprio. Variáveis na Vercel: `SLACK_BOT_TOKEN`, `SLACK_CANAL_RH`, `CRON_SECRET`.
+Passo a passo em `docs/slack.md`.
 
 ### Saúde do sistema (Configurações → Saúde do sistema)
 
