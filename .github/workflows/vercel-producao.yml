@@ -1,0 +1,39 @@
+name: Vercel - producao
+
+on:
+  push:
+    branches: [claude/cppem-jobs-careers-qkb8p0]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-producao
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Instala a Vercel CLI
+        run: npm i -g vercel@latest
+
+      - name: Baixa configuracao e variaveis de producao
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Publica em producao
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
