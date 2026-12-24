@@ -512,7 +512,7 @@ próprio PDI em Integração, no portal, e marca o que já fez. PDI em andamento
 
 ### Slack (Configurações → Slack)
 
-Só dois avisos, para não lotar o canal: **contrato ou experiência prestes a vencer** (contrato a 30 e a 7 dias;
+Poucos avisos, para não lotar o canal: **entrevista agendada** (vaga, candidato, telefone, data e horário), **contrato ou experiência prestes a vencer** (contrato a 30 e a 7 dias;
 experiência CLT a 10 e a 3 dias) e o **resumo mensal do RH** (primeiro dia útil do mês). Cada um liga/desliga e
 pode ter canal próprio. Variáveis na Vercel: `SLACK_BOT_TOKEN`, `SLACK_CANAL_RH`, `CRON_SECRET`.
 Passo a passo em `docs/slack.md`.
