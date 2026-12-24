@@ -1,5 +1,8 @@
 import { limitadoPorIp } from "@/lib/rate-limit";
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
+import { avisar } from "@/lib/slack/enviar";
+import { esc, mensagem } from "@/lib/slack/mensagens";
+import { jobTitles } from "@/lib/rh/constants";
 import { createServiceClient, HAS_SERVICE_ROLE } from "@/lib/supabase/service";
 import { bookingContext } from "@/lib/rh/booking";
 import { isOfferedSlot } from "@/lib/rh/agenda";
@@ -137,6 +140,28 @@ export async function POST(req: NextRequest) {
         : `Entrevista agendada pelo candidato para ${formatDateTime(slot.start)}`
     );
   }
+
+  // Aviso curto no Slack do RH (não atrasa a resposta ao candidato)
+  const remarcou = !!ctx.upcoming;
+  after(async () => {
+    const [{ data: cand }, { data: app }] = await Promise.all([
+      db.from("candidates").select("full_name, whatsapp").eq("id", candidateId).maybeSingle(),
+      applicationId ? db.from("applications").select("jobs, job_id, job_title").eq("id", applicationId).maybeSingle() : Promise.resolve({ data: null }),
+    ]);
+    const vaga = app ? jobTitles(app as Parameters<typeof jobTitles>[0]).join(", ") : "";
+    const nome = cand?.full_name ?? "Candidato";
+    const titulo = remarcou ? "Entrevista remarcada" : "Nova entrevista agendada";
+    await avisar({
+      evento: "entrevista_agendada",
+      chave: `entrevista:${candidateId}:${slot.start}`,
+      texto: `${titulo}: ${nome}, ${formatDateTime(slot.start)}`,
+      blocks: mensagem(
+        `📅 ${titulo}`,
+        [`*Vaga:* ${esc(vaga || "não definida")}`, `*Candidato:* ${esc(nome)}`, `*Telefone:* ${esc(cand?.whatsapp ?? "não informado")}`, `*Quando:* ${esc(formatDateTime(slot.start))}`],
+        { texto: "Abrir candidato", caminho: `/admin/candidatos/${candidateId}` },
+      ),
+    });
+  });
 
   return NextResponse.json({ ok: true, start: slot.start, end: slot.end, location: ctx.cfg.location, instructions: ctx.cfg.instructions });
 }

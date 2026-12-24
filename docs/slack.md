@@ -2,13 +2,14 @@
 
 O RH GM envia avisos ao Slack por um **app do Slack com Bot Token** (só envia mensagens; não lê conversas).
 
-## Avisos (só dois, de propósito, para não lotar o canal)
+## Avisos (poucos, de propósito, para não lotar o canal)
 | Aviso | Quando |
 |---|---|
 | Contrato ou experiência prestes a vencer | Contrato a 30 e a 7 dias do fim; período de experiência (CLT, 45 e 90 dias) a 10 e a 3 dias. Cada item avisa no máximo 2 vezes; sem novidade, não manda nada. |
+| Entrevista agendada | Quando o candidato marca ou remarca pelo link da agenda: vaga, candidato, telefone, data e horário. |
 | Resumo mensal do RH | Uma vez por mês, no primeiro dia útil: pessoas ativas, admissões, desligamentos, candidaturas, contratações, vagas abertas, contratos a vencer e pedidos em análise. |
 
-Os dois vão para o canal do RH e cada um pode ser desligado em Configurações → Slack.
+Todos vão para o canal do RH e cada um pode ser desligado em Configurações → Slack.
 
 ## Passo a passo
 1. Em https://api.slack.com/apps → **Create New App** → *From scratch* → nome **RH GM**, escolha o workspace.
