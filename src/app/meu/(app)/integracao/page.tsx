@@ -2,6 +2,8 @@ import { createServiceClient } from "@/lib/supabase/service";
 import { contextoPortal } from "@/lib/portal/colaborador";
 import { tarefaFeita, tipoDocumentoLabel, type ColabTarefa, type Colaborador } from "@/lib/rh/colaboradores";
 import UploadDocumento from "@/components/portal/UploadDocumento";
+import PdiPortal from "@/components/pdi/PdiPortal";
+import type { Pdi, PdiItem } from "@/lib/rh/pdi";
 import { Secao, Titulo, Vazio } from "@/components/portal/ui";
 
 interface Doc { id: string; tipo: string; nome_arquivo: string; created_at: string; enviado_por: string }
@@ -9,17 +11,21 @@ interface Doc { id: string; tipo: string; nome_arquivo: string; created_at: stri
 export default async function IntegracaoPage() {
   const { colab } = (await contextoPortal())!;
   const db = createServiceClient();
-  const [t, d] = await Promise.all([
+  const [t, d, pd] = await Promise.all([
     db.from("colaborador_tarefas").select("id, colaborador_id, fase, titulo, auto, concluida, ordem").eq("colaborador_id", colab.id).eq("fase", "admissao").order("ordem"),
     db.from("colaborador_documentos").select("id, tipo, nome_arquivo, created_at, enviado_por").eq("colaborador_id", colab.id).eq("visivel_colaborador", true).order("created_at", { ascending: false }),
+    db.from("pdis").select("*").eq("colaborador_id", colab.id).neq("status", "cancelado").order("data_inicio", { ascending: false }),
   ]);
+  const pdis = (pd.data as Pdi[] | null) ?? [];
+  const { data: pdiItensRaw } = pdis.length ? await db.from("pdi_itens").select("*").in("pdi_id", pdis.map((x) => x.id)).order("ordem") : { data: [] };
+  const pdiItens = (pdiItensRaw as PdiItem[] | null) ?? [];
   const tarefas = (t.data as ColabTarefa[] | null) ?? [];
   const docs = (d.data as Doc[] | null) ?? [];
   const feitas = tarefas.filter((x) => tarefaFeita(x, colab as unknown as Colaborador)).length;
 
   return (
     <>
-      <Titulo sub="Acompanhe o seu processo de integração e os documentos da sua ficha.">Integração e documentos</Titulo>
+      <Titulo sub="Acompanhe a sua integração, o seu PDI e os documentos da sua ficha.">Integração e documentos</Titulo>
 
       <Secao titulo="Minha integração" acao={tarefas.length > 0 ? <span className="text-sm text-stone-600">{feitas} de {tarefas.length}</span> : undefined}>
         {tarefas.length === 0 ? (
@@ -46,6 +52,16 @@ export default async function IntegracaoPage() {
           </>
         )}
       </Secao>
+
+      {pdis.length > 0 && (
+        <Secao titulo="Meu PDI (plano de desenvolvimento)">
+          <div className="space-y-4">
+            {pdis.map((p) => (
+              <PdiPortal key={p.id} pdi={p} itens={pdiItens.filter((i) => i.pdi_id === p.id)} />
+            ))}
+          </div>
+        </Secao>
+      )}
 
       <Secao titulo="Meus documentos">
         {docs.length === 0 ? (

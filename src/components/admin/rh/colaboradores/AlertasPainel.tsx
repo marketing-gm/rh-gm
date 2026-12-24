@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Panel } from "../charts";
 import { gerarAlertas, type AlertaNivel } from "@/lib/rh/alertas";
+import type { Pdi } from "@/lib/rh/pdi";
 import { todayIso, type ColabConversa, type ColabTarefa, type Colaborador } from "@/lib/rh/colaboradores";
 
 const PONTO: Record<AlertaNivel, string> = { urgente: "bg-rose-500", atencao: "bg-amber-500", info: "bg-sky-500" };
@@ -11,9 +12,9 @@ const ROTULO: Record<AlertaNivel, string> = { urgente: "Urgente", atencao: "Aten
 const LIMITE = 6;
 
 /** Alertas do RH: experiência, fim de contrato, aniversários, 1:1 e checklists. Some quando não há nada. */
-export default function AlertasPainel({ todos, conversas, tarefas }: { todos: Colaborador[]; conversas: ColabConversa[]; tarefas: ColabTarefa[] }) {
+export default function AlertasPainel({ todos, conversas, tarefas, pdis = [] }: { pdis?: Pdi[]; todos: Colaborador[]; conversas: ColabConversa[]; tarefas: ColabTarefa[] }) {
   const [tudo, setTudo] = useState(false);
-  const alertas = useMemo(() => gerarAlertas(todos, conversas, tarefas, todayIso()), [todos, conversas, tarefas]);
+  const alertas = useMemo(() => gerarAlertas(todos, conversas, tarefas, todayIso(), pdis), [todos, conversas, tarefas, pdis]);
   if (alertas.length === 0) return null;
   const visiveis = tudo ? alertas : alertas.slice(0, LIMITE);
   const urgentes = alertas.filter((a) => a.nivel === "urgente").length;

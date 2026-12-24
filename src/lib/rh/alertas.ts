@@ -1,4 +1,5 @@
 import type { ColabConversa, ColabTarefa, Colaborador } from "./colaboradores";
+import { fimDoPdi, type Pdi } from "./pdi";
 
 export type AlertaNivel = "urgente" | "atencao" | "info";
 export interface Alerta {
@@ -36,7 +37,7 @@ function proximoAniversario(origem: string, hoje: string): string {
  * Alertas do RH sobre pessoas: experiência, fim de contrato, aniversários, 1:1 e checklists.
  * Só considera colaboradores ativos. `hoje` em ISO (AAAA-MM-DD).
  */
-export function gerarAlertas(todos: Colaborador[], conversas: ColabConversa[], tarefas: ColabTarefa[], hoje: string): Alerta[] {
+export function gerarAlertas(todos: Colaborador[], conversas: ColabConversa[], tarefas: ColabTarefa[], hoje: string, pdis: Pick<Pdi, "id" | "colaborador_id" | "titulo" | "data_inicio" | "prazo_dias" | "status">[] = []): Alerta[] {
   const out: Alerta[] = [];
   // `prioridade` é preenchida no final, a partir do tipo do alerta
   const push = (a: Omit<Alerta, "prioridade">) => out.push({ ...a, prioridade: 0 });
@@ -105,7 +106,15 @@ export function gerarAlertas(todos: Colaborador[], conversas: ColabConversa[], t
     }
   }
 
-  const prio = (id: string) => (id.startsWith("fim-") ? 0 : id.startsWith("exp-") ? 1 : id.startsWith("1a1-atraso") ? 2 : id.startsWith("1a1-prox") || id.startsWith("check-") ? 3 : id.startsWith("1a1-") || id.startsWith("casa-") ? 4 : 5);
+  // PDI em andamento com o prazo vencido
+  const nomes = new Map(ativos.map((c) => [c.id, c.nome]));
+  for (const p of pdis) {
+    const fim = p.status === "em_andamento" ? fimDoPdi(p) : null;
+    const nome = nomes.get(p.colaborador_id);
+    if (fim && nome && fim < hoje) push({ id: `pdi-${p.id}`, nivel: "atencao", colaboradorId: p.colaborador_id, nome, titulo: `${p.titulo} com prazo vencido`, detalhe: `venceu em ${br(fim)} (${plural(diasEntre(fim, hoje), "dia", "dias")})`, quando: fim });
+  }
+
+  const prio = (id: string) => (id.startsWith("fim-") ? 0 : id.startsWith("exp-") ? 1 : id.startsWith("1a1-atraso") ? 2 : id.startsWith("1a1-prox") || id.startsWith("check-") || id.startsWith("pdi-") ? 3 : id.startsWith("1a1-") || id.startsWith("casa-") ? 4 : 5);
   for (const a of out) a.prioridade = prio(a.id);
   const peso: Record<AlertaNivel, number> = { urgente: 0, atencao: 1, info: 2 };
   return out.sort((a, b) => peso[a.nivel] - peso[b.nivel] || a.prioridade - b.prioridade || a.quando.localeCompare(b.quando));
