@@ -248,7 +248,7 @@ navegador. O visual da área administrativa usa a classe `.rh` (em
    `0015_rh_uso_ia.sql`, `0016_linkedin_grupomota.sql`, `0017_grupo_mota_textos.sql` e
    `0018_rh_colaboradores.sql`, `0019_rh_contratos_incentivos.sql`, `0020_rh_materiais.sql` e
    `0021_rh_admissao_conversas.sql`, `0022_rh_perfis_acesso.sql`, `0023_rh_portal_colaborador.sql` e
-   `0024_rh_indices_desempenho.sql`, `0025_rh_lider_conversas.sql` e `0026_rh_slack.sql` e `0027_rh_recordes.sql`.
+   `0024_rh_indices_desempenho.sql`, `0025_rh_lider_conversas.sql` e `0026_rh_slack.sql` e `0027_rh_recordes.sql` e `0028_rh_pdi.sql`.
 2. Na Vercel → **Settings → Environment Variables**, adicione:
    - `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`);
    - `DEEPSEEK_API_KEY` (opcional, para o scorecard de IA; crie em platform.deepseek.com → API keys e coloque saldo).
@@ -500,6 +500,15 @@ Página da equipe (mesma senha da cultura interna, fora do Google) com os record
 período, recordista, área e fotos, com filtro por área. Substitui o Notion. O Admin/RH adiciona, edita, oculta e
 exclui em **Incentivos → Recordes da equipe** e envia fotos novas (bucket privado `recordes`, link temporário).
 A migração 0027 já traz os 9 recordes do Notion; as fotos deles estão em `public/cultura-interna/recordes`.
+
+### PDI (ficha do colaborador → PDI)
+
+Plano de Desenvolvimento Individual, como no Notion: prazo, quem montou, situação e as habilidades no modelo
+**70/20/10** (materiais, aprender com outros, aprender na prática), mais objetivos e pontos fortes. O RH cria, edita,
+conclui e exclui na ficha; o **Líder** faz o mesmo com a própria equipe (página da pessoa); o **colaborador** vê o
+próprio PDI em Integração, no portal, e marca o que já fez. PDI em andamento com o prazo vencido aparece em
+"Atenção e próximos eventos". A migração 0028 também leva a **Biblioteca** de livros do Notion para Materiais de apoio
+(só catálogo e link de compra, visível no portal; os PDFs não foram copiados).
 
 ### Slack (Configurações → Slack)
 

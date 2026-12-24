@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import CabecalhoLider from "@/components/lider/CabecalhoLider";
 import ConversasLider from "@/components/lider/ConversasLider";
+import PdiLider from "@/components/pdi/PdiLider";
+import type { Pdi, PdiItem } from "@/lib/rh/pdi";
 import { sessaoEquipe } from "@/lib/rh/admin-auth";
 import { contextoLider, membroDaEquipe } from "@/lib/lider/contexto";
 import { gerarAlertas } from "@/lib/rh/alertas";
@@ -18,16 +20,20 @@ export default async function MembroPage({ params }: { params: Promise<{ id: str
   const m = await membroDaEquipe(ctx, id);
   if (!m) notFound();
 
-  const [c, p, t] = await Promise.all([
+  const [c, p, t, pd] = await Promise.all([
     // conversas privadas do RH não aparecem para o Líder
     ctx.db.from("colaborador_conversas").select("*").eq("colaborador_id", m.id).eq("privada", false).order("data", { ascending: false }).order("created_at", { ascending: false }).limit(100),
     ctx.db.from("colaborador_pautas").select("id, texto").eq("colaborador_id", m.id).eq("usada", false).order("created_at"),
     ctx.db.from("colaborador_tarefas").select("id, colaborador_id, fase, titulo, auto, concluida").eq("colaborador_id", m.id).eq("concluida", false),
+    ctx.db.from("pdis").select("*").eq("colaborador_id", m.id).order("data_inicio", { ascending: false }),
   ]);
+  const pdis = (pd.data as Pdi[] | null) ?? [];
+  const { data: pdiItensRaw } = pdis.length ? await ctx.db.from("pdi_itens").select("*").in("pdi_id", pdis.map((x) => x.id)).order("ordem") : { data: [] };
+  const pdiItens = (pdiItensRaw as PdiItem[] | null) ?? [];
   const conversas = (c.data as ColabConversa[] | null) ?? [];
   const pautas = (p.data as { id: string; texto: string }[] | null) ?? [];
   const tarefas = (t.data as ColabTarefa[] | null) ?? [];
-  const alertas = gerarAlertas([m as unknown as Colaborador], conversas, tarefas, todayIso());
+  const alertas = gerarAlertas([m as unknown as Colaborador], conversas, tarefas, todayIso(), pdis);
 
   return (
     <main className="rh min-h-screen">
@@ -71,6 +77,11 @@ export default async function MembroPage({ params }: { params: Promise<{ id: str
         <section className="card mt-5 p-5" aria-label="1:1 e feedback">
           <h2 className="mb-3 text-[15px] font-semibold text-brand-950">1:1 e feedback</h2>
           <ConversasLider membro={{ id: m.id, nome: m.nome }} conversas={conversas} pautas={pautas} userId={ctx.userId} nomeLider={ctx.nome} />
+        </section>
+
+        <section className="card mt-5 p-5" aria-label="PDI">
+          <h2 className="mb-3 text-[15px] font-semibold text-brand-950">PDI</h2>
+          <PdiLider membro={{ id: m.id, nome: m.nome }} pdis={pdis} itens={pdiItens} nomeLider={ctx.nome} />
         </section>
 
         <p className="mt-6 text-center text-xs text-stone-500">

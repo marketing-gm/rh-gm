@@ -8,6 +8,8 @@ import { Avatar } from "@/components/admin/rh/charts";
 import ColaboradorForm from "@/components/admin/rh/colaboradores/ColaboradorForm";
 import ChecklistBox, { progressoChecklist } from "@/components/admin/rh/colaboradores/ChecklistBox";
 import ConversasBox from "@/components/admin/rh/colaboradores/ConversasBox";
+import PdiBox from "@/components/admin/rh/colaboradores/PdiBox";
+import type { Pdi, PdiItem } from "@/lib/rh/pdi";
 import PortalAcessoBox from "@/components/admin/rh/colaboradores/PortalAcessoBox";
 import ConviteBox from "@/components/admin/rh/colaboradores/ConviteBox";
 import DocumentosBox from "@/components/admin/rh/colaboradores/DocumentosBox";
@@ -70,13 +72,15 @@ export default function ColaboradorPage() {
   const [convites, setConvites] = useState<ColabConvite[]>([]);
   const [conversas, setConversas] = useState<ColabConversa[]>([]);
   const [pautas, setPautas] = useState<ColabPauta[]>([]);
+  const [pdis, setPdis] = useState<Pdi[]>([]);
+  const [pdiItens, setPdiItens] = useState<PdiItem[]>([]);
   const [editando, setEditando] = useState(false);
   const [status, setStatus] = useState(false);
   const [sensivel, setSensivel] = useState(false);
 
   const buscar = useCallback(async () => {
     const db = createClient();
-    const [a, d, e, t, v, k, pa] = await Promise.all([
+    const [a, d, e, t, v, k, pa, pd] = await Promise.all([
       db.from("colaboradores").select("*").eq("id", id).maybeSingle(),
       db.from("colaborador_documentos").select("*").eq("colaborador_id", id).order("created_at", { ascending: false }),
       db.from("colaborador_eventos").select("*").eq("colaborador_id", id).order("created_at", { ascending: false }),
@@ -84,7 +88,10 @@ export default function ColaboradorPage() {
       db.from("colaborador_convites").select("*").eq("colaborador_id", id).order("created_at", { ascending: false }),
       db.from("colaborador_conversas").select("*").eq("colaborador_id", id).order("data", { ascending: false }),
       db.from("colaborador_pautas").select("*").eq("colaborador_id", id).eq("usada", false).order("created_at"),
+      db.from("pdis").select("*").eq("colaborador_id", id).order("data_inicio", { ascending: false }),
     ]);
+    const listaPdis = (pd.data as Pdi[] | null) ?? [];
+    const itensPdi = listaPdis.length ? await db.from("pdi_itens").select("*").in("pdi_id", listaPdis.map((p) => p.id)).order("ordem") : { data: [] };
     return {
       c: (a.data as Colaborador | null) ?? null,
       docs: (d.data as ColabDocumento[]) ?? [],
@@ -93,9 +100,11 @@ export default function ColaboradorPage() {
       convites: (v.data as ColabConvite[]) ?? [],
       conversas: (k.data as ColabConversa[]) ?? [],
       pautas: (pa.data as ColabPauta[]) ?? [],
+      pdis: listaPdis,
+      pdiItens: (itensPdi.data as PdiItem[] | null) ?? [],
     };
   }, [id]);
-  const aplicar = useCallback((r: { c: Colaborador | null; docs: ColabDocumento[]; eventos: ColabEvento[]; tarefas: ColabTarefa[]; convites: ColabConvite[]; conversas: ColabConversa[]; pautas: ColabPauta[] }) => {
+  const aplicar = useCallback((r: { c: Colaborador | null; docs: ColabDocumento[]; eventos: ColabEvento[]; tarefas: ColabTarefa[]; convites: ColabConvite[]; conversas: ColabConversa[]; pautas: ColabPauta[]; pdis: Pdi[]; pdiItens: PdiItem[] }) => {
     setC(r.c);
     setDocs(r.docs);
     setEventos(r.eventos);
@@ -103,6 +112,8 @@ export default function ColaboradorPage() {
     setConvites(r.convites);
     setConversas(r.conversas);
     setPautas(r.pautas);
+    setPdis(r.pdis);
+    setPdiItens(r.pdiItens);
   }, []);
   const carregar = useCallback(() => buscar().then(aplicar), [buscar, aplicar]);
 
@@ -329,6 +340,20 @@ export default function ColaboradorPage() {
             </summary>
             <div className="border-t border-stone-100 p-5">
               <ConversasBox colaborador={c} conversas={conversas} pautas={pautas} onChanged={carregar} />
+            </div>
+          </details>
+
+          <details className="group rounded-xl border border-stone-200 bg-white">
+            <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-semibold text-brand-950">
+              <span>
+                PDI <span className="ml-1 font-normal text-stone-500">({pdis.length ? `${pdis.filter((p) => p.status === "em_andamento").length} em andamento` : "nenhum"})</span>
+              </span>
+              <span className="text-stone-400 transition-transform group-open:rotate-180" aria-hidden>
+                ⌄
+              </span>
+            </summary>
+            <div className="border-t border-stone-100 p-5">
+              <PdiBox colaborador={c} pdis={pdis} itens={pdiItens} onChanged={carregar} />
             </div>
           </details>
 
