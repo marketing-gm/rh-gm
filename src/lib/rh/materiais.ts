@@ -60,3 +60,6 @@ export function linkSeguro(url: string | null | undefined): string | null {
 }
 
 export const tamanhoArquivo = (b: number | null) => (b == null ? "" : b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
+
+/** Vídeo em arquivo hospedado no próprio site (ex.: /materiais/guia.mp4), em vez do YouTube. */
+export const videoDoSite = (url: string | null | undefined): boolean => !!url && /^\/[\w\-./]+\.(mp4|webm)$/i.test(url.trim());

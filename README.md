@@ -248,7 +248,7 @@ navegador. O visual da área administrativa usa a classe `.rh` (em
    `0015_rh_uso_ia.sql`, `0016_linkedin_grupomota.sql`, `0017_grupo_mota_textos.sql` e
    `0018_rh_colaboradores.sql`, `0019_rh_contratos_incentivos.sql`, `0020_rh_materiais.sql` e
    `0021_rh_admissao_conversas.sql`, `0022_rh_perfis_acesso.sql`, `0023_rh_portal_colaborador.sql` e
-   `0024_rh_indices_desempenho.sql`, `0025_rh_lider_conversas.sql` e `0026_rh_slack.sql` e `0027_rh_recordes.sql` e `0028_rh_pdi.sql`.
+   `0024_rh_indices_desempenho.sql`, `0025_rh_lider_conversas.sql` e `0026_rh_slack.sql` e `0027_rh_recordes.sql` e `0028_rh_pdi.sql` e `0029_rh_video_google_agenda.sql`.
 2. Na Vercel → **Settings → Environment Variables**, adicione:
    - `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`);
    - `DEEPSEEK_API_KEY` (opcional, para o scorecard de IA; crie em platform.deepseek.com → API keys e coloque saldo).

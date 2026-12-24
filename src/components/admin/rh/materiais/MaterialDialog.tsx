@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { TIPOS_MATERIAL, linkSeguro, tamanhoArquivo, youtubeId, type Material, type MaterialTipo } from "@/lib/rh/materiais";
+import { TIPOS_MATERIAL, linkSeguro, tamanhoArquivo, videoDoSite, youtubeId, type Material, type MaterialTipo } from "@/lib/rh/materiais";
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const ACCEPT = ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx";
@@ -59,7 +59,7 @@ export default function MaterialDialog({
     if (titulo.trim().length < 2) return setError("Escreva o título do material.");
     let link: string | null = null;
     if (tipo === "video") {
-      if (!youtubeId(url)) return setError("Cole um link do YouTube válido (ex.: https://youtu.be/…).");
+      if (!youtubeId(url) && !videoDoSite(url)) return setError("Cole um link do YouTube válido (ex.: https://youtu.be/…).");
       link = url.trim();
     } else if (tipo === "link") {
       link = linkSeguro(url);

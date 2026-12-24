@@ -8,7 +8,7 @@ import MaterialDialog from "@/components/admin/rh/materiais/MaterialDialog";
 import { createClient } from "@/lib/supabase/client";
 import { fetchAll } from "@/lib/rh/fetch-all";
 import { semAcento } from "@/lib/rh/colaboradores";
-import { linkSeguro, tamanhoArquivo, youtubeEmbed, youtubeId, youtubeThumb, type Material, type MaterialTipo } from "@/lib/rh/materiais";
+import { linkSeguro, tamanhoArquivo, videoDoSite, youtubeEmbed, youtubeId, youtubeThumb, type Material, type MaterialTipo } from "@/lib/rh/materiais";
 
 type Filtro = "todos" | MaterialTipo;
 const SEM_CATEGORIA = "Sem categoria";
@@ -121,6 +121,7 @@ export default function MateriaisPage() {
   }
 
   const vid = video ? youtubeId(video.url) : null;
+  const vidArquivo = video ? videoDoSite(video.url) : false;
 
   return (
     <AdminLayout
@@ -186,10 +187,21 @@ export default function MateriaisPage() {
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {lista.map((m) => {
                   const id = m.tipo === "video" ? youtubeId(m.url) : null;
+                  const arq = m.tipo === "video" && videoDoSite(m.url);
                   const href = m.tipo === "link" ? linkSeguro(m.url) : null;
                   return (
                     <article key={m.id} className={`flex min-w-0 flex-col overflow-hidden rounded-lg border border-stone-200 bg-white ${m.ativo ? "" : "opacity-70"}`}>
-                      {m.tipo === "video" && id ? (
+                      {arq ? (
+                        <button type="button" onClick={() => setVideo(m)} className="group relative block aspect-video w-full bg-brand-950" aria-label={`Assistir: ${m.titulo}`}>
+                          <span className="absolute inset-0 grid place-items-center">
+                            <span className="grid h-12 w-12 place-items-center rounded-full bg-white/90 text-brand-950 shadow-lg">
+                              <svg viewBox="0 0 24 24" className="ml-0.5 h-5 w-5" fill="currentColor" aria-hidden>
+                                <path d="M8 5.5v13l11-6.5z" />
+                              </svg>
+                            </span>
+                          </span>
+                        </button>
+                      ) : m.tipo === "video" && id ? (
                         <button type="button" onClick={() => setVideo(m)} className="group relative block aspect-video w-full bg-brand-950" aria-label={`Assistir: ${m.titulo}`}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={youtubeThumb(id)} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.visibility = "hidden")} className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100" />
@@ -224,7 +236,7 @@ export default function MateriaisPage() {
                         </div>
                         {m.descricao && <p className="mt-1.5 text-[13px] leading-snug text-stone-600">{m.descricao}</p>}
                         <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
-                          {m.tipo === "video" && id && (
+                          {m.tipo === "video" && (id || arq) && (
                             <button type="button" onClick={() => setVideo(m)} className="rounded-lg bg-brand-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-800">
                               Assistir
                             </button>
@@ -271,7 +283,7 @@ export default function MateriaisPage() {
         </div>
       )}
 
-      {video && vid && (
+      {video && (vid || vidArquivo) && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-brand-950/70 p-4" role="dialog" aria-modal="true" aria-label={video.titulo} onKeyDown={(e) => e.key === "Escape" && setVideo(null)} onClick={(e) => e.target === e.currentTarget && setVideo(null)}>
           <div className="w-full max-w-3xl overflow-hidden rounded-lg bg-black shadow-xl">
             <div className="flex items-center justify-between gap-3 bg-brand-950 px-4 py-2.5 text-white">
@@ -280,8 +292,12 @@ export default function MateriaisPage() {
                 Fechar
               </button>
             </div>
-            <div className="aspect-video">
-              <iframe src={youtubeEmbed(vid)} title={video.titulo} className="h-full w-full" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+            <div className={vid ? "aspect-video" : "flex max-h-[75vh] justify-center bg-black"}>
+              {vid ? (
+                <iframe src={youtubeEmbed(vid)} title={video.titulo} className="h-full w-full" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+              ) : (
+                <video src={video.url ?? undefined} controls autoPlay playsInline className="max-h-[75vh] max-w-full" />
+              )}
             </div>
           </div>
         </div>

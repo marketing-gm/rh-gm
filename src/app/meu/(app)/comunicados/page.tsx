@@ -1,7 +1,7 @@
 import { createServiceClient } from "@/lib/supabase/service";
 import { contextoPortal } from "@/lib/portal/colaborador";
 import { comunicadosDe, materiaisDoPortal } from "@/lib/portal/dados";
-import { linkSeguro, TIPOS_MATERIAL } from "@/lib/rh/materiais";
+import { linkSeguro, TIPOS_MATERIAL, videoDoSite } from "@/lib/rh/materiais";
 import { Secao, Titulo, Vazio } from "@/components/portal/ui";
 
 export default async function ComunicadosPage() {
@@ -43,6 +43,7 @@ export default async function ComunicadosPage() {
                   )}
                   <span className="ml-2 text-xs text-stone-500">{TIPOS_MATERIAL.find((t) => t.value === m.tipo)?.label}</span>
                   {m.descricao && <p className="text-sm text-stone-600">{m.descricao}</p>}
+                  {videoDoSite(m.url) && <video src={m.url ?? undefined} controls preload="metadata" playsInline className="mt-2 max-h-[28rem] w-full max-w-sm rounded-lg bg-black" />}
                 </li>
               );
             })}
