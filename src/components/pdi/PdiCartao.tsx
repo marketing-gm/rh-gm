@@ -1,3 +1,4 @@
+import PdiIntro from "./PdiIntro";
 import { formatDay, todayIso } from "@/lib/rh/colaboradores";
 import { fimDoPdi, linhas, pdiAtrasado, progressoPdi, statusPdi, type Pdi, type PdiItem } from "@/lib/rh/pdi";
 
@@ -74,6 +75,10 @@ export default function PdiCartao({ pdi, itens, onToggle, acoes }: { pdi: Pdi; i
         </div>
       )}
       {pdi.observacoes && <p className="mt-3 whitespace-pre-line text-sm text-stone-600">{pdi.observacoes}</p>}
+      <details className="mt-3 text-sm">
+        <summary className="cursor-pointer font-semibold text-brand-700">O que é o PDI · Trilhas G4 Skills</summary>
+        <div className="mt-2"><PdiIntro compacto /></div>
+      </details>
     </article>
   );
 }

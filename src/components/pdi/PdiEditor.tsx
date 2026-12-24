@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import PdiIntro from "./PdiIntro";
 import { todayIso } from "@/lib/rh/colaboradores";
 import { STATUS_PDI, type Pdi, type PdiForm, type PdiItem, type PdiStatus } from "@/lib/rh/pdi";
 
@@ -34,7 +35,8 @@ export default function PdiEditor({
     objetivos: pdi?.objetivos ?? "",
     competencias: pdi?.competencias ?? "",
     observacoes: pdi?.observacoes ?? "",
-    itens: itens?.length ? itens.map((i) => ({ habilidade: i.habilidade, materiais: i.materiais ?? "", com_outros: i.com_outros ?? "", pratica: i.pratica ?? "", feito: i.feito })) : [{ ...VAZIO_ITEM }],
+    // PDI novo abre como o modelo do Notion: 4 linhas de habilidade em branco
+    itens: itens?.length ? itens.map((i) => ({ habilidade: i.habilidade, materiais: i.materiais ?? "", com_outros: i.com_outros ?? "", pratica: i.pratica ?? "", feito: i.feito })) : Array.from({ length: 4 }, () => ({ ...VAZIO_ITEM })),
   });
   const [erro, setErro] = useState("");
   const [salvando, setSalvando] = useState(false);
@@ -45,7 +47,7 @@ export default function PdiEditor({
     e.preventDefault();
     setErro("");
     const preenchidos = f.itens.filter((i) => i.habilidade.trim());
-    if (!preenchidos.length) return setErro("Adicione pelo menos uma habilidade a desenvolver.");
+    if (!preenchidos.length) return setErro("Preencha pelo menos uma habilidade a desenvolver (as linhas em branco são ignoradas).");
     setSalvando(true);
     const e2 = await salvar({ ...f, titulo: f.titulo.trim() || "PDI", itens: preenchidos });
     setSalvando(false);
@@ -64,8 +66,9 @@ export default function PdiEditor({
       <form onSubmit={enviar} className="mx-auto my-6 w-full max-w-3xl space-y-5 rounded-lg bg-white p-6 shadow-xl">
         <div>
           <h2 id="pdi-title" className="text-lg font-bold text-brand-950">{pdi ? "Editar PDI" : "Novo PDI"} · {nome.split(" ")[0]}</h2>
-          <p className="mt-1 text-[13px] text-stone-500">Plano de ação pessoal com um objetivo claro, para desenvolver habilidades e comportamentos. Modelo 70/20/10: 10% materiais, 20% com outras pessoas, 70% na prática.</p>
         </div>
+
+        <PdiIntro compacto />
 
         <div className="grid gap-3 sm:grid-cols-4">
           <label className="block text-sm font-medium text-brand-800 sm:col-span-2">
